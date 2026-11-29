@@ -15,7 +15,7 @@ The instructor sheet (reference answers, scoring model) is **not** in this publi
 
 Contents: 1 Timeline · 2 Slides · 3 Participant sheet, subject A · 4 Participant sheet, subject B ·
 5 Rule card (both subjects) · 6 Decision card · 7 Inject card · 8 Peer coaching card · 9 Pitch order and reviewers ·
-10 Report instructions
+10 Report instructions · 11 Model presentation for the pitch
 
 ---
 
@@ -279,3 +279,24 @@ forecast.
 
 Marks: 30 % pitch (median of the three peer cards) · 60 % report (instructor) · 10 % quality of the coaching
 cards your group wrote.
+
+---
+
+## 11. Model presentation for the pitch
+
+`04_industries/exercise/slides/04_ex_pitch_template.pptx` (editable PowerPoint, course style; built by
+`04_ex_pitch_template_build.py` next to it). Every group fills the same slides, so the reviewers find the same
+information in the same place. Prompts in [brackets] are replaced; speaker notes say what each slide must do.
+
+| Slide | Content | Time | Speakers | Peer card criterion |
+|---|---|---|---|---|
+| 1 Cover | Group, subject, four names and roles | — | — | — |
+| 2 Reading guide | This table + three rules (point-stating titles, case figures, no extra slides) — delete before pitching | — | — | — |
+| 3 Decision | Title = the decision in one sentence; table of the six choices with one line of "why" | 0:30 | unit head | a |
+| 4 Safety and approval | Law and regulation card · Risk and safety card · gate check box | 1:00 | law, risk | b, d |
+| 5 Money and delivery | Table: month of approval and value in the three futures · Economics card · Technology card | 1:00 | economics, technology | c, d |
+| 6 The defect | Who decided · what we did · what it cost · who we informed | 0:30 | risk | b |
+| 7 Change our mind | Forecast (month, value at plan) in big numbers · risk we accept · trigger to revisit · closing sentence | 0:30 | unit head | a |
+| 8 Annex | Calculation table, not presented; goes with the report | — | — | — |
+
+Without laptops: the same five boxes (slides 3–7) on one A3 sheet or a flip chart.
