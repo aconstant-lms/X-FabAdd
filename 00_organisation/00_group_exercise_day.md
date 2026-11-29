@@ -168,3 +168,67 @@ rounds 1 and 2, keep the inject and a 20-min board.
 3. One fictional company (proposed) or a real company setting (e.g. Deutsche Bahn for rail)?
 4. Is a guest from industry available to chair the board?
 5. Keep the space workshop separately? If yes, the space unit's case must not repeat Boreal Launch.
+
+---
+
+## 8. Two-hour version with a decision model (29 Nov 2026, 22:30)
+
+Context (Andrei): 2 hours; metals and parts of aviation, repair and space already presented.
+Problem with sections 2–4: free negotiation gives the instructor no clear way to analyse the results or say
+which choice was best. The fix: **teams pick from a short menu, and a pre-computed model scores their choices.**
+
+### 8.1 Principle: closed menus, open arguments
+- Each choice is picked from a list of 3–4 options. Teams argue *why* in three lines on a decision card.
+- Every combination of options can be computed in advance (a few hundred). The instructor then knows the
+  reference answers before the session.
+- The case figures are tuned (illustrative) so that three reference answers **differ**:
+  1. **best if the plan comes true** (highest value at the planned volumes),
+  2. **most robust** (least regret across the scenarios),
+  3. **best expected value** with the announced probabilities.
+  This is the Boreal Launch lesson ("optimal on paper, robust in practice"), applied to the whole company.
+- Deliberate traps, each tied to a lecture: a cheap large machine that cannot be qualified in time for a
+  class B aviation part; a large space machine that only pays at full cadence; skipping traceability, which
+  looks cheap until the defect.
+
+### 8.2 Decisions (menu, to be finalised)
+| Step | Who | Options (examples) |
+|---|---|---|
+| D1 Route per unit | each unit | aviation: in-house LPBF / qualified supplier / delay one year; repair: powder DED / hybrid DED + milling / cold spray / buy new parts; space: large-format LPBF in-house / bureau / several mid-size machines |
+| D2 Machine fleet of the AM centre | all units together | F1 one large-format LPBF · F2 two mid-size LPBF + one DED cell · F3 one Western + one Chinese large-format · F4 bureau only, no machines |
+| D3 Organisation | all units | central AM centre · embedded in units · outsourced |
+| D4 Traceability | all units | basic (per build) · full digital thread (per part: machine, powder lot, reuse cycle, monitoring data) |
+| D5 Forecast | each unit | predicted cost and date of first qualified part (scored at the reveal, link to the morning's Brier score) |
+| D6 Response to the defect | each unit | quarantine everything · trace and quarantine the affected lot · keep flying with extra inspection |
+
+### 8.3 Scoring (objective, computed live)
+1. **Safety gate:** a class A or B part with an unresolved defect left in service → the company fails,
+   whatever its money result. Safety is a gate, not a weighted term (risk deck lesson).
+2. **Value over three years** (€M, illustrative) at the revealed scenario, and the expected value over all scenarios.
+3. **Time to the first qualified part** per unit, against the unit's deadline.
+4. **Cost of the defect**: depends on D4 × D6. Full traceability lets "trace and quarantine" work;
+   basic traceability makes it a gamble.
+5. **Forecast accuracy** (D5): distance between predicted and computed figures.
+6. **Argument quality**: 0–3 per decision card, small weight, instructor's judgement with a rubric.
+
+**Judge the decision, not the luck:** the ranking uses expected value and regret; the revealed scenario is
+used for the story only. That keeps a team that gambled and won from beating a team that decided well.
+
+### 8.4 Run of the two hours
+| Time | Block |
+|---|---|
+| 0:00–0:10 | Briefing: company, AM centre, menu, scoring rules (case sheets sent the day before) |
+| 0:10–0:35 | Round 1: units choose D1 and D5 |
+| 0:35–0:55 | Round 2: the company chooses D2, D3, D4 (one delegate per unit at the central table; others advise) |
+| 0:55–1:10 | Inject: the defect; units choose D6 |
+| 1:10–1:20 | Reveal: instructor enters the cards in the model, draws the scenario, shows results |
+| 1:20–1:50 | Debrief: each team against the three reference answers; regret chart; the traps; what the organisation choice changed |
+| 1:50–2:00 | Takeaways and exit ticket |
+
+With several companies (two or three teams of units in parallel, same case), the debrief compares companies:
+same data, different organisations, different results.
+
+### 8.5 Instructor tools (answers out of the public repo)
+- **Decision model** as a claude.ai spreadsheet: case data, all combinations enumerated, the three reference
+  answers, a sheet to type each team's cards, results and regret chart on screen.
+- Instructor guide (claude.ai doc): reference answers with the reasoning, the traps, debrief questions.
+- In the repo: case sheets, cards, deck (editable `.pptx`, brief §3a) — no answers.
