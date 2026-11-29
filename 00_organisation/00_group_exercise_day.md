@@ -418,3 +418,9 @@ and length respected.
 6. Report template (doc) and report rubric.
 7. Short deck (editable `.pptx`, brief §3a): briefing, rule card, pod plan, debrief.
 8. Instructor guide (doc): reference answers, traps, debrief questions, how to mark.
+
+---
+
+## 11. Draft pack (29 Nov 2026, 23:30)
+
+Timeline, slide plan, participant sheets (two subjects, 5 groups each), rule card, decision, inject and peer coaching cards, pitch order and report instructions: `00_group_exercise_pack.md`. Instructor sheet and scoring model: private (claude.ai project), not in this repository.
