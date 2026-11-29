@@ -319,3 +319,102 @@ Expected reference answers to build into the figures (to check in the model):
 - Exact EASA subpart for repair design approval (the deck says Part 21 Subpart M) and the FAA routes (DER / ODA,
   Order 8110.37; minor repairs Part 43): as in the repair deck; check against the regulations.
 - Continued airworthiness and occurrence reporting steps in the inject: keep generic unless checked.
+
+---
+
+## 10. Mixed audience, 10 groups of 4, report and peer coaching (29 Nov 2026, 22:45)
+
+Input (Andrei, 22:39–22:41): the public is very mixed — lawyers, economists, doctors, politicians, a few engineers.
+**10 groups of 4.** Each group writes a **short report**. The mark = **peer review of the presentation during the
+exercise + instructor mark of the report**, and the report must show the peer comments. The peer review should
+work as **coaching**, not only as a mark.
+
+Note: this differs from the "technology major" audience in `claude/am-course-assessment.md` and is closer to the
+mixed group of `00_executive_day.md`. The exercise below is written for the mixed group.
+
+### 10.1 What changes for a mixed audience
+- **One case for all ten groups.** Every group is the same company's task force facing the same decision, so the
+  model compares ten answers to the same question (the best debrief chart). Option: two cases (5 groups each,
+  e.g. aviation part and repair) if more variety is wanted.
+- **Fewer, plain-language decisions** (five instead of seven), each with 3 options written as business choices,
+  no process jargon. The technical facts are in the case sheet, not in the options.
+- **Roles by profession, one per person** (the group of 4 is mixed by the instructor):
+
+| Role | Natural profile | Owns in the case |
+|---|---|---|
+| Operations and technology | engineer, or anyone at ease with it | which part, which route, what is realistic in time |
+| Law and regulation | lawyer | who must approve, liability, design approval, the authority's rule card |
+| Economics and contracts | economist, finance | cost, contracts (selling parts vs flight hours), supplier model |
+| Risk, safety and public affairs | doctor, politician | class of part and consequence of failure (doctors know device classes), sovereignty (Chinese machine), communication when the defect appears |
+
+- The **authority desk** (instructor) and the **rule card** stay: they suit lawyers and politicians, and they keep
+  every outcome computable.
+
+### 10.2 Decisions (plain language, to finalise)
+1. **Which part first?** low-risk part (class D/C), medium-risk part (class B), or wait one year.
+2. **Who makes it and holds the approval?** ourselves, a partner who designs and builds, or a supplier who only
+   builds to our drawing.
+3. **How to get approval?** part by part, approve the process first, or climb step by step (D → C → B).
+4. **Which machine and powder?** qualified Western machine, cheaper Chinese machine, or no machine (bureau).
+5. **What if a defect is found?** (inject at mid-work) who decides and what we do: stop everything, trace and
+   isolate the lot, or continue with extra checks.
+Plus a forecast: cost and date of the first approved part.
+
+### 10.3 Run of the two hours
+| Time | Block |
+|---|---|
+| 0:00–0:10 | Briefing: company, rule card, roles, how marks work, coaching card |
+| 0:10–0:50 | Group work (40 min): decisions 1–4 and forecast on a decision card; one question may be filed at the authority desk |
+| 0:30 | Inject during the work: the defect; decision 5 added (10 min inside the block) |
+| 0:50–1:20 | **Pitches in two pods of 5 groups, in parallel** (two circles in the room; instructor in one, an assistant or volunteer timekeeper in the other). Per group: 3 min pitch + 2 min written coaching by the 4 other groups. 5 × 5 = 25 min + changeover |
+| 1:20–1:45 | Reveal and debrief: ten decision cards in the model, gates, three reference answers, the traps; chart of the ten groups |
+| 1:45–2:00 | Coaching cards handed to each group; report instructions; exit ticket |
+
+Each group gives 4 coaching cards and receives 4.
+
+### 10.4 Coaching card (peer review written as coaching)
+One card per pitch, filled by the reviewing group together in 2 minutes. Scores are anchored, the words are
+feed-forward.
+
+| Part | Content |
+|---|---|
+| Scores 1–4 on four criteria | (a) clear decision and argument; (b) risks and approvals understood (class of part, who approves); (c) money and contract logic; (d) all four roles visible in the pitch |
+| **Keep** | one thing that convinced us |
+| **Try** | one concrete change that would make the decision stronger ("If we were you, we would…") |
+| **Ask** | one question the board would ask you |
+| Reviewing group | name (cards are not anonymous to the instructor; shown to the group without scores of individual reviewers if preferred) |
+
+Anchors for the 1–4 scale given on the card (1 = missing, 2 = mentioned, 3 = argued, 4 = argued with the case data).
+"Keep / Try / Ask" are the coaching vision: each comment points to the next version, the report.
+
+### 10.5 The report (after the session)
+Short: **2 pages + the decision card as annex**, due e.g. one week later. Structure:
+1. **Decision** (half a page): the five choices and the forecast, as presented.
+2. **Argument** (half a page): why, using the case data and the rule card; one paragraph per role.
+3. **Response to coaching** (half a page): the four "Try" and "Ask" comments received, and for each:
+   *adopted* (what changed) or *not adopted* (why). The four coaching cards go in the annex.
+4. **What we learned** (half a page): one lesson from the debrief and what the group would decide now, saying
+   clearly what is hindsight (outcome known) and what is a better decision.
+
+### 10.6 Marks (weights to confirm)
+| Component | Weight (proposal) | Who | How |
+|---|---|---|---|
+| Pitch, peer score | 30 % | the 4 reviewing groups | median of the four card totals (median limits friends and grudges); instructor may correct an outlier |
+| Report | 60 % | instructor | rubric below |
+| Quality of the coaching the group gave | 10 % | instructor | the 4 cards the group wrote: specific, actionable, kind (rewards good coaching; discourages "all 4s") |
+
+Report rubric (instructor, 0–4 each): decision quality against the model (gates passed, robust vs trap choices,
+judged on the decision not the luck); argument and use of the case data; regulation and risk understood;
+**response to coaching** (each comment handled, reasons given); lessons and honest separation of hindsight; clarity
+and length respected.
+
+### 10.7 Materials to build (replaces §6 and §8.5)
+1. Case sheet (2 pages, plain language) + rule card of the authority desk (1 page, "simplified for the exercise").
+2. Decision card (one page, five choices + forecast).
+3. Inject card.
+4. Coaching card (A5, 40+ copies) and pod plan (which group in which pod, pitch order).
+5. Decision model (claude.ai spreadsheet): ten cards in, gates, value, regret, three reference answers, chart of the
+   ten groups; peer marks sheet (median, coaching mark) and report marks. Answers out of the public repo.
+6. Report template (doc) and report rubric.
+7. Short deck (editable `.pptx`, brief §3a): briefing, rule card, pod plan, debrief.
+8. Instructor guide (doc): reference answers, traps, debrief questions, how to mark.
