@@ -58,7 +58,7 @@ The schedule you asked for (4-min pitches, 15-min pause, 15-min discussion) need
 | 13 | Pause | 15:00 |
 | 14 | Results | Ten groups on one chart: expected value vs regret, gates marked (filled live) |
 | 15 | Three reference answers per subject | Best if the plan comes true · best on average · most robust (filled from the instructor sheet) |
-| 16 | The traps and where they come from | Chinese machine for a class B part; consolidation lost with build-to-print; structural cold spray with no public standard; per-build records; "continue" with a class B part. Links: aviation `supplier-models`, `ex-787`; repair `approval-chain`, `airbus-classes`, `state-2026`; risk `cls-aviation` |
+| 16 | The traps and where they come from | Filled from the instructor sheet, each trap linked to its slide in the aviation, repair and risk decks |
 | 17 | What the coaching said | Three themes from the 30 cards |
 | 18 | Your report | Structure, deadline, rubric |
 
