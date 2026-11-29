@@ -232,3 +232,90 @@ same data, different organisations, different results.
   answers, a sheet to type each team's cards, results and regret chart on screen.
 - Instructor guide (claude.ai doc): reference answers with the reasoning, the traps, debrief questions.
 - In the repo: case sheets, cards, deck (editable `.pptx`, brief §3a) — no answers.
+
+---
+
+## 9. Recheck against the FAA–EASA material of the aviation, repair and risk decks (29 Nov 2026, 22:45)
+
+Slides reread: aviation `supplier-models`, `supplier-chain`, `ex-787`, `ex-frce`, `ex-etihad`, `catalyst-2`,
+`state-2026`; repair (claude.ai deck) `approval-chain`, `airbus-classes`, `repair-models`, `digital-chain`,
+`state-2026`, `where-scale`; risk `cls-aviation`, `cls-space`. Regulatory texts named there: FAA AC 33.15-3
+(2023), EASA CM-S-008 Issue 04 (Sept 2025), ASTM F3572-22, EASA Part 21 Subpart M, Part-145, FAA Order
+8110.37, Part 43, CS-25 / AC 25.1309-1B, NASA NPR 8705.4A, 14 CFR 460.45.
+
+### 9.1 What the decks say that the plan in §8 got wrong or left out
+| Lesson in the decks | Where | Consequence for the exercise |
+|---|---|---|
+| **Key process variables are frozen.** A new machine, powder or parameter set means requalification (AC 33.15-3, CM-S-008) | aviation `supplier-models` | A "shared fleet" cannot move a qualified part freely between machines. Each part is qualified on one machine + powder + parameter set. Moving it, or changing powder supplier, costs a requalification. The fleet choice (D2) and the powder contract are **binding**, not a flexible pool |
+| **Material and process specs are part of the approved design; the part maker is the material maker** (FAA, NIAR) | aviation `supplier-models` | The supplier model decides who carries the qualification. Replace "make / partner / buy" with the deck's **three supplier models**: in-house chain (GE), design-and-build partner (Divergent for GA-ASI), build-to-print. Build-to-print cannot consolidate parts |
+| **Certification effort is proportionate to criticality**: part classes A–D (CM-S-008 Table 1, from ASTM F3572-22) | risk `cls-aviation`, repair `airbus-classes` | Use the four classes formally in the model: qualification time and cost per class. Class A is out of reach within the exercise horizon |
+| **Climb the classes one step at a time**: Airbus DS cold-spray repairs are class D today, then C, B, A, each step needing a stricter quality level and data | repair `airbus-classes` | New option "start at class D and climb" vs "go straight to class B". The same lesson as the space make-or-buy ladder ("climb, do not jump") |
+| **Process approval as an investment**: Norsk Titanium parts approved one by one until the process is approved, then new parts need no individual certification. Each FRCE part needed its own qualification (three parts in under six months) | aviation `ex-787`, `ex-frce` | New decision: qualify **part by part** or invest first in **process qualification** (expensive up front, cheap for later parts). The model can show the break-even in number of parts |
+| **Time scale**: Catalyst certified about ten years after launch, with more than 20 new Part 33 requirements | aviation `catalyst-2` | Qualification is the long pole: the dates in the case must respect it; a unit that plans a new engine part in two years is unrealistic |
+| **No generic approval for a repair.** TC holder → design organisation (EASA DOA, Part 21 Subpart M; FAA DER / ODA, Order 8110.37) qualifies the process and approves each repair → CVE validates test plans → Part-145 shop performs → operator applies | repair `approval-chain` | The repair unit must say **who holds the design approval**: the OEM's network, its own DOA as an independent MRO (partial data, reverse engineering), or a military depot (repair deck `repair-models`) |
+| **Who gains from repair depends on the contract**: under flight-hour or uptime deals the OEM gains from repairing; selling parts, repairs cut into new-part sales | repair `repair-models` | Contract model becomes a case parameter for the repair unit; it changes which option is best |
+| **Anomalies (porosity, lack of fusion) are acceptable only within the type-design limits; beyond, they are defects for the material review board (MRB)** | repair `approval-chain` notes | The inject must be routed: production does not decide alone; the MRB and the design holder decide; the TC holder issues the continued-airworthiness instructions. Routing becomes a scored item |
+| **Repair maturity**: blade-tip DED routine (10 M+ blades), P&W rolling out GTF case repair; structural cold spray still in test, no public standards; ~10 % penetration (Optomec, 2022) | repair `state-2026`, `where-scale` | Structural cold-spray repair is a trap if chosen for class B within the horizon; class D functional repair is safe but small |
+| **Space is regulated differently**: risk accepted per mission; FAA licenses launches for public safety; no occupant safety level certified (14 CFR 460.45); payload classes A–D (NPR 8705.4A) pair a class A payload with a launcher with a long record | risk `cls-space` | The space unit is not gated by a part certificate but by **customers**: a launch failure costs the manifest (space deck: a first success keeps doors open). Different gate, same organisation |
+
+### 9.2 Revised exercise: "One AM centre under the authority's rules"
+Same frame (one fictional company, aviation / repair / space units, one metal AM centre, two hours, closed
+menus, pre-computed model). Three changes:
+
+1. **The instructor plays the authority** (an "EASA / FAA desk", fictional and simplified) and, for space, the
+   customers' insurer. The desk applies a **published rule card** handed out at the start:
+   - qualification time and cost per part class (D, C, B; A not available in the horizon);
+   - first part on a new process pays process qualification; with process approval, later parts pay less;
+   - any change of machine, powder supplier or parameter set on a qualified part = requalification;
+   - a repair needs a design approval holder; an MRO without design data pays extra tests (reverse engineering);
+   - anomalies beyond the type-design limits go to the MRB; production cannot release them.
+   Because the rules are published, every outcome is computable and explainable at the debrief.
+2. **Roles inside each unit mirror the approval chain**: design organisation (design authority, DOA),
+   production (process, machine, powder), quality / MRB, supply chain, finance. For the repair unit, the
+   Part-145 shop replaces production. The unit head keeps the pitch.
+3. **Decisions revised:**
+
+| Step | Options |
+|---|---|
+| D1 Part and class, per unit | aviation: cabin or bracket part (C or D) / secondary-structure part (B) / delay. Repair: functional repair class D (e.g. corrosion protection) / DED blade-tip repair with OEM data (B) / structural cold-spray repair (C–B, trap). Space: printed chamber in-house / bureau / several mid-size machines |
+| D2 Process, machine, powder | fixed for each qualified part (frozen variables); a Western qualified fleet machine or a cheaper Chinese large-format machine |
+| D3 Supplier model | in-house chain · design-and-build partner · build-to-print |
+| D4 Qualification strategy | part by part · process qualification first · class ladder (D → C → B) |
+| D5 Traceability and monitoring | per build · per part (machine, powder lot, reuse cycle, melt-pool data) |
+| D6 Forecast | cost and date of the first qualified part (scored at the reveal) |
+| D7 Response to the defect | routing (who decides: production, MRB, design holder, TC holder) + action (quarantine all / trace and quarantine the lot / continue with inspection) |
+
+### 9.3 Scoring, revised
+1. **Two gates** (fail whatever the money): (a) safety — a class A or B part with an unresolved defect left in
+   service; (b) compliance — a qualified part moved to another machine or powder without requalification, or a
+   repair released without a design approval holder.
+2. Value over three years (expected and at the revealed scenario) and regret, as in §8.
+3. Time to the first qualified part, per unit, against its deadline.
+4. Defect: correct routing (MRB → design holder → TC holder) + cost of the action (depends on D5).
+5. Forecast accuracy (D6).
+6. Argument quality 0–3 per card.
+
+Expected reference answers to build into the figures (to check in the model):
+- **Best if the plan comes true:** aviation goes to class B with process qualification first; a large machine.
+- **Most robust:** class ladder (D → C → B), qualified Western machine for aviation, per-part traceability,
+  repair through the OEM's design approval.
+- **Trap answers:** Chinese machine for the aviation part (full machine qualification eats the saving); structural
+  cold-spray repair for class B; build-to-print for a part whose value is consolidation; per-build traceability.
+
+### 9.4 Run of the two hours (unchanged in time, new content)
+| Time | Block |
+|---|---|
+| 0:00–0:10 | Briefing + rule card of the authority desk |
+| 0:10–0:35 | Round 1: D1, D3, D4, D6 per unit; units may file one question at the authority desk |
+| 0:35–0:55 | Round 2: D2 and D5 for the AM centre (machines and powder are now binding) |
+| 0:55–1:10 | Inject: CT finds lack-of-fusion porosity on one machine; units choose D7 |
+| 1:10–1:20 | Reveal: model results, gates, scenario |
+| 1:20–1:50 | Debrief against the three reference answers; one slide per lesson from §9.1 |
+| 1:50–2:00 | Takeaways and exit ticket |
+
+### 9.5 To check before building
+- The rule card simplifies CM-S-008 Issue 04 and AC 33.15-3: wording to check against the texts, and label it
+  "simplified for the exercise".
+- Exact EASA subpart for repair design approval (the deck says Part 21 Subpart M) and the FAA routes (DER / ODA,
+  Order 8110.37; minor repairs Part 43): as in the repair deck; check against the regulations.
+- Continued airworthiness and occurrence reporting steps in the inject: keep generic unless checked.
