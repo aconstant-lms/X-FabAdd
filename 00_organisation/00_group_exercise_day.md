@@ -1,0 +1,170 @@
+# Group exercise day: forecasting in the morning, organising in the afternoon
+
+EXED Polytechnique — Additive Manufacturing, by Andrei Constantinescu 2027.
+Proposal of 29 November 2026 (prospective, nothing built yet). For Andrei to choose and adjust.
+
+Audience: executive master, technology major (see `claude/am-course-assessment.md` in the claude.ai project).
+Assumption to confirm: 20–30 participants, one room plus wall space, about 7 hours of contact time.
+
+---
+
+## 1. Idea of the day
+
+The two exercises answer two questions a technology leader faces, in that order:
+
+| | Morning | Afternoon |
+|---|---|---|
+| Question | **Which technology will be ready, and when?** | **How do we organise to use it safely and profitably?** |
+| Material | Polymers (chapter 02, existing exercise "Polymer AM 2022 → 2026") | Metals (chapter 02) + aviation, repair, space, risk (chapter 04) |
+| Skill trained | Forecasting: maturity index, bets, Brier score | Organising: roles, shared resources, qualification, crisis, board decision |
+| Unit of work | Team studies outside companies | Team **is** a business unit of one company |
+| Output | Bets and a maturity wall | A programme plan, a crisis response and a board decision |
+
+Thread between the two: the polymer debrief ends on Takeuchi & Nonaka (1986), overlapping phases and
+self-organising teams. The afternoon puts the same teams inside one organisation and tests that idea on
+metal parts, where a wrong part can hurt people (risk deck, classes of parts).
+
+**Same teams all day.** Morning teams keep their names and roles; the afternoon gives each team a business unit.
+
+---
+
+## 2. Subjects proposed for the afternoon
+
+Five candidate subjects. Each draws on existing decks, so little new content is needed.
+
+### S1. "One plant, three business units" — recommended core
+A fictional company with an aviation unit, a repair (MRO) unit and a space unit shares **one metal AM
+centre** and **one budget**. Each unit brings a candidate part; together they must agree on the machine
+fleet, the powder contracts, the qualification staff and the way the AM centre is organised.
+- Uses: aviation (applications, qualified machine fleets), repair (DED, cold spray, repair qualification),
+  space (make-or-buy ladder, cadence risk), metal deck part 7 (powders, machine prices, China), risk deck
+  (classes A–D, consequence of failure).
+- Why it fits: it is an organisation exercise by construction — competing priorities, shared assets,
+  governance, not only a technical choice.
+
+### S2. "The undetectable defect" — crisis inject (risk deck)
+Mid-afternoon, a fictional quality alert hits the AM centre: porosity found by CT in parts from one machine,
+or one powder lot out of oxygen specification after many reuse cycles. Teams must trace what is affected,
+decide ground / inspect / continue, and say who informs whom (customer, authority, press).
+- Uses: risk deck part 3 (Sioux City, Qantas 32, Eschede: one hidden defect, many consequences; lessons on
+  undetectable defects), metal deck part 6 (defects, fatigue) and powder reuse.
+- Why it fits: the best way to show that traceability and the digital thread are organisation questions.
+  Works as a 20–25 min inject inside S1, not as a separate exercise.
+
+### S3. "Repair instead of replace" — repair-led alternative
+An operator (airline, navy or rail) faces long lead times or obsolete parts: new casting, machined
+replacement, DED repair, cold-spray repair or a digital warehouse. Teams choose a route per part family and
+a qualification path for repairs.
+- Uses: repair deck, metal supply redistribution items (DED machines, scrap-to-powder), the existing
+  Deutsche Bahn workshop (`04_industries/rail/04_rl_db_workshop.md`).
+- Fallback if the room has few aerospace profiles; can also be the repair unit's case inside S1.
+
+### S4. "Boreal Launch scales up" — space-led alternative
+Extends space exercise 2 (Boreal Launch, make-or-buy) to the whole organisation: in-house line vs bureau,
+large-format LPBF vs several mid-size machines, cadence at plan and at half plan, then a pre-mortem.
+- Uses: space deck parts 2–3 and exercises 2–3 as they are.
+- Risk: overlaps with the space workshop if both are taught; better as the space unit's case inside S1.
+
+### S5. "Western or Chinese machines?" — sourcing and sovereignty debate
+A structured debate: buy cheaper large-format Chinese LPBF or qualified Western machines, with powder
+sourcing and export questions.
+- Uses: metal deck part 7 (machine price vs build volume, tier estimates for Chinese machines, China
+  shipments, powder makers).
+- Short (30 min) and lively; good as one decision inside S1 rather than a full afternoon.
+
+**Proposal:** S1 as the frame, with S2 as the inject, and S3, S4, S5 feeding the three units' cases and one
+shared decision. One afternoon, one story, every chapter-04 deck used.
+
+---
+
+## 3. The company (S1), sketch
+
+Fictional company, name to choose (all names, parts and figures fictional and marked "illustrative").
+
+| Unit | Candidate part (example) | Class of part (risk deck) | Likely processes | Main tension |
+|---|---|---|---|---|
+| Aviation | Titanium bracket or fuel-system part, LPBF, a few thousand per year | B (or A if primary structure) | LPBF; plasma-wire DED for large Ti | Qualification time vs entry into service date |
+| Repair (MRO) | Blade-tip or housing repair, a few hundred per year | B–C | Powder DED, hybrid DED + milling, cold spray | Repair approval; variable incoming parts |
+| Space | Thrust chamber for an expendable small launcher, tens per year | A for the mission, no humans on board | Large-format LPBF (copper, nickel alloys) | Cadence uncertainty; large machine needed |
+| Optional 4th: Rail / industrial | Obsolete spare parts, low volume, many references | C–D | LPBF, binder jetting, WAAM, polymer | Many parts, little revenue per part |
+
+Shared AM centre: budget for a limited number of machines (e.g. one large-format LPBF *or* two mid-size LPBF
++ one DED cell), one powder contract per alloy family, a fixed number of quality engineers, one CT scanner.
+Figures to be built from the metal deck tables (`02_technologies/tables/`): machine prices, powder prices,
+machine hour, and marked illustrative.
+
+### Roles inside each team (5–6 people)
+- **Unit head** — owns the pitch and the final choice.
+- **Engineering / process** — process and machine choice, build rate, design for AM.
+- **Quality and certification** — class of part, qualification plan, inspection, traceability.
+- **Supply chain** — machines, powder (origin, reuse, price), make / partner / buy.
+- **Finance** — cost over three years, at plan and at half plan (space deck lesson).
+- **Risk officer** (6th person, or held by quality) — failure scenarios, the inject.
+
+Two cross-team roles, played by the instructor or volunteers: **AM centre manager** (allocates machine
+hours) and **CFO** (holds the budget). A guest from industry can chair the board.
+
+---
+
+## 4. Proposed run of the day
+
+### Morning — polymers, forecasting (existing material)
+As in the polymer instructor guide (claude.ai doc, see `claude/am-polymer-exercise-status.md`):
+
+| Time | Block |
+|---|---|
+| 9:00–10:00 | Polymer lecture (deck parts 2–7: processes, prices, box, clocks, interface, physics, maturity index) |
+| 10:00–10:15 | Teams formed for the day; roles given |
+| 10:15–10:30 | Break |
+| 10:30–12:15 | Exercise "Polymer AM 2022 → 2026": canvas, bets, research, wall, duels |
+| 12:15–12:30 | Debrief: 2026 status, Brier scores, Takeuchi & Nonaka → "this afternoon you become one organisation" |
+
+### Afternoon — metals, organising (new)
+
+| Time | Block | Content | Source decks |
+|---|---|---|---|
+| 13:30–14:20 | Metal essentials | Four processes, physics short, defects, machines, powders, prices, China, market | Metal deck parts 2, 6, 7 |
+| 14:20–14:30 | Briefing | The company, the AM centre, the budget, the rules; case sheet per unit | New |
+| 14:30–15:15 | **Round 1 — unit plan** | Each unit fills an A3 canvas: part and class, process and machine, powder, qualification path and time, cost at plan and half plan, make / partner / buy. Teams may reuse their morning maturity index for metal processes | Aviation, repair, space, risk |
+| 15:15–15:30 | Break | | |
+| 15:30–16:00 | **Round 2 — shared AM centre** | Units negotiate the machine fleet, machine hours, powder contracts and quality staff within the budget; choose how the AM centre is organised: central, embedded in units, or outsourced to a bureau. One sourcing decision: Western or Chinese large-format machine (S5) | Metal deck part 7, space make-or-buy ladder |
+| 16:00–16:25 | **Inject — the defect** | Quality alert (S2). Each unit: which of its parts are affected, what it does now, who it informs, what it costs. The AM centre manager must also decide for the machine | Risk deck part 3 |
+| 16:25–16:55 | **Board** | 3-minute pitch per unit + one joint proposal for the AM centre; board questions; decision on budget split and organisation model | Space deck board format |
+| 16:55–17:20 | Debrief | What the organisation chose and why; link to the morning (maturity ≠ readiness to organise); pre-mortem "It is 2029, our AM centre was closed. Why?" (space exercise 3 format, 6 min); takeaways | Space deck, risk deck |
+| 17:20–17:30 | Exit ticket | One decision to revisit, one question for your team, one person to call | Space deck close |
+
+Short version (2 h 30 afternoon): skip the metal essentials if the metal lecture was given before, merge
+rounds 1 and 2, keep the inject and a 20-min board.
+
+---
+
+## 5. Scoring and debrief
+- **Board rubric** (to build, 12 points like the polymer canvas): part choice matches class of part;
+  process and machine justified by physics and volume; qualification path and time realistic; supply risks
+  named (powder, machine origin); cost robust at half plan; organisation model argued.
+- **Inject score**: time to identify affected parts (traceability), quality of the decision, communication.
+- **Link with the morning**: units that used the maturity index for metal processes vs those that did not.
+- Takeaways to aim for: the class of part decides the pace; qualification is the long pole and an
+  organisational project; one shared AM centre needs a clear owner and rules for machine hours; traceability
+  is decided before the defect, not after; choose the plan that survives half the volume.
+
+---
+
+## 6. Materials to build (if Andrei chooses S1 + S2)
+1. Case sheets: company, AM centre, budget; one page per unit (part, volumes, dates, constraints) —
+   all figures illustrative, built from `02_technologies/tables/`.
+2. A3 canvas for round 1; negotiation sheet for round 2 (machine hours, budget).
+3. Inject cards (2–3 variants: machine porosity, powder lot, cracked repair) with timed follow-up messages.
+4. Board rubric and inject score sheet.
+5. Slides: a short claude.ai deck in the EXED Additive Manufacturing design system (mission, company,
+   rounds, inject, board, debrief), exported as an editable `.pptx` (brief §3a). Probable folder:
+   `02_technologies/` (metal exercise) or a new `04_industries/` topic — to decide.
+6. Instructor guide (claude.ai doc) with the answer hints; answers stay out of the public repo.
+7. Optional: the chapter 05 cost calculator (exercise A) as a tool for the finance roles.
+
+## 7. Questions for Andrei
+1. Hours available, and is the metal lecture given the same afternoon or earlier?
+2. Number of participants and their industries (decides 3 or 4 units, and S1 vs S3).
+3. One fictional company (proposed) or a real company setting (e.g. Deutsche Bahn for rail)?
+4. Is a guest from industry available to chair the board?
+5. Keep the space workshop separately? If yes, the space unit's case must not repeat Boreal Launch.
