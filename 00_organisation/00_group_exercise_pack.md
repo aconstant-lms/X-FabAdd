@@ -39,7 +39,15 @@ The schedule you asked for (4-min pitches, 15-min pause, 15-min discussion) need
 
 ---
 
-## 2. Slides (plan, about 18 slides, EXED design system)
+## 2. Slides — instructor deck
+
+Built: `04_industries/exercise/slides/04_ex_instructor_deck.pptx` (19 editable slides, course style; generator
+`04_ex_instructor_deck_build.py`). Speaker notes are the run script (clock time, what to say, what to do). In this
+public version the reference-answer and trap slides (15–17) are left to fill; a private version with the answers is
+built with `--answers` from a file kept outside the repo (see the instructor sheet). The plan below was the starting point;
+the deck adds a cover with the disclaimer, a split of the reference answers per subject, and an editable results chart.
+
+Plan (about 18 slides, as first proposed)
 
 | # | Slide | Content |
 |---|---|---|
