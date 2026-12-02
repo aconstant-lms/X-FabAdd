@@ -228,7 +228,10 @@ def refresh_indexes(captions: dict[str, str] | None = None) -> None:
                 rows.setdefault(name, {c: "" for c in INDEX_COLS} | {"file": name})
         for name, row in rows.items():
             key = f"{ch}/figures/{name}"
-            row["slides"] = "; ".join(sorted(set(use.get(key, []))))
+            # keep references that are not deck slides (e.g. a workshop .md), rescan the decks
+            other = [r.strip() for r in (row.get("slides") or "").split(";")
+                     if r.strip() and not re.search(r"\.pptx:\d+$", r.strip())]
+            row["slides"] = "; ".join(sorted(set(use.get(key, [])) | set(other)))
             if captions.get(key) and not row["caption"]:
                 row["caption"] = captions[key]
         write_index(ch, rows)
