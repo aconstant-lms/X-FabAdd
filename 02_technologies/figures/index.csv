@@ -1,5 +1,4 @@
 file,slides,caption,source,credit,license,notes
-(not in repo) 02_k02_ampower_polymer_landscape.jpg,,Polymer AM landscape: 17 technology principles by feedstock and polymer class,"AMPOWER Insights Vol. 11, Additive Manufacturing: new polymer technologies, Nov. 2022, p. 9 (www.ampower.eu); extracted at 400 dpi",AMPOWER GmbH & Co. KG,"to check: AMPOWER material, permission needed before adding to the public repo",uploaded to the claude.ai deck only
 02_a00_colour_convention.pdf,,,,Andrei Constantinescu,own drawing,vector export
 02_a00_colour_convention.png,02_technologies_old_2026-11-09.pptx:3,"Colour convention: kitchen and industrial materials, mould, tools, fluid, force, heat, radiation, electricity, chemistry",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_a00_colour_convention.tex; build: python tools/build_figures.py
 02_a00_colour_convention.tex,,,,Andrei Constantinescu,own drawing,TikZ source
@@ -191,6 +190,7 @@ file,slides,caption,source,credit,license,notes
 02_k01_maturity_index.pdf,,,,Andrei Constantinescu,own drawing,vector export
 02_k01_maturity_index.png,02_technology_polymer.pptx:52,"Technology readiness of polymer AM: AMPOWER Maturity Index 2022 (open markers) and indicative 2026 positions (filled markers, course estimate, not an AMPOWER rating)","AMPOWER Insights Vol. 11 (Nov. 2022) pp. 11, 70, digitised; 2026 status from company sites and trade press (tables/02_ampower_maturity_2022_2026.csv)",Andrei Constantinescu,own drawing,chart source: 02_k01_maturity_index.py
 02_k01_maturity_index.py,,,,Andrei Constantinescu,own drawing,chart source (matplotlib)
+02_k02_ampower_polymer_landscape.jpg,02_technology_polymer.pptx:36,Polymer AM landscape: 17 technology principles by feedstock and polymer class,"AMPOWER Insights Vol. 11, Additive Manufacturing: new polymer technologies, Nov. 2022, p. 9 (www.ampower.eu); extracted at 400 dpi",AMPOWER GmbH & Co. KG,"to check: AMPOWER material, permission needed before adding to the public repo",uploaded to the claude.ai deck only
 02_k03_maturity_2022.pdf,,,"AMPOWER Insights Vol. 11 (Nov. 2022) pp. 11, 70; tables/02_ampower_maturity_2022_2026.csv",Andrei Constantinescu,own drawing,vector export
 02_k03_maturity_2022.png,02_technology_polymer.pptx:41; 02_technology_polymer.pptx:49,"AMPOWER Maturity Index 2022 only: 17 classes and the ten exercise companies, numbered as the groups","AMPOWER Insights Vol. 11 (Nov. 2022) pp. 11, 70; tables/02_ampower_maturity_2022_2026.csv",Andrei Constantinescu,own drawing,
 02_k03_maturity_2022.py,,,,Andrei Constantinescu,own drawing,chart source (matplotlib)
