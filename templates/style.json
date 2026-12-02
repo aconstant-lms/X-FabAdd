@@ -12,7 +12,8 @@
     "hide_on_cover": true,
     "cover_layouts": [
       "SECTION",
-      "Title Slide"
+      "Title Slide",
+      "Title and body"
     ]
   },
   "fonts": {

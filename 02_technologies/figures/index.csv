@@ -1,116 +1,116 @@
 file,slides,caption,source,credit,license,notes
 (not in repo) 02_k02_ampower_polymer_landscape.jpg,,Polymer AM landscape: 17 technology principles by feedstock and polymer class,"AMPOWER Insights Vol. 11, Additive Manufacturing: new polymer technologies, Nov. 2022, p. 9 (www.ampower.eu); extracted at 400 dpi",AMPOWER GmbH & Co. KG,"to check: AMPOWER material, permission needed before adding to the public repo",uploaded to the claude.ai deck only
 02_a00_colour_convention.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_a00_colour_convention.png,02_technologies.pptx:3,"Colour convention: kitchen and industrial materials, mould, tools, fluid, force, heat, radiation, electricity, chemistry",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_a00_colour_convention.tex; build: python tools/build_figures.py
+02_a00_colour_convention.png,02_technologies_old_2026-11-09.pptx:3,"Colour convention: kitchen and industrial materials, mould, tools, fluid, force, heat, radiation, electricity, chemistry",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_a00_colour_convention.tex; build: python tools/build_figures.py
 02_a00_colour_convention.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_a01_process_groups.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_a01_process_groups.png,02_technologies.pptx:6,"Six ways of making: the DIN 8580 groups, 1 shaping (EN/FR/DE); COHESION created / increased / atoms rearranged in red",after DIN 8580; Ashby 2016 ch. 6,Andrei Constantinescu,own drawing,source: 02_a01_process_groups.tex; build: python tools/build_figures.py
+02_a01_process_groups.png,02_technologies_old_2026-11-09.pptx:6,"Six ways of making: the DIN 8580 groups, 1 shaping (EN/FR/DE); COHESION created / increased / atoms rearranged in red",after DIN 8580; Ashby 2016 ch. 6,Andrei Constantinescu,own drawing,source: 02_a01_process_groups.tex; build: python tools/build_figures.py
 02_a01_process_groups.tex,,,,Andrei Constantinescu,own drawing,TikZ source
-02_ashby_materials_evolution.png,02_technologies.pptx:5,Evolution of engineering materials with time,"M. F. Ashby, Materials Selection in Mechanical Design (Butterworth-Heinemann)",M. F. Ashby,to check: permission needed before adding to the public repo,missing: placeholder on the slide
+02_ashby_materials_evolution.png,02_technologies_old_2026-11-09.pptx:5,Evolution of engineering materials with time,"M. F. Ashby, Materials Selection in Mechanical Design (Butterworth-Heinemann)",M. F. Ashby,to check: permission needed before adding to the public repo,missing: placeholder on the slide
 02_b01_kitchen_primary_shaping.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_b01_kitchen_primary_shaping.png,02_technologies.pptx:8,"Kitchen 1, primary shaping: batter in a tin becomes a cake (twin: casting)",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_b01_kitchen_primary_shaping.tex; build: python tools/build_figures.py
+02_b01_kitchen_primary_shaping.png,02_technologies_old_2026-11-09.pptx:8,"Kitchen 1, primary shaping: batter in a tin becomes a cake (twin: casting)",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_b01_kitchen_primary_shaping.tex; build: python tools/build_figures.py
 02_b01_kitchen_primary_shaping.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_b02_kitchen_forming.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_b02_kitchen_forming.png,02_technologies.pptx:9,"Kitchen 2, forming: rolling pin and dough (twin: rolling, forging)",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_b02_kitchen_forming.tex; build: python tools/build_figures.py
+02_b02_kitchen_forming.png,02_technologies_old_2026-11-09.pptx:9,"Kitchen 2, forming: rolling pin and dough (twin: rolling, forging)",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_b02_kitchen_forming.tex; build: python tools/build_figures.py
 02_b02_kitchen_forming.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_b03_kitchen_separating.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_b03_kitchen_separating.png,02_technologies.pptx:10,"Kitchen 3, separating: slicing bread (twin: machining)",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_b03_kitchen_separating.tex; build: python tools/build_figures.py
+02_b03_kitchen_separating.png,02_technologies_old_2026-11-09.pptx:10,"Kitchen 3, separating: slicing bread (twin: machining)",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_b03_kitchen_separating.tex; build: python tools/build_figures.py
 02_b03_kitchen_separating.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_b04_kitchen_joining.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_b04_kitchen_joining.png,02_technologies.pptx:11,"Kitchen 4, joining: gingerbread walls and icing (twin: welding, gluing)",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_b04_kitchen_joining.tex; build: python tools/build_figures.py
+02_b04_kitchen_joining.png,02_technologies_old_2026-11-09.pptx:11,"Kitchen 4, joining: gingerbread walls and icing (twin: welding, gluing)",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_b04_kitchen_joining.tex; build: python tools/build_figures.py
 02_b04_kitchen_joining.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_b05_kitchen_coating.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_b05_kitchen_coating.png,02_technologies.pptx:12,"Kitchen 5, coating: glazing a cake (twin: painting, plating, spraying)",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_b05_kitchen_coating.tex; build: python tools/build_figures.py
+02_b05_kitchen_coating.png,02_technologies_old_2026-11-09.pptx:12,"Kitchen 5, coating: glazing a cake (twin: painting, plating, spraying)",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_b05_kitchen_coating.tex; build: python tools/build_figures.py
 02_b05_kitchen_coating.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_b06_kitchen_properties.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_b06_kitchen_properties.png,02_technologies.pptx:13,"Kitchen 6, changing properties: boiling an egg (twin: heat treatment)",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_b06_kitchen_properties.tex; build: python tools/build_figures.py
+02_b06_kitchen_properties.png,02_technologies_old_2026-11-09.pptx:13,"Kitchen 6, changing properties: boiling an egg (twin: heat treatment)",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_b06_kitchen_properties.tex; build: python tools/build_figures.py
 02_b06_kitchen_properties.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_c00_ashby_process_tree.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_c00_ashby_process_tree.png,02_technologies.pptx:14,"Process taxonomy: kingdom, family, class",after Ashby 2016 ch. 6,Andrei Constantinescu,own drawing,source: 02_c00_ashby_process_tree.tex; build: python tools/build_figures.py
+02_c00_ashby_process_tree.png,02_technologies_old_2026-11-09.pptx:14,"Process taxonomy: kingdom, family, class",after Ashby 2016 ch. 6,Andrei Constantinescu,own drawing,source: 02_c00_ashby_process_tree.tex; build: python tools/build_figures.py
 02_c00_ashby_process_tree.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_c01_sand_casting.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_c01_sand_casting.png,02_technologies.pptx:15,Sand casting,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_c01_sand_casting.tex; build: python tools/build_figures.py
+02_c01_sand_casting.png,02_technologies_old_2026-11-09.pptx:15,Sand casting,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_c01_sand_casting.tex; build: python tools/build_figures.py
 02_c01_sand_casting.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_c02_injection_moulding.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_c02_injection_moulding.png,02_technologies.pptx:16,Injection moulding,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_c02_injection_moulding.tex; build: python tools/build_figures.py
+02_c02_injection_moulding.png,02_technologies_old_2026-11-09.pptx:16; 02_technology_polymer.pptx:12,Injection moulding,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_c02_injection_moulding.tex; build: python tools/build_figures.py
 02_c02_injection_moulding.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_c03_closed_die_forging.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_c03_closed_die_forging.png,02_technologies.pptx:17,Closed-die forging,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_c03_closed_die_forging.tex; build: python tools/build_figures.py
+02_c03_closed_die_forging.png,02_technologies_old_2026-11-09.pptx:17,Closed-die forging,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_c03_closed_die_forging.tex; build: python tools/build_figures.py
 02_c03_closed_die_forging.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_c04_milling.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_c04_milling.png,02_technologies.pptx:18,Milling,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_c04_milling.tex; build: python tools/build_figures.py
+02_c04_milling.png,02_technologies_old_2026-11-09.pptx:18,Milling,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_c04_milling.tex; build: python tools/build_figures.py
 02_c04_milling.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_c05_arc_welding.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_c05_arc_welding.png,02_technologies.pptx:19,Arc welding,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_c05_arc_welding.tex; build: python tools/build_figures.py
+02_c05_arc_welding.png,02_technologies_old_2026-11-09.pptx:19,Arc welding,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_c05_arc_welding.tex; build: python tools/build_figures.py
 02_c05_arc_welding.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_c06_thermal_spray.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_c06_thermal_spray.png,02_technologies.pptx:20,Thermal spraying,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_c06_thermal_spray.tex; build: python tools/build_figures.py
+02_c06_thermal_spray.png,02_technologies_old_2026-11-09.pptx:20,Thermal spraying,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_c06_thermal_spray.tex; build: python tools/build_figures.py
 02_c06_thermal_spray.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_c07_heat_treatment_scales.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_c07_heat_treatment_scales.png,02_technologies.pptx:21,"Changing properties: temperature (x) and time (y, log: s, min, h, day) of egg, curing, tempering, quench hardening, stress relief, HIP","after Ashby, Shercliff & Cebon 2013 ch. 19; ASTM F3301",Andrei Constantinescu,own drawing,source: 02_c07_heat_treatment_scales.tex; build: python tools/build_figures.py; HIP bar in the hot-material colour
+02_c07_heat_treatment_scales.png,02_technologies_old_2026-11-09.pptx:21,"Changing properties: temperature (x) and time (y, log: s, min, h, day) of egg, curing, tempering, quench hardening, stress relief, HIP","after Ashby, Shercliff & Cebon 2013 ch. 19; ASTM F3301",Andrei Constantinescu,own drawing,source: 02_c07_heat_treatment_scales.tex; build: python tools/build_figures.py; HIP bar in the hot-material colour
 02_c07_heat_treatment_scales.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_c08_press_and_sinter.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_c08_press_and_sinter.png,02_technologies.pptx:22,Powder metallurgy: pressing and sintering,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_c08_press_and_sinter.tex; build: python tools/build_figures.py
+02_c08_press_and_sinter.png,02_technologies_old_2026-11-09.pptx:22; 02_technology_metal.pptx:10,Powder metallurgy: pressing and sintering,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_c08_press_and_sinter.tex; build: python tools/build_figures.py
 02_c08_press_and_sinter.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_c09_four_routes.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_c09_four_routes.png,02_technologies.pptx:23,"Where the geometry is stored: mould, dies, tool path, layer file",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_c09_four_routes.tex; build: python tools/build_figures.py
+02_c09_four_routes.png,02_technologies_old_2026-11-09.pptx:23,"Where the geometry is stored: mould, dies, tool path, layer file",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_c09_four_routes.tex; build: python tools/build_figures.py
 02_c09_four_routes.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_c10_hip.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_c10_hip.png,,"Hot isostatic pressing: pressure vessel, furnace, argon 100-200 MPa, pore closure",after ASTM F3301; Atkinson & Rickinson 1991,Andrei Constantinescu,own drawing,source: 02_c10_hip.tex; build: python tools/build_figures.py
+02_c10_hip.png,02_technology_metal.pptx:23,"Hot isostatic pressing: pressure vessel, furnace, argon 100-200 MPa, pore closure",after ASTM F3301; Atkinson & Rickinson 1991,Andrei Constantinescu,own drawing,source: 02_c10_hip.tex; build: python tools/build_figures.py
 02_c10_hip.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_d01_file_layer_voxel.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_d01_file_layer_voxel.png,02_technologies.pptx:25,"Part: from voxel to path to layer to part; printing strategy vs shape (digital CAD file, NURBS control points)",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_d01_file_layer_voxel.tex; build: python tools/build_figures.py
+02_d01_file_layer_voxel.png,02_technologies_old_2026-11-09.pptx:25; 02_technology_metal.pptx:3; 02_technology_polymer.pptx:3,"Part: from voxel to path to layer to part; printing strategy vs shape (digital CAD file, NURBS control points)",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_d01_file_layer_voxel.tex; build: python tools/build_figures.py
 02_d01_file_layer_voxel.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_d02_point_line_area_volume.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_d02_point_line_area_volume.png,02_technologies.pptx:40,"Addressing: point, line, area, volume",after Gebhardt & Hötter 2016 §2.4,Andrei Constantinescu,own drawing,source: 02_d02_point_line_area_volume.tex; build: python tools/build_figures.py
+02_d02_point_line_area_volume.png,02_technologies_old_2026-11-09.pptx:40; 02_technology_metal.pptx:13; 02_technology_polymer.pptx:19,"Addressing: point, line, area, volume",after Gebhardt & Hötter 2016 §2.4,Andrei Constantinescu,own drawing,source: 02_d02_point_line_area_volume.tex; build: python tools/build_figures.py
 02_d02_point_line_area_volume.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_e01_material_paths.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_e01_material_paths.png,02_technologies.pptx:27,Four material paths to a solid,after Kruth 1991; Gebhardt & Hötter 2016 §2.3; Kruth et al. 2005; Tuncer & Bose 2020,Andrei Constantinescu,own drawing,source: 02_e01_material_paths.tex; build: python tools/build_figures.py
+02_e01_material_paths.png,02_technologies_old_2026-11-09.pptx:27,Four material paths to a solid,after Kruth 1991; Gebhardt & Hötter 2016 §2.3; Kruth et al. 2005; Tuncer & Bose 2020,Andrei Constantinescu,own drawing,source: 02_e01_material_paths.tex; build: python tools/build_figures.py
 02_e01_material_paths.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_e02_clocks.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_e02_clocks.png,02_technologies.pptx:43,"Clocks: time for the material to set, log scale",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_e02_clocks.tex; build: python tools/build_figures.py
+02_e02_clocks.png,02_technologies_old_2026-11-09.pptx:43; 02_technology_metal.pptx:16; 02_technology_polymer.pptx:22,"Clocks: time for the material to set, log scale",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_e02_clocks.tex; build: python tools/build_figures.py
 02_e02_clocks.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_e03_layer_interfaces.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_e03_layer_interfaces.png,02_technologies.pptx:45,Six layer interfaces: what joins layer n to n−1,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_e03_layer_interfaces.tex; build: python tools/build_figures.py
+02_e03_layer_interfaces.png,02_technologies_old_2026-11-09.pptx:45; 02_technology_metal.pptx:18; 02_technology_polymer.pptx:24,Six layer interfaces: what joins layer n to n−1,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_e03_layer_interfaces.tex; build: python tools/build_figures.py
 02_e03_layer_interfaces.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_e04_groups_paths_matrix.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_e04_groups_paths_matrix.png,,Six DIN 8580 groups x four material paths: where each path is used (one open dot to confirm),after DIN 8580:2022; Kruth 1991; Gebhardt & Hötter 2016 §2.3,Andrei Constantinescu,own drawing,source: 02_e04_groups_paths_matrix.tex; build: python tools/build_figures.py
+02_e04_groups_paths_matrix.png,02_technology_metal.pptx:4; 02_technology_polymer.pptx:4,Six DIN 8580 groups x four material paths: where each path is used (one open dot to confirm),after DIN 8580:2022; Kruth 1991; Gebhardt & Hötter 2016 §2.3,Andrei Constantinescu,own drawing,source: 02_e04_groups_paths_matrix.tex; build: python tools/build_figures.py
 02_e04_groups_paths_matrix.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_e05_material_paths_physics.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_e05_material_paths_physics.png,,"Four material paths, physical phenomena only (compact layout)",after Kruth 1991; Gebhardt & Hötter 2016 §2.3; Kruth et al. 2005; Tuncer & Bose 2020,Andrei Constantinescu,own drawing,source: 02_e05_material_paths_physics.tex; build: python tools/build_figures.py
+02_e05_material_paths_physics.png,02_technology_metal.pptx:3; 02_technology_polymer.pptx:3,"Four material paths, physical phenomena only (compact layout)",after Kruth 1991; Gebhardt & Hötter 2016 §2.3; Kruth et al. 2005; Tuncer & Bose 2020,Andrei Constantinescu,own drawing,source: 02_e05_material_paths_physics.tex; build: python tools/build_figures.py
 02_e05_material_paths_physics.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_f02_vat_photopolymerisation.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_f02_vat_photopolymerisation.png,02_technologies.pptx:28,Vat photopolymerisation (laser SLA),own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f02_vat_photopolymerisation.tex; build: python tools/build_figures.py
+02_f02_vat_photopolymerisation.png,02_technologies_old_2026-11-09.pptx:28; 02_technology_polymer.pptx:1,Vat photopolymerisation (laser SLA),own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f02_vat_photopolymerisation.tex; build: python tools/build_figures.py
 02_f02_vat_photopolymerisation.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_f03_material_extrusion.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_f03_material_extrusion.png,02_technologies.pptx:30,Material extrusion (FFF),own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f03_material_extrusion.tex; build: python tools/build_figures.py
+02_f03_material_extrusion.png,02_technologies_old_2026-11-09.pptx:30; 02_technology_polymer.pptx:9,Material extrusion (FFF),own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f03_material_extrusion.tex; build: python tools/build_figures.py
 02_f03_material_extrusion.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_f04_material_jetting.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_f04_material_jetting.png,02_technologies.pptx:29,Material jetting,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f04_material_jetting.tex; build: python tools/build_figures.py
+02_f04_material_jetting.png,02_technologies_old_2026-11-09.pptx:29; 02_technology_polymer.pptx:8,Material jetting,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f04_material_jetting.tex; build: python tools/build_figures.py
 02_f04_material_jetting.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_f05_binder_jetting_chain.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_f05_binder_jetting_chain.png,02_technologies.pptx:32,"Binder jetting: print, cure, depowder, debind and sinter",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f05_binder_jetting_chain.tex; build: python tools/build_figures.py
+02_f05_binder_jetting_chain.png,02_technologies_old_2026-11-09.pptx:32; 02_technology_metal.pptx:9,"Binder jetting: print, cure, depowder, debind and sinter",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f05_binder_jetting_chain.tex; build: python tools/build_figures.py
 02_f05_binder_jetting_chain.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_f06_laser_powder_bed_fusion.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_f06_laser_powder_bed_fusion.png,02_technologies.pptx:33,Laser powder bed fusion,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f06_laser_powder_bed_fusion.tex; build: python tools/build_figures.py
+02_f06_laser_powder_bed_fusion.png,02_technologies_old_2026-11-09.pptx:33; 02_technology_metal.pptx:1; 02_technology_metal.pptx:6; 02_technology_polymer.pptx:11,Laser powder bed fusion,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f06_laser_powder_bed_fusion.tex; build: python tools/build_figures.py
 02_f06_laser_powder_bed_fusion.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_f07_directed_energy_deposition.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_f07_directed_energy_deposition.png,02_technologies.pptx:34,"Directed energy deposition (laser, powder)",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f07_directed_energy_deposition.tex; build: python tools/build_figures.py
+02_f07_directed_energy_deposition.png,02_technologies_old_2026-11-09.pptx:34; 02_technology_metal.pptx:7,"Directed energy deposition (laser, powder)",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f07_directed_energy_deposition.tex; build: python tools/build_figures.py
 02_f07_directed_energy_deposition.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_f08_sheet_lamination.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_f08_sheet_lamination.png,02_technologies.pptx:35,Sheet lamination,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f08_sheet_lamination.tex; build: python tools/build_figures.py
+02_f08_sheet_lamination.png,02_technologies_old_2026-11-09.pptx:35; 02_technology_polymer.pptx:10,Sheet lamination,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f08_sheet_lamination.tex; build: python tools/build_figures.py
 02_f08_sheet_lamination.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_f09_cold_spray.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_f09_cold_spray.png,02_technologies.pptx:36,Cold spray,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f09_cold_spray.tex; build: python tools/build_figures.py
+02_f09_cold_spray.png,02_technologies_old_2026-11-09.pptx:36; 02_technology_metal.pptx:8,Cold spray,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f09_cold_spray.tex; build: python tools/build_figures.py
 02_f09_cold_spray.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_f10_laser_cvd.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_f10_laser_cvd.png,02_technologies.pptx:37,Laser CVD,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f10_laser_cvd.tex; build: python tools/build_figures.py
+02_f10_laser_cvd.png,02_technologies_old_2026-11-09.pptx:37,Laser CVD,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f10_laser_cvd.tex; build: python tools/build_figures.py
 02_f10_laser_cvd.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_f11_electrochemical_am.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_f11_electrochemical_am.png,02_technologies.pptx:38,Electrochemical AM (localised electrodeposition),own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f11_electrochemical_am.tex; build: python tools/build_figures.py
+02_f11_electrochemical_am.png,02_technologies_old_2026-11-09.pptx:38,Electrochemical AM (localised electrodeposition),own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f11_electrochemical_am.tex; build: python tools/build_figures.py
 02_f11_electrochemical_am.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_f12_paste_extrusion.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_f12_paste_extrusion.png,02_technologies.pptx:31,"Paste extrusion (ceramics, concrete)",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f12_paste_extrusion.tex; build: python tools/build_figures.py
+02_f12_paste_extrusion.png,02_technologies_old_2026-11-09.pptx:31,"Paste extrusion (ceramics, concrete)",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f12_paste_extrusion.tex; build: python tools/build_figures.py
 02_f12_paste_extrusion.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_g01_twin_casting.pdf,,,,Andrei Constantinescu,own drawing,vector export
 02_g01_twin_casting.png,,"Industrial twin, primary shaping: sand casting in three steps",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_g01_twin_casting.tex
@@ -133,107 +133,107 @@ file,slides,caption,source,credit,license,notes
 02_g07_twin_sheet_rolling.pdf,,,,Andrei Constantinescu,own drawing,vector export
 02_g07_twin_sheet_rolling.png,,"Industrial twin of rolling the dough: heat the slab, roll passes, coil the strip",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_g07_twin_sheet_rolling.tex; build: python tools/build_figures.py
 02_g07_twin_sheet_rolling.tex,,,,Andrei Constantinescu,own drawing,TikZ source
-02_h01_sla_animation.gif,,"Animation: SLA, a laser spot traces each layer, platform steps down, blade recoats (700×438, 12 s, loops)","own animation (pycairo), style of the multiphoton polymerisation GIF",Andrei Constantinescu,own drawing,source: 02_h01_sla_animation.py; helper tools/iso_anim.py
+02_h01_sla_animation.gif,02_technology_polymer.pptx:6,"Animation: SLA, a laser spot traces each layer, platform steps down, blade recoats (700×438, 12 s, loops)","own animation (pycairo), style of the multiphoton polymerisation GIF",Andrei Constantinescu,own drawing,source: 02_h01_sla_animation.py; helper tools/iso_anim.py
 02_h01_sla_animation.py,,,,Andrei Constantinescu,own drawing,animation source
-02_h02_dlp_animation.gif,,"Animation: bottom-up DLP, the projector flashes the whole layer, platform peels and rises (700×438, 10 s, loops)","own animation (pycairo), style of the multiphoton polymerisation GIF",Andrei Constantinescu,own drawing,source: 02_h02_dlp_animation.py; helper tools/iso_anim.py
+02_h02_dlp_animation.gif,02_technology_polymer.pptx:6,"Animation: bottom-up DLP, the projector flashes the whole layer, platform peels and rises (700×438, 10 s, loops)","own animation (pycairo), style of the multiphoton polymerisation GIF",Andrei Constantinescu,own drawing,source: 02_h02_dlp_animation.py; helper tools/iso_anim.py
 02_h02_dlp_animation.py,,,,Andrei Constantinescu,own drawing,animation source
-02_h03_mpp_animation.gif,,Multi-photon polymerisation: femtosecond focus cures inside the resin (animation),"Femtika, femtika.lt",Femtika,courtesy of Femtika (as provided by A. Constantinescu),credited on the slide: Animation: Femtika (femtika.lt)
-02_h04_carbon_clip_animation.gif,,"CLIP / Carbon DLS: the part is pulled continuously out of the resin above an oxygen-permeable window (animation, 7x speed, 800x450, 47 frames)","Carbon, Inc., carbon3d.com; process: J. R. Tumbleston et al., Continuous liquid interface production of 3D objects, Science 347, 1349-1352 (2015), doi:10.1126/science.aaa2397; reviewed in M. Zastrow, The new 3D printing, Nature 578, 20-23 (2020), doi:10.1038/d41586-020-00271-6","Carbon, Inc.","Carbon, Inc. - reproduced for teaching (as provided by A. Constantinescu); check permission before public distribution","claude.ai deck slide vpp-example-carbon; credited on the slide: Animation: Carbon, Inc. (carbon3d.com) - CLIP after Tumbleston et al. 2015 (ref. 3 of Zastrow 2020)"
+02_h03_mpp_animation.gif,02_technology_polymer.pptx:6,Multi-photon polymerisation: femtosecond focus cures inside the resin (animation),"Femtika, femtika.lt",Femtika,courtesy of Femtika (as provided by A. Constantinescu),credited on the slide: Animation: Femtika (femtika.lt)
+02_h04_carbon_clip_animation.gif,02_technology_polymer.pptx:7,"CLIP / Carbon DLS: the part is pulled continuously out of the resin above an oxygen-permeable window (animation, 7x speed, 800x450, 47 frames)","Carbon, Inc., carbon3d.com; process: J. R. Tumbleston et al., Continuous liquid interface production of 3D objects, Science 347, 1349-1352 (2015), doi:10.1126/science.aaa2397; reviewed in M. Zastrow, The new 3D printing, Nature 578, 20-23 (2020), doi:10.1038/d41586-020-00271-6","Carbon, Inc.","Carbon, Inc. - reproduced for teaching (as provided by A. Constantinescu); check permission before public distribution","claude.ai deck slide vpp-example-carbon; credited on the slide: Animation: Carbon, Inc. (carbon3d.com) - CLIP after Tumbleston et al. 2015 (ref. 3 of Zastrow 2020)"
 02_h05_volumetric_printing.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_h05_volumetric_printing.png,,"Volumetric photopolymerisation, top views: xolography (UV light sheet crossed by a projected visible image) and tomographic printing (rotating vial, images from all angles)","own drawing (TikZ) after Regehly et al., Nature 588, 620-624 (2020) and Loterie et al., Nat. Commun. 11, 852 (2020)",Andrei Constantinescu,own drawing,source: 02_h05_volumetric_printing.tex; build: python tools/build_figures.py
+02_h05_volumetric_printing.png,02_technology_polymer.pptx:54,"Volumetric photopolymerisation, top views: xolography (UV light sheet crossed by a projected visible image) and tomographic printing (rotating vial, images from all angles)","own drawing (TikZ) after Regehly et al., Nature 588, 620-624 (2020) and Loterie et al., Nat. Commun. 11, 852 (2020)",Andrei Constantinescu,own drawing,source: 02_h05_volumetric_printing.tex; build: python tools/build_figures.py
 02_h05_volumetric_printing.tex,,,,Andrei Constantinescu,own drawing,TikZ source
+02_h06_tomographic_animation.gif,02_technology_polymer.pptx:55,"Tomographic volumetric printing (CAL): projector, rotating vial, dose builds up until the part gels","own drawing (pycairo isometric) after Kelly et al., Science 363, 1075 (2019) and Loterie et al., Nat. Commun. 11, 852 (2020)",Andrei Constantinescu,own drawing,156 frames
+02_h06_tomographic_animation.py,,,,Andrei Constantinescu,own drawing,animation source (tools/iso_anim.py)
+02_h07_lightsheet_animation.gif,02_technology_polymer.pptx:55,"Light-sheet volumetric printing (xolography): UV sheet sweeps the vat, projected slice image cures where they cross","own drawing (pycairo isometric) after Regehly et al., Nature 588, 620 (2020) and Hahn et al., Nat. Photonics 16, 784 (2022)",Andrei Constantinescu,own drawing,148 frames
+02_h07_lightsheet_animation.py,,,,Andrei Constantinescu,own drawing,animation source (tools/iso_anim.py)
+02_h08_lpbf_animation.gif,02_technology_metal.pptx:5; 04_am_aviation.pptx:30,"LPBF: galvo laser melts each powder layer, build piston down, supply piston up, blade recoats; powder removed at the end","own drawing (pycairo isometric) after King et al., Appl. Phys. Rev. 2, 041304 (2015); DebRoy et al., Prog. Mater. Sci. 92, 112 (2018)",Andrei Constantinescu,own drawing,
+02_h08_lpbf_animation.py,,,,Andrei Constantinescu,own drawing,animation source (tools/iso_anim.py)
+02_h09_ded_powder_animation.gif,02_technology_metal.pptx:5; 04_am_aviation.pptx:30,"Powder DED (LMD): coaxial nozzle blows powder into a laser melt pool, wall built bead on bead","own drawing (pycairo isometric) after Thompson et al., Addit. Manuf. 8, 36 (2015)",Andrei Constantinescu,own drawing,
+02_h09_ded_powder_animation.py,,,,Andrei Constantinescu,own drawing,animation source (tools/iso_anim.py)
+02_h10_ded_wire_animation.gif,02_technology_metal.pptx:5; 04_am_aviation.pptx:30,"Wire DED (WAAM): welding torch melts the wire from a spool in an arc, wall built bead on bead","own drawing (pycairo isometric) after Williams et al., Mater. Sci. Technol. 32, 641 (2016)",Andrei Constantinescu,own drawing,
+02_h10_ded_wire_animation.py,,,,Andrei Constantinescu,own drawing,animation source (tools/iso_anim.py)
+02_h11_cold_spray_animation.gif,02_technology_metal.pptx:5; 04_am_aviation.pptx:30,"Cold spray: de Laval nozzle, supersonic particles bond on impact without melting, tapered deposit","own drawing (pycairo isometric) after Yin et al., Addit. Manuf. 21, 628 (2018)",Andrei Constantinescu,own drawing,
+02_h11_cold_spray_animation.py,,,,Andrei Constantinescu,own drawing,animation source (tools/iso_anim.py)
 02_i01_price_vs_voxel.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_i01_price_vs_voxel.png,,"Photopolymer printers: machine price vs voxel size (log-log), one colour per technology (2PP/MPP, PµSL, DLP, MSLA, CLIP/DLS, laser SLA), Ashby-style envelopes",tables/02_printers_price_voxel.csv,Andrei Constantinescu,own drawing,prices list/launch; Carbon = 3-year subscription totals
+02_i01_price_vs_voxel.png,02_technology_polymer.pptx:56,"Photopolymer printers: machine price vs voxel size (log-log), one colour per technology (2PP/MPP, PµSL, DLP, MSLA, CLIP/DLS, laser SLA), Ashby-style envelopes",tables/02_printers_price_voxel.csv,Andrei Constantinescu,own drawing,prices list/launch; Carbon = 3-year subscription totals
 02_i01_price_vs_voxel.py,,,,Andrei Constantinescu,own drawing,chart source (matplotlib)
+02_i01_price_vs_voxel_intro.pdf,,,tables/02_printers_price_voxel.csv,Andrei Constantinescu,own drawing,vector export
+02_i01_price_vs_voxel_intro.png,02_technology_polymer.pptx:13,"Photopolymer printers, price vs voxel, without the 2026 additions (shown before the polymer exercise)",tables/02_printers_price_voxel.csv,Andrei Constantinescu,own drawing,
 02_i02_manufacturers_map.py,,,,Andrei Constantinescu,own drawing,map source (matplotlib + geopandas<1.0)
 02_i02_map_europe.png,,"Photopolymer printer makers in Europe and Israel, ring colour = technology",tables/02_printers_price_voxel.csv; coastlines Natural Earth 1:110m (public domain),Andrei Constantinescu,own drawing,co-located HQs nudged
 02_i02_map_europe.svg,,,,Andrei Constantinescu,own drawing,vector export
 02_i02_map_world.png,,"Head offices of photopolymer printer makers, ring colour = technology (aviation-map style)",tables/02_printers_price_voxel.csv; coastlines Natural Earth 1:110m (public domain),Andrei Constantinescu,own drawing,co-located HQs nudged
 02_i02_map_world.svg,,,,Andrei Constantinescu,own drawing,vector export
 02_i03_price_vs_build_volume.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_i03_price_vs_build_volume.png,,"Photopolymer printers: machine price vs build volume (log-log) with constant price-per-litre guide lines, Ashby-style technology envelopes",tables/02_printers_price_voxel.csv,Andrei Constantinescu,own drawing,prices list/launch; Carbon = 3-year subscription totals
+02_i03_price_vs_build_volume.png,02_technology_polymer.pptx:56,"Photopolymer printers: machine price vs build volume (log-log) with constant price-per-litre guide lines, Ashby-style technology envelopes",tables/02_printers_price_voxel.csv,Andrei Constantinescu,own drawing,prices list/launch; Carbon = 3-year subscription totals
 02_i03_price_vs_build_volume.py,,,,Andrei Constantinescu,own drawing,chart source (matplotlib)
-02_i04_map_europe_labels.png,,"Europe and Israel panel, labelled rings coloured by technology",tables/02_printers_price_voxel.csv; Natural Earth 1:110m (public domain),Andrei Constantinescu,own drawing,
+02_i03_price_vs_build_volume_intro.pdf,,,tables/02_printers_price_voxel.csv,Andrei Constantinescu,own drawing,vector export
+02_i03_price_vs_build_volume_intro.png,02_technology_polymer.pptx:13,"Photopolymer printers, price vs build volume, without the 2026 additions (shown before the polymer exercise)",tables/02_printers_price_voxel.csv,Andrei Constantinescu,own drawing,
+02_i04_map_europe_labels.png,02_technology_polymer.pptx:57,"Europe and Israel panel, labelled rings coloured by technology",tables/02_printers_price_voxel.csv; Natural Earth 1:110m (public domain),Andrei Constantinescu,own drawing,
 02_i04_map_europe_labels.svg,,,,Andrei Constantinescu,own drawing,vector export
 02_i04_map_slide.py,,,,Andrei Constantinescu,own drawing,map source (matplotlib + geopandas<1.0)
-02_i04_map_world_numbered.png,,"World strip, numbered rings coloured by technology (aviation map-slide layout)",tables/02_printers_price_voxel.csv; Natural Earth 1:110m (public domain),Andrei Constantinescu,own drawing,
+02_i04_map_world_numbered.png,02_technology_polymer.pptx:57,"World strip, numbered rings coloured by technology (aviation map-slide layout)",tables/02_printers_price_voxel.csv; Natural Earth 1:110m (public domain),Andrei Constantinescu,own drawing,
 02_i04_map_world_numbered.svg,,,,Andrei Constantinescu,own drawing,vector export
 02_j01_polymer_pyramid.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_j01_polymer_pyramid.png,,Printable thermoplastics by continuous-use temperature: amorphous (filament) vs semicrystalline (filament and powder),"after BCG exhibit ""A wide variety of plastics can be used for AM""",Andrei Constantinescu,own drawing,redrawn in course style; source: 02_j01_polymer_pyramid.tex
+02_j01_polymer_pyramid.png,02_technology_polymer.pptx:14,Printable thermoplastics by continuous-use temperature: amorphous (filament) vs semicrystalline (filament and powder),"after BCG exhibit ""A wide variety of plastics can be used for AM""",Andrei Constantinescu,own drawing,redrawn in course style; source: 02_j01_polymer_pyramid.tex
 02_j01_polymer_pyramid.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_j02_polymer_ashby_E_strength.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_j02_polymer_ashby_E_strength.png,,"Ashby chart of printable polymers: Young's modulus vs tensile strength, colour = process, with rigid-polymer zoom","tables/02_polymers_ashby.csv (combined Ashby table, makers' data sheets, papers)",Andrei Constantinescu,own drawing,chart
+02_j02_polymer_ashby_E_strength.png,02_technology_polymer.pptx:15,"Ashby chart of printable polymers: Young's modulus vs tensile strength, colour = process, with rigid-polymer zoom","tables/02_polymers_ashby.csv (combined Ashby table, makers' data sheets, papers)",Andrei Constantinescu,own drawing,chart
 02_j02_polymer_ashby_E_strength.py,,,,Andrei Constantinescu,own drawing,chart source (matplotlib)
 02_j03_polymer_prices.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_j03_polymer_prices.png,,"Typical price per kg of printable polymer feedstocks (filament, powder, resin)",tables/02_polymer_prices_makers.csv,Andrei Constantinescu,own drawing,chart
+02_j03_polymer_prices.png,02_technology_polymer.pptx:16,"Typical price per kg of printable polymer feedstocks (filament, powder, resin)",tables/02_polymer_prices_makers.csv,Andrei Constantinescu,own drawing,chart
 02_j03_polymer_prices.py,,,,Andrei Constantinescu,own drawing,chart source (matplotlib)
-02_j04_map_europe_labels.png,,"Polymer and feedstock makers in Europe, labelled rings by role",Natural Earth 1:110m (public domain),Andrei Constantinescu,own drawing,map
+02_j04_map_europe_labels.png,02_technology_polymer.pptx:17,"Polymer and feedstock makers in Europe, labelled rings by role",Natural Earth 1:110m (public domain),Andrei Constantinescu,own drawing,map
 02_j04_map_europe_labels.svg,,,,Andrei Constantinescu,own drawing,vector export
-02_j04_map_world_numbered.png,,"Polymer and feedstock makers, world strip, numbered rings by role",Natural Earth 1:110m (public domain),Andrei Constantinescu,own drawing,map
+02_j04_map_world_numbered.png,02_technology_polymer.pptx:17,"Polymer and feedstock makers, world strip, numbered rings by role",Natural Earth 1:110m (public domain),Andrei Constantinescu,own drawing,map
 02_j04_map_world_numbered.svg,,,,Andrei Constantinescu,own drawing,vector export
 02_j04_polymer_makers_map.py,,,,Andrei Constantinescu,own drawing,map source
 02_k01_maturity_index.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_k01_maturity_index.png,,"Technology readiness of polymer AM: AMPOWER Maturity Index 2022 (open markers) and indicative 2026 positions (filled markers, course estimate, not an AMPOWER rating)","AMPOWER Insights Vol. 11 (Nov. 2022) pp. 11, 70, digitised; 2026 status from company sites and trade press (tables/02_ampower_maturity_2022_2026.csv)",Andrei Constantinescu,own drawing,chart source: 02_k01_maturity_index.py
+02_k01_maturity_index.png,02_technology_polymer.pptx:52,"Technology readiness of polymer AM: AMPOWER Maturity Index 2022 (open markers) and indicative 2026 positions (filled markers, course estimate, not an AMPOWER rating)","AMPOWER Insights Vol. 11 (Nov. 2022) pp. 11, 70, digitised; 2026 status from company sites and trade press (tables/02_ampower_maturity_2022_2026.csv)",Andrei Constantinescu,own drawing,chart source: 02_k01_maturity_index.py
 02_k01_maturity_index.py,,,,Andrei Constantinescu,own drawing,chart source (matplotlib)
-_printers_common.py,,,,Andrei Constantinescu,own drawing,shared palette and data loader for 02_i01-02_i03
-02_h06_tomographic_animation.gif,vpp-volumetric-two,"Tomographic volumetric printing (CAL): projector, rotating vial, dose builds up until the part gels","own drawing (pycairo isometric) after Kelly et al., Science 363, 1075 (2019) and Loterie et al., Nat. Commun. 11, 852 (2020)",Andrei Constantinescu,own drawing,156 frames
-02_h06_tomographic_animation.py,,,,Andrei Constantinescu,own drawing,animation source (tools/iso_anim.py)
-02_h07_lightsheet_animation.gif,vpp-volumetric-two,"Light-sheet volumetric printing (xolography): UV sheet sweeps the vat, projected slice image cures where they cross","own drawing (pycairo isometric) after Regehly et al., Nature 588, 620 (2020) and Hahn et al., Nat. Photonics 16, 784 (2022)",Andrei Constantinescu,own drawing,148 frames
-02_h07_lightsheet_animation.py,,,,Andrei Constantinescu,own drawing,animation source (tools/iso_anim.py)
-02_h08_lpbf_animation.gif,metal-processes,"LPBF: galvo laser melts each powder layer, build piston down, supply piston up, blade recoats; powder removed at the end","own drawing (pycairo isometric) after King et al., Appl. Phys. Rev. 2, 041304 (2015); DebRoy et al., Prog. Mater. Sci. 92, 112 (2018)",Andrei Constantinescu,own drawing,
-02_h08_lpbf_animation.py,,,,Andrei Constantinescu,own drawing,animation source (tools/iso_anim.py)
-02_h09_ded_powder_animation.gif,metal-processes,"Powder DED (LMD): coaxial nozzle blows powder into a laser melt pool, wall built bead on bead","own drawing (pycairo isometric) after Thompson et al., Addit. Manuf. 8, 36 (2015)",Andrei Constantinescu,own drawing,
-02_h09_ded_powder_animation.py,,,,Andrei Constantinescu,own drawing,animation source (tools/iso_anim.py)
-02_h10_ded_wire_animation.gif,metal-processes,"Wire DED (WAAM): welding torch melts the wire from a spool in an arc, wall built bead on bead","own drawing (pycairo isometric) after Williams et al., Mater. Sci. Technol. 32, 641 (2016)",Andrei Constantinescu,own drawing,
-02_h10_ded_wire_animation.py,,,,Andrei Constantinescu,own drawing,animation source (tools/iso_anim.py)
-02_h11_cold_spray_animation.gif,metal-processes,"Cold spray: de Laval nozzle, supersonic particles bond on impact without melting, tapered deposit","own drawing (pycairo isometric) after Yin et al., Addit. Manuf. 21, 628 (2018)",Andrei Constantinescu,own drawing,
-02_h11_cold_spray_animation.py,,,,Andrei Constantinescu,own drawing,animation source (tools/iso_anim.py)
-02_l01_beer_lambert.png,,"Light in a resin: Beer-Lambert decay for three penetration depths, and the Jacobs working curve",Jacobs (1992),Andrei Constantinescu,own drawing,
-02_l01_beer_lambert.pdf,,,Jacobs (1992),Andrei Constantinescu,own drawing,vector export
-02_l02_two_photon.png,,Energy absorbed per plane along a focused beam: one photon (flat) vs two photons (confined to the focus),,Andrei Constantinescu,own drawing,
-02_l02_two_photon.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_l03_viscosity_ruler.png,,"Viscosity windows of polymer AM processes, log scale (orders of magnitude, to verify)",,Andrei Constantinescu,own drawing,
-02_l03_viscosity_ruler.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_l04_jetting_window.png,,"Drop-on-demand printable window in Re-We space, 1 < Z < 10, after Derby (2010)","Derby, Annu. Rev. Mater. Res. 40, 395 (2010)",Andrei Constantinescu,own drawing,
-02_l04_jetting_window.pdf,,,"Derby, Annu. Rev. Mater. Res. 40, 395 (2010)",Andrei Constantinescu,own drawing,vector export
-02_l05_frenkel_sintering.png,,Frenkel viscous sintering: neck growth vs time for melt viscosities 10^2-10^5 Pa s,Frenkel (1945),Andrei Constantinescu,own drawing,
-02_l05_frenkel_sintering.pdf,,,Frenkel (1945),Andrei Constantinescu,own drawing,vector export
-02_l06_yield_stress.png,,"Height held up by a yield stress, h = tau_y / rho g",,Andrei Constantinescu,own drawing,
-02_l06_yield_stress.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_k03_maturity_2022.png,,"AMPOWER Maturity Index 2022 only: 17 classes and the ten exercise companies, numbered as the groups","AMPOWER Insights Vol. 11 (Nov. 2022) pp. 11, 70; tables/02_ampower_maturity_2022_2026.csv",Andrei Constantinescu,own drawing,
 02_k03_maturity_2022.pdf,,,"AMPOWER Insights Vol. 11 (Nov. 2022) pp. 11, 70; tables/02_ampower_maturity_2022_2026.csv",Andrei Constantinescu,own drawing,vector export
-02_i01_price_vs_voxel_intro.png,,"Photopolymer printers, price vs voxel, without the 2026 additions (shown before the polymer exercise)",tables/02_printers_price_voxel.csv,Andrei Constantinescu,own drawing,
-02_i01_price_vs_voxel_intro.pdf,,,tables/02_printers_price_voxel.csv,Andrei Constantinescu,own drawing,vector export
-02_i03_price_vs_build_volume_intro.png,,"Photopolymer printers, price vs build volume, without the 2026 additions (shown before the polymer exercise)",tables/02_printers_price_voxel.csv,Andrei Constantinescu,own drawing,
-02_i03_price_vs_build_volume_intro.pdf,,,tables/02_printers_price_voxel.csv,Andrei Constantinescu,own drawing,vector export
-02_l00_physics_laws.py,,,,Andrei Constantinescu,own drawing,chart source (matplotlib) for 02_l01-02_l06
+02_k03_maturity_2022.png,02_technology_polymer.pptx:41; 02_technology_polymer.pptx:49,"AMPOWER Maturity Index 2022 only: 17 classes and the ten exercise companies, numbered as the groups","AMPOWER Insights Vol. 11 (Nov. 2022) pp. 11, 70; tables/02_ampower_maturity_2022_2026.csv",Andrei Constantinescu,own drawing,
 02_k03_maturity_2022.py,,,,Andrei Constantinescu,own drawing,chart source (matplotlib)
 02_k03_maturity_2022_wall.pdf,,,,Andrei Constantinescu,own drawing,A1 wall poster for the polymer exercise
-02_m01_melt_cool.png,,"Cooling and crystallisation: G-R solidification map with process boxes, and cell or dendrite spacing vs cooling rate",Kurz & Fisher (1998); DebRoy et al. (2018),Andrei Constantinescu,own drawing,
-02_m01_melt_cool.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_m02_residual_stress.png,,"Internal stresses: two-bar model (hot layer on cold part) and E alpha dT vs as-built yield strength, four alloys (estimates)",Mercelis & Kruth (2006),Andrei Constantinescu,own drawing,
-02_m02_residual_stress.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_m03_murakami_fatigue.png,,"Cycles, defects and fatigue: schematic S-N curves (wrought, AM HIP + machined, AM as built) and Murakami sqrt(area) fatigue limit",Murakami (2002); Beretta & Romano (2017),Andrei Constantinescu,own drawing,
-02_m03_murakami_fatigue.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_m04_rate_resolution.png,,"Metal AM build rate vs smallest feature: laser PBF, binder jetting, DED powder, cold spray, WAAM","metal process slide, makers data sheets",Andrei Constantinescu,own drawing,
-02_m04_rate_resolution.pdf,,,,Andrei Constantinescu,own drawing,vector export
+02_l00_physics_laws.py,,,,Andrei Constantinescu,own drawing,chart source (matplotlib) for 02_l01-02_l06
+02_l01_beer_lambert.pdf,,,Jacobs (1992),Andrei Constantinescu,own drawing,vector export
+02_l01_beer_lambert.png,02_technology_polymer.pptx:26,"Light in a resin: Beer-Lambert decay for three penetration depths, and the Jacobs working curve",Jacobs (1992),Andrei Constantinescu,own drawing,
+02_l02_two_photon.pdf,,,,Andrei Constantinescu,own drawing,vector export
+02_l02_two_photon.png,02_technology_polymer.pptx:27,Energy absorbed per plane along a focused beam: one photon (flat) vs two photons (confined to the focus),,Andrei Constantinescu,own drawing,
+02_l03_viscosity_ruler.pdf,,,,Andrei Constantinescu,own drawing,vector export
+02_l03_viscosity_ruler.png,02_technology_polymer.pptx:28,"Viscosity windows of polymer AM processes, log scale (orders of magnitude, to verify)",,Andrei Constantinescu,own drawing,
+02_l04_jetting_window.pdf,,,"Derby, Annu. Rev. Mater. Res. 40, 395 (2010)",Andrei Constantinescu,own drawing,vector export
+02_l04_jetting_window.png,02_technology_polymer.pptx:29,"Drop-on-demand printable window in Re-We space, 1 < Z < 10, after Derby (2010)","Derby, Annu. Rev. Mater. Res. 40, 395 (2010)",Andrei Constantinescu,own drawing,
+02_l05_frenkel_sintering.pdf,,,Frenkel (1945),Andrei Constantinescu,own drawing,vector export
+02_l05_frenkel_sintering.png,02_technology_polymer.pptx:30,Frenkel viscous sintering: neck growth vs time for melt viscosities 10^2-10^5 Pa s,Frenkel (1945),Andrei Constantinescu,own drawing,
+02_l06_yield_stress.pdf,,,,Andrei Constantinescu,own drawing,vector export
+02_l06_yield_stress.png,02_technology_polymer.pptx:31,"Height held up by a yield stress, h = tau_y / rho g",,Andrei Constantinescu,own drawing,
 02_m00_metal_physics.py,,,,Andrei Constantinescu,own drawing,chart source (matplotlib) for 02_m01-02_m04
+02_m01_melt_cool.pdf,,,,Andrei Constantinescu,own drawing,vector export
+02_m01_melt_cool.png,02_technology_metal.pptx:20,"Cooling and crystallisation: G-R solidification map with process boxes, and cell or dendrite spacing vs cooling rate",Kurz & Fisher (1998); DebRoy et al. (2018),Andrei Constantinescu,own drawing,
+02_m02_residual_stress.pdf,,,,Andrei Constantinescu,own drawing,vector export
+02_m02_residual_stress.png,02_technology_metal.pptx:21,"Internal stresses: two-bar model (hot layer on cold part) and E alpha dT vs as-built yield strength, four alloys (estimates)",Mercelis & Kruth (2006),Andrei Constantinescu,own drawing,
+02_m03_murakami_fatigue.pdf,,,,Andrei Constantinescu,own drawing,vector export
+02_m03_murakami_fatigue.png,02_technology_metal.pptx:22,"Cycles, defects and fatigue: schematic S-N curves (wrought, AM HIP + machined, AM as built) and Murakami sqrt(area) fatigue limit",Murakami (2002); Beretta & Romano (2017),Andrei Constantinescu,own drawing,
+02_m04_rate_resolution.pdf,,,,Andrei Constantinescu,own drawing,vector export
+02_m04_rate_resolution.png,02_technology_metal.pptx:24; 04_am_aviation.pptx:30,"Metal AM build rate vs smallest feature: laser PBF, binder jetting, DED powder, cold spray, WAAM","metal process slide, makers data sheets",Andrei Constantinescu,own drawing,
 02_n00_metal_supply.py,,,,Andrei Constantinescu,own drawing,"chart source (matplotlib, geopandas<1 for Natural Earth) for 02_n01-02_n07"
-02_n01_metal_price_vs_volume.png,msup-machines,"Metal AM machine price vs build volume, colour = maker's region","tables/02_machines_metal_makers.csv (aggregators, listings, 05_Market)",Andrei Constantinescu,own drawing,indicative prices
-02_n02_map_world_numbered.png,msup-makers,Metal machine makers outside Europe,tables/02_machines_metal_makers.csv; Natural Earth (public domain),Andrei Constantinescu,own drawing,
-02_n02_map_europe_labels.png,msup-makers,Metal machine makers in Europe,tables/02_machines_metal_makers.csv; Natural Earth (public domain),Andrei Constantinescu,own drawing,
-02_n03_powder_prices.png,msup-powder-prices,AM powder price ranges vs bulk metal,tables/02_metal_powder_prices.csv,Andrei Constantinescu,own drawing,prices to confirm with supplier quotes
-02_n04_map_world_numbered.png,msup-powder-makers,Powder makers outside Europe,tables/02_powder_makers.csv; Natural Earth (public domain),Andrei Constantinescu,own drawing,
-02_n04_map_europe_labels.png,msup-powder-makers,Powder makers in Europe,tables/02_powder_makers.csv; Natural Earth (public domain),Andrei Constantinescu,own drawing,
-02_n05_powder_co2.png,msup-co2,CO2 of virgin vs recycled feedstock,"Davies (Sandvik), PowderMet 2023; tables/02_powder_co2.csv",Andrei Constantinescu,own drawing (data cited),
-02_n06_metal_market.png,msup-market,Metal AM market 2016-2028 and metal PBF units,AMPOWER Report 2024/2025 figures; tables/02_metal_market_ampower.csv,Andrei Constantinescu,own drawing (data cited),"redrawn from published numbers, not the AMPOWER chart"
-02_n07_powder_routes.png,msup-routes,"Four powder atomisation routes, schematic",after metal-am.com powder introduction,Andrei Constantinescu,own drawing,
 02_n01_metal_price_vs_volume.pdf,,,,Andrei Constantinescu,own drawing,vector export (02_n00_metal_supply.py)
+02_n01_metal_price_vs_volume.png,02_technology_metal.pptx:32,"Metal AM machine price vs build volume, colour = maker's region","tables/02_machines_metal_makers.csv (aggregators, listings, 05_Market)",Andrei Constantinescu,own drawing,indicative prices
+02_n02_map_europe_labels.png,02_technology_metal.pptx:33,Metal machine makers in Europe,tables/02_machines_metal_makers.csv; Natural Earth (public domain),Andrei Constantinescu,own drawing,
 02_n02_map_europe_labels.svg,,,,Andrei Constantinescu,own drawing,vector export (02_n00_metal_supply.py)
+02_n02_map_world_numbered.png,02_technology_metal.pptx:33,Metal machine makers outside Europe,tables/02_machines_metal_makers.csv; Natural Earth (public domain),Andrei Constantinescu,own drawing,
 02_n02_map_world_numbered.svg,,,,Andrei Constantinescu,own drawing,vector export (02_n00_metal_supply.py)
 02_n03_powder_prices.pdf,,,,Andrei Constantinescu,own drawing,vector export (02_n00_metal_supply.py)
+02_n03_powder_prices.png,02_technology_metal.pptx:30,AM powder price ranges vs bulk metal,tables/02_metal_powder_prices.csv,Andrei Constantinescu,own drawing,prices to confirm with supplier quotes
+02_n04_map_europe_labels.png,02_technology_metal.pptx:29,Powder makers in Europe,tables/02_powder_makers.csv; Natural Earth (public domain),Andrei Constantinescu,own drawing,
 02_n04_map_europe_labels.svg,,,,Andrei Constantinescu,own drawing,vector export (02_n00_metal_supply.py)
+02_n04_map_world_numbered.png,02_technology_metal.pptx:29,Powder makers outside Europe,tables/02_powder_makers.csv; Natural Earth (public domain),Andrei Constantinescu,own drawing,
 02_n04_map_world_numbered.svg,,,,Andrei Constantinescu,own drawing,vector export (02_n00_metal_supply.py)
 02_n05_powder_co2.pdf,,,,Andrei Constantinescu,own drawing,vector export (02_n00_metal_supply.py)
+02_n05_powder_co2.png,02_technology_metal.pptx:31,CO2 of virgin vs recycled feedstock,"Davies (Sandvik), PowderMet 2023; tables/02_powder_co2.csv",Andrei Constantinescu,own drawing (data cited),
 02_n06_metal_market.pdf,,,,Andrei Constantinescu,own drawing,vector export (02_n00_metal_supply.py)
+02_n06_metal_market.png,02_technology_metal.pptx:35,Metal AM market 2016-2028 and metal PBF units,AMPOWER Report 2024/2025 figures; tables/02_metal_market_ampower.csv,Andrei Constantinescu,own drawing (data cited),"redrawn from published numbers, not the AMPOWER chart"
 02_n07_powder_routes.pdf,,,,Andrei Constantinescu,own drawing,vector export (02_n00_metal_supply.py)
+02_n07_powder_routes.png,02_technology_metal.pptx:28,"Four powder atomisation routes, schematic",after metal-am.com powder introduction,Andrei Constantinescu,own drawing,
+_printers_common.py,,,,Andrei Constantinescu,own drawing,shared palette and data loader for 02_i01-02_i03
