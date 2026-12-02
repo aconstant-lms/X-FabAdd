@@ -3,7 +3,7 @@
 EXED Polytechnique — Additive Manufacturing — 04 Industries, by Andrei Constantinescu 2027.
 Version of 26 Nov 2026. Editable source: claude.ai doc “DB Spare Parts — AM Workshop Plan”.
 Data: [`tables/04_rl_db_milestones.csv`](tables/04_rl_db_milestones.csv). Figures: [`figures/`](figures/) (Python source next to each PNG).
-The facilitator answer keys are kept out of this public repository.
+Answer keys: [`04_rl_db_workshop_instructor.md`](04_rl_db_workshop_instructor.md).
 
 ## Overview
 
@@ -191,7 +191,7 @@ An obsolete plastic cover. Demand: 5 per year for 10 years (50 total).
 
 ## Facilitator notes
 
-Answer keys for Ex. 1–4 and the Ex. 5 debrief questions are in the instructor copy (claude.ai doc), not in this repository.
+Answer keys for Ex. 1–4 and the Ex. 5 debrief questions: [`04_rl_db_workshop_instructor.md`](04_rl_db_workshop_instructor.md) (and its PDF).
 
 **Materials:**
 
