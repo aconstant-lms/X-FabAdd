@@ -40,6 +40,8 @@ verbatim in `slides/claude_deck/raw/`). Slide use of every figure: `figures/exte
 
 The polymer deck holds the exercise answers (part 9 and some notes): do not share it with students before the session.
 
+**Exercise "Polymer AM 2022 → 2026"** (`exercise/`): `02_polymer_exercise_student_handout.docx` for the students; `02_polymer_exercise_instructor_guide.docx` for the instructor (run sheet and answers — do not hand it out).
+
 - **PDF and PowerPoint copies** of the three decks: `slides/02_technology_polymer|metal|unused.pdf/.pptx` (see `slides/README.md`); the first PowerPoint version (52 slides, 9 Nov) is `slides/02_technologies_old_2026-11-09.pptx`.
 
 ### First PowerPoint version
