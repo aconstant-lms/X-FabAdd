@@ -61,6 +61,8 @@ for i, n in enumerate(NAMES[::-1]):
     ax.plot(f(r, "Tg_C"), y, "o", color=INK, ms=9, zorder=5)
     if f(r, "Tm_C") is not None:
         ax.plot(f(r, "Tm_C"), y, "D", color=C[1], ms=9, zorder=5, mec=INK)
+    else:
+        ax.text(f(r, "Tg_C") + 14, y, "no T$_m$: amorphous", va="center", fontsize=11, color=GREY, style="italic")
 ax.set_yticks(range(len(NAMES)))
 ax.set_yticklabels([f"{n}  ({P[n]['structure']})" for n in NAMES[::-1]], fontsize=13, color=INK)
 ax.set_xlim(-30, 300)
@@ -78,12 +80,15 @@ fig, ax = plt.subplots(figsize=FS)
 x = np.arange(len(NAMES))
 th = np.array([f(P[n], "cte_1e-6_per_K") * 1e-6 * (f(P[n], "T_solid_C") - 23) * 100 for n in NAMES])
 cr = np.array([f(P[n], "cryst_shrink_pct") or 0.0 for n in NAMES])
-ax.axhspan(0.4, 0.7, color=PALE[0], zorder=0)
-ax.axhspan(1.0, 3.0, color=PALE[1], zorder=0)
-ax.text(-0.4, 0.78, "moulding shrinkage, amorphous 0.4–0.7 %", ha="left", va="bottom", color=C[0], fontsize=12)
-ax.text(len(NAMES) - 0.45, 2.75, "moulding shrinkage, semi-crystalline 1–3 %", ha="right", va="center", color=C[1], fontsize=12)
 ax.bar(x, th, width=0.55, color=C[0], label="thermal  α (T$_s$ − 23 °C)")
-ax.bar(x, cr, width=0.55, bottom=th, color=C[1], label="crystallisation (illustrative)")
+m = cr > 0
+ax.bar(x[m], cr[m], width=0.55, bottom=th[m], color=PALE[1], edgecolor=C[1], hatch="///", lw=1, label="crystallisation (illustrative)")
+xr = len(NAMES) - 0.1                       # moulding shrinkage ranges, as brackets right of the bars
+for lo, hi, c, lab in [(0.4, 0.7, C[0], "injection moulding,\namorphous 0.4–0.7 %"), (1.0, 3.0, C[1], "injection moulding,\nsemi-crystalline 1–3 %")]:
+    ax.plot([xr, xr], [lo, hi], color=c, lw=4, solid_capstyle="butt")
+    ax.plot([xr - 0.08, xr + 0.08], [lo, lo], color=c, lw=1.5); ax.plot([xr - 0.08, xr + 0.08], [hi, hi], color=c, lw=1.5)
+    ax.text(xr + 0.18, (lo + hi) / 2, lab, va="center", ha="left", fontsize=12, color=c)
+ax.set_xlim(-0.6, len(NAMES) + 1.6)
 ax.set_xticks(x); ax.set_xticklabels(NAMES, fontsize=13, color=INK)
 ax.set_ylabel("linear shrinkage after deposition  (%)", color=INK, fontsize=14)
 ax.set_ylim(0, 3.2)
