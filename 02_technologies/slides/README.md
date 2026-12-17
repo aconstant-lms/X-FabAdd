@@ -5,7 +5,8 @@ only keeps the tools that built the earlier versions (`build_02_technologies.py`
 
 | Section | File | What it is |
 |---|---|---|
-| Polymer | `polymer/slides/02_pl_polymer_technologies.pptx` / `.pdf` | **Current** polymer session (66 slides): processes, prices, box, clocks, interface, six physical laws, maturity index, exercise "Polymer AM 2022 → 2026", its debrief with the answers (part 9), references. The `.pptx` is the editable export of the claude.ai deck of 17 Nov; the PDF is older (55 slides, without the debrief) until it is regenerated. Do not share the deck with students before the session. |
+| Polymer | `polymer/slides/02_pl_am_tech_polymers.pptx` | **Current** polymer deck (36 slides, Andrei's reorganised version of 17 Dec 2026): processes (MJT, MEX, SHL, PBF, injection moulding), photopolymerisation (SLA/DLP/MPP, Carbon CLIP, volumetric), printer prices and makers, six physical laws, maturity (AMPOWER landscape, thermoplastics, Ashby, prices, makers, market, 2022 → 2026), five patterns, references. This PowerPoint is the reference; the claude.ai deck below is the older 66-slide version. No PDF yet. |
+| Polymer | `polymer/slides/02_pl_polymer_technologies_old_2026-11-17.pptx` | The 66-slide version of 17 Nov (box, clocks, interface, exercise and debrief included), kept while its slides are redistributed. |
 | Metal | `metal/slides/02_mt_metal_technologies.pptx` / `.pdf` | **Current** metal session (39 slides): LPBF, DED powder, WAAM, cold spray (animations), binder jetting, box, clocks, interface, five physical laws for metals, machines, powders and makers, references. |
 | Manufacturing | `manufacturing/slides/02_mf_manufacturing.pptx` / `.pdf` | The former "slides set aside" (28): traditional technologies, other AM processes, parked slides. Still slide pictures until it is exported again from claude.ai. |
 | Manufacturing | `manufacturing/slides/02_mf_technologies_old_2026-11-09.pptx` | First PowerPoint version (52 slides, 9 Nov 2026), kept for reference only. |
@@ -14,7 +15,7 @@ only keeps the tools that built the earlier versions (`build_02_technologies.py`
 
 | Deck | PDF | PowerPoint |
 |---|---|---|
-| Polymers | [02_pl_polymer_technologies.pdf](https://github.com/aconstant-lms/X-FabAdd/raw/main/02_technologies/polymer/slides/02_pl_polymer_technologies.pdf) | [02_pl_polymer_technologies.pptx](https://github.com/aconstant-lms/X-FabAdd/raw/main/02_technologies/polymer/slides/02_pl_polymer_technologies.pptx) |
+| Polymers | — | [02_pl_am_tech_polymers.pptx](https://github.com/aconstant-lms/X-FabAdd/raw/main/02_technologies/polymer/slides/02_pl_am_tech_polymers.pptx) |
 | Metals | [02_mt_metal_technologies.pdf](https://github.com/aconstant-lms/X-FabAdd/raw/main/02_technologies/metal/slides/02_mt_metal_technologies.pdf) | [02_mt_metal_technologies.pptx](https://github.com/aconstant-lms/X-FabAdd/raw/main/02_technologies/metal/slides/02_mt_metal_technologies.pptx) |
 | Manufacturing | [02_mf_manufacturing.pdf](https://github.com/aconstant-lms/X-FabAdd/raw/main/02_technologies/manufacturing/slides/02_mf_manufacturing.pdf) | [02_mf_manufacturing.pptx](https://github.com/aconstant-lms/X-FabAdd/raw/main/02_technologies/manufacturing/slides/02_mf_manufacturing.pptx) |
 
