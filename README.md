@@ -19,21 +19,49 @@ Each chapter folder contains:
 - `figures/index.csv` — one line per figure: file, slides using it, caption, source, credit, licence, notes
 - `tables/` — tabular data (CSV, XLSX, …)
 
-A chapter made of several independent decks gets **one subfolder per deck**, each with the same
-`slides/`, `figures/` (+ `index.csv`), `tables/`:
+A chapter made of several independent decks or sections gets **one subfolder per section**, each with
+the same `slides/`, `figures/` (+ `index.csv`), `tables/`:
 
 ```
+02_technologies/
+  manufacturing/ slides/02_mf_manufacturing.pptx (+ PDF, old 9 Nov version)
+  polymer/       slides/02_pl_polymer_technologies.pptx (+ PDF)
+  metal/         slides/02_mt_metal_technologies.pptx (+ PDF)
+  exercise/      02_ex_polymer_exercise_student.docx, _instructor.docx
+  figures/ tables/   chapter 02 figures and tables until they move into the sections
 04_industries/
-  aviation/   slides/04_am_aviation.pdf/.pptx (+ _deck/ source, _editable.pptx)  figures/04_av_*   tables/04_av_*
+  aviation/   slides/04_am_aviation.pdf/.pptx            figures/04_av_*   tables/04_av_*
   repair/     slides/04_am_repair_figures_test.pptx      figures/          tables/
-  risk/       slides/04_risk_human_activities.pptx (+ _deck/ source, PDF)  figures/   tables/
+  risk/       slides/04_risk_human_activities.pptx (+ PDF)  figures/       tables/
   space/      slides/04_am_space.pptx                    figures/04_sp_*   tables/
   rail/       04_rl_db_workshop.md (+ PDF)               figures/04_rl_*   tables/04_rl_*
 ```
 
-A new topic in such a chapter = a new subfolder (`04_industries/medical/…`). File names still
-start with the chapter number. The toolkit handles both layouts; the footer always shows the
-chapter (“04 Industries”).
+A new topic in such a chapter = a new subfolder (`04_industries/medical/…`). The toolkit handles
+both layouts; the footer always shows the chapter (“04 Industries”).
+
+## Names: one code per section (since 17 Dec 2026)
+
+Every section or deck has a **two-letter code** that never changes, even if the section moves to
+another chapter. It appears in every name, so files are never mixed up:
+
+| What | Pattern | Example |
+|---|---|---|
+| Deck | `NN_code_short_title.pptx` (+ `.pdf` with the same stem) | `02_pl_polymer_technologies.pptx` |
+| Companion file | same stem or `NN_code_…` + role `_student`, `_instructor`, `_facilitator` | `02_ex_polymer_exercise_instructor.docx` |
+| claude.ai deck title | starts with `NN_code` | “02_pl — AM technologies: polymers” |
+| Figure | `NN_code_what.ext` | `04_av_map_parts_world.png` |
+| Table | `NN_code_what.csv` | `04_av_engine_programmes.csv` |
+| Git branch | `NN-code-what` | `02-pl-laws` |
+
+Codes in use: `mf` manufacturing, `pl` polymer, `mt` metal, `ex` exercise (02); `av` aviation,
+`rp` repair, `rk` risk, `sp` space, `rl` rail, `ex` group exercise (04). A new section takes a free
+code: two letters, never a single letter followed by digits (that is the old chapter 02 part scheme,
+`02_f02_…`), never an existing word (`am`, `ge`, `pw`, `risk` …).
+
+Existing figures keep their names (chapter 02 part letters `02_a…`–`02_n…`; repair and risk without
+code) until their deck is reorganised or moves chapter; then `xfab.py rename` gives them the new
+name and relinks every deck.
 
 ## How figures work
 

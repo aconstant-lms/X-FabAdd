@@ -5,6 +5,23 @@ cross-sections, pale flat fills, thin dark outlines, a few labels with leader li
 inside the picture (titles go on the slide, with French and German names where useful).
 Slides use the course style (Space Grotesk titles, Inter body, EXED footer, picture alt text = repository path).
 
+## Sections (since 17 Dec 2026)
+
+Like chapter 04, the chapter has one subfolder per section, each with `slides/`, `figures/`, `tables/`.
+Every file of a section starts with `02_` and the section code.
+
+| Section | Code | Folder | Deck |
+|---|---|---|---|
+| Manufacturing (traditional processes, set-aside slides) | `mf` | `manufacturing/` | `02_mf_manufacturing.pptx` (+ `02_mf_technologies_old_2026-11-09.pptx`, first version, reference only) |
+| Polymer technologies | `pl` | `polymer/` | `02_pl_polymer_technologies.pptx` |
+| Metal technologies | `mt` | `metal/` | `02_mt_metal_technologies.pptx` |
+| Exercise "Polymer AM 2022 → 2026" | `ex` | `exercise/` | `02_ex_polymer_exercise_student.docx`, `02_ex_polymer_exercise_instructor.docx` (answers — do not hand out) |
+
+**Figures and tables are still in the chapter folders `figures/` and `tables/`.** They move into the
+sections when the reorganised decks arrive: each one goes to the section of the deck that uses it and
+takes that section's code (`02_f02_vat_photopolymerisation.png` → `02_pl_vat_photopolymerisation.png`),
+with `python tools/xfab.py rename`, which relinks every deck. Until then the part letters below apply.
+
 Figure names carry the part: `02_a` structure, `02_b` kitchen, `02_c` classical machines, `02_d` voxels and addressing, `02_e` paths, clocks, interfaces, `02_f` AM processes, `02_g` industrial twins, `02_h` process animations (SLA, DLP, multi-photon, Carbon CLIP, volumetric, LPBF, powder DED, wire DED, cold spray), `02_i` polymer printer prices and maps, `02_j` polymer materials (pyramid, Ashby, prices, makers), `02_k` maturity index, `02_l` polymer physical laws, `02_m` metal physics, `02_n` metal supply (machines, powders, makers, market).
 
 ## Colour convention (`02_a00_colour_convention.png`)
@@ -40,9 +57,9 @@ verbatim in `slides/claude_deck/raw/`). Slide use of every figure: `figures/exte
 
 The polymer deck holds the exercise answers (part 9 and some notes): do not share it with students before the session.
 
-**Exercise "Polymer AM 2022 → 2026"** (`exercise/`): `02_polymer_exercise_student_handout.docx` for the students; `02_polymer_exercise_instructor_guide.docx` for the instructor (run sheet and answers — do not hand it out).
+**Exercise "Polymer AM 2022 → 2026"** (`exercise/`): `02_ex_polymer_exercise_student.docx` for the students; `02_ex_polymer_exercise_instructor.docx` for the instructor (run sheet and answers — do not hand it out).
 
-- **PDF and PowerPoint copies** of the three decks: `slides/02_technology_polymer|metal|unused.pdf/.pptx` (see `slides/README.md`); the first PowerPoint version (52 slides, 9 Nov) is `slides/02_technologies_old_2026-11-09.pptx`.
+- **PDF and PowerPoint copies** of the three decks are in the sections (`polymer/slides/`, `metal/slides/`, `manufacturing/slides/`; see `slides/README.md` for the download links). The first PowerPoint version (52 slides, 9 Nov) is `manufacturing/slides/02_mf_technologies_old_2026-11-09.pptx`.
 
 ### First PowerPoint version
 
@@ -105,8 +122,8 @@ TikZ needs XeLaTeX (TeX Live / MacTeX), poppler (`pdftoppm`) and the Inter font.
 pycairo and `tools/iso_anim.py`; charts use matplotlib (`_printers_common.py` holds the validated
 technology palette); the maps need `geopandas<1.0`.
 
-Pictures kept out of this public repository until permission is checked: the AMPOWER polymer
-landscape (`02_k02`, deck only) and Ashby's materials evolution. The Carbon and Femtika
+Ashby's materials evolution is still kept out (deck placeholder). The AMPOWER polymer landscape
+(`02_k02`) is in the repository since 2 Dec 2026, licence to check. The Carbon and Femtika
 animations are in the repository with their credit; licence still to confirm.
 `figures/drafts/` holds the first, denser schematics, kept as material for steps (iii) and (vi);
 they are not built or indexed.
