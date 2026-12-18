@@ -60,7 +60,8 @@
     "text": "52606D",
     "section_bg": "0F1B2D",
     "card_bg": "F3F1EC",
-    "text_on_dark": "C9D2DE"
+    "text_on_dark": "C9D2DE",
+    "ask_card_bg": "E4F1EA"
   },
   "slide": {
     "width_in": 13.333,
@@ -73,5 +74,15 @@
     "min_scale": 0.8,
     "line_height": 1.2,
     "metrics_dir": "templates/font-metrics"
+  },
+  "cards": {
+    "_about": "Card column on law / application slides (Andrei, 18 Dec 2026): first card 'Ask of any process' (or resin, application) on ask_card_bg with a green heading, then the dark relation box, then Decides (or How it works), then Forbids (or Where it stops).",
+    "order": [
+      "ask",
+      "relation",
+      "decides",
+      "forbids"
+    ],
+    "ask_heading_color": "1F7A5C"
   }
 }
