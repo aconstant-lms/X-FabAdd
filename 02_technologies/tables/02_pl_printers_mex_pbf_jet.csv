@@ -1,0 +1,19 @@
+printer,manufacturer,technology,process_note,voxel_xy_um,voxel_basis,build_volume_mm,build_volume_l,price_usd_low,price_usd_high,price_basis,plotted,source
+Bambu Lab A1 mini,Bambu Lab,MEX filament,"FFF, open bed slinger",400,0.4 mm nozzle,180 x 180 x 180,5.83,299,299,launch price 2023,yes,tomshardware.com (2023); store.bambulab.com
+Prusa CORE One,Prusa Research,MEX filament,"FFF, enclosed CoreXY",400,0.4 mm nozzle,250 x 220 x 270,14.85,949,1299,"kit 949 $, assembled 1299 $",yes,tomshardware.com review (2025); frontdeskreview.com (2026)
+Bambu Lab X1-Carbon,Bambu Lab,MEX filament,"FFF, enclosed CoreXY",400,0.4 mm nozzle,256 x 256 x 256,16.78,1199,1449,printer 1199 $; combo with AMS 1449 $,yes,aniwaa.com; tomshardware.com review; frontdeskreview.com
+UltiMaker S7,UltiMaker,MEX filament,"FFF, dual extrusion, enclosed",400,0.4 mm print core,330 x 240 x 300,23.76,8299,8299,dealer price 2025,yes,matterhackers.com (UltiMaker S-series table)
+Stratasys F370,Stratasys,MEX filament,"FDM, industrial",500,road width ~0.5 mm with T16 tip (to verify),355 x 254 x 355,32.01,20000,60000,"F123 series budget range, turnkey",yes,javelin-tech.com 3D printer price list; aniwaa.com
+BigRep ONE.5,BigRep,MEX filament,"FFF, large format 1 m3",1000,"1.0 mm nozzle, layer 0.4-0.8 mm (to verify)",1005 x 1005 x 1005,1015.08,56000,56000,EUR 48279 incl. tax at 1.16 USD,yes,makerpoint.nl (2025); bigrep.com data sheet
+Stratasys F900,Stratasys,MEX filament,"FDM, industrial large",500,road width ~0.5 mm (to verify),914 x 610 x 914,509.6,400000,400000,budget price 400 000 $+,yes,javelin-tech.com 3D printer price list; Stratasys F900 brochure
+Sinterit Lisa X,Sinterit,PBF laser (SLS),"SLS, 5 W IR diode laser",400,laser spot (to verify),180 x 130 x 330,7.7,23990,45490,printer 23 990 $; performance set 45 490 $,yes,formlabs.com comparison page; sinterit.com
+Formlabs Fuse 1+ 30W,Formlabs,PBF laser (SLS),"SLS, 30 W fibre laser",300,laser spot (to verify),165 x 165 x 300,8.2,29499,57442,starter 29 499 $; complete package 57 442 $,yes,formlabs.com comparison pages (2025)
+Formlabs Fuse X1,Formlabs,PBF laser (SLS),"SLS, 120 W fibre laser",300,laser spot (to verify),330 x 330 x 565,61.5,84999,84999,printer from 84 999 $,yes,formlabs.com comparison pages (2025)
+Farsoon 403P,Farsoon,PBF laser (SLS),"SLS, CO2 laser",400,laser spot (to verify),400 x 400 x 450,72,200000,200000,from 200 000 $,yes,aniwaa.com
+EOS P 396,EOS,PBF laser (SLS),"SLS, 70 W CO2 laser",500,laser spot (to verify),340 x 340 x 600,69.4,303000,303000,average price (treatstock),yes,treatstock.com; eos.info
+EOS P 770,EOS,PBF laser (SLS),"SLS, 2 x 70 W CO2 lasers",500,laser spot (to verify),700 x 380 x 580,154.3,,,upon request,quote,aniwaa.com
+HP Jet Fusion 5200,HP,PBF jetted agent (MJF),"Multi Jet Fusion: agents jetted at 1200 dpi, IR lamp fuses",21,1200 dpi agent pixel,380 x 284 x 380,41,250000,600000,printer from 250 000 $; 350 000-600 000 $+ for 5000-5600 series,yes,formlabs.com comparison pages (2025)
+Stratasys J55 Prime,Stratasys,MJT (PolyJet),"material jetting, UV-cured photopolymer drops",42,"600 dpi drop pitch (to verify), layer 18 um",round tray 1174 cm2 x 190,22.3,99000,99000,budget price 99 000 $+,yes,javelin-tech.com; Stratasys J55 Prime brochure
+Stratasys J850 Prime,Stratasys,MJT (PolyJet),"material jetting, 7 materials, full colour",42,"600 dpi drop pitch (to verify), layer 14 um",490 x 390 x 200,38.22,200000,375000,J8 series 200 000-375 000 $,yes,javelin-tech.com; stratasys.com
+voxeljet VX500,voxeljet,BJT (binder jetting),"binder jetting, PMMA powder",42,600 dpi print head (to verify),500 x 400 x 300,60,250000,250000,> 250 000 $,yes,aniwaa.com
+voxeljet VX1000,voxeljet,BJT (binder jetting),"binder jetting, PMMA, sand, ceramics",42,600 dpi print head (to verify),1000 x 600 x 500,300,,,upon request,quote,aniwaa.com; directindustry.com

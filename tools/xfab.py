@@ -42,11 +42,14 @@ from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.oxml.ns import qn
 from pptx.util import Emu, Pt
+from pptx.enum.text import PP_ALIGN
+from lxml import etree
 
 REPO = Path(__file__).resolve().parent.parent
 FIG_RE = re.compile(r"^(\d\d_[^/]+)/(?:[^/]+/)?figures/[^/]+\.(png|jpe?g|gif|bmp|tiff?|emf|wmf)$", re.I)
 INDEX_COLS = ["file", "slides", "caption", "source", "credit", "license", "notes"]
 FOOTER_NAME = "XFabAdd footer"
+NUMBER_NAME = "XFabAdd slide number"
 STYLE_FILE = REPO / "templates" / "style.json"
 TEMPLATE = REPO / "templates" / "exed_am_template.pptx"
 A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
@@ -506,6 +509,40 @@ def _master_footer(prs, text, style) -> None:
         _delete_slide(prs, scratch)
 
 
+def _master_slide_number(prs, style) -> None:
+    """One slide-number field in each slide master, bottom right: every slide shows its own number."""
+    n = style.get("slide_number")
+    if not n:
+        return
+    W = prs.slide_width
+    for master in prs.slide_masters:
+        tree = master.shapes._spTree
+        for sp in list(tree):
+            if sp.tag == qn("p:sp") and sp.find(qn("p:nvSpPr")).find(qn("p:cNvPr")).get("name") == NUMBER_NAME:
+                tree.remove(sp)
+        scratch = prs.slides.add_slide(prs.slide_layouts[0])
+        w = int(n["width_in"] * 914400)
+        tb = scratch.shapes.add_textbox(Emu(W - int(n["right_in"] * 914400) - w), Emu(int(n["top_in"] * 914400)),
+                                        Emu(w), Emu(int(n["height_in"] * 914400)))
+        tb.name = NUMBER_NAME
+        tf = tb.text_frame
+        tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+        p = tf.paragraphs[0]
+        p.alignment = PP_ALIGN.RIGHT
+        fld = etree.SubElement(p._p, qn("a:fld"))
+        fld.set("id", "{B6F15528-21DE-4FAA-801E-634DDDAF4B2B}"); fld.set("type", "slidenum")
+        rpr = etree.SubElement(fld, qn("a:rPr")); rpr.set("lang", "en-GB"); rpr.set("sz", str(int(n["size_pt"] * 100)))
+        fill = etree.SubElement(rpr, qn("a:solidFill")); etree.SubElement(fill, qn("a:srgbClr")).set("val", n["color"])
+        etree.SubElement(rpr, qn("a:latin")).set("typeface", style["fonts"]["pptx_minor"])
+        etree.SubElement(fld, qn("a:t")).text = "‹#›"
+        el = tb._element
+        el.getparent().remove(el)
+        ids = [int(x.get("id")) for x in tree.iter(qn("p:cNvPr")) if x.get("id", "").isdigit()]
+        el.find(qn("p:nvSpPr")).find(qn("p:cNvPr")).set("id", str(max(ids + [1]) + 1))
+        tree.append(el)
+        _delete_slide(prs, scratch)
+
+
 def _delete_slide(prs, slide) -> None:
     lst = prs.slides._sldIdLst
     for sid in list(lst):
@@ -788,6 +825,7 @@ def restyle_deck(deck: Path, chapter_label_text: str | None = None, cover: str =
     text = style["footer"]["text"].format(chapter=label, year=year or style["footer"]["year"])
     _restyle_theme(prs, style)
     _master_footer(prs, text, style)
+    _master_slide_number(prs, style)
     for master in prs.slide_masters:  # layouts and masters can name fonts too
         _set_run_fonts(master, style)
         for lay in master.slide_layouts:
@@ -826,7 +864,7 @@ def restyle_deck(deck: Path, chapter_label_text: str | None = None, cover: str =
             first._element.set("showMasterSp", "0")
     prs.save(deck)
     fit_txt = "".join(f"\n   shrunk {x}" for x in fitted)
-    return f'{deck.name}: footer "{text}" in the master, {removed} per-slide footer(s) removed, {fonts} run font(s) set to {style["fonts"]["pptx_major"]} / {style["fonts"]["pptx_minor"]}, {lit} dark text run(s) lightened on dark slides, {len(fitted)} box(es) shrunk to fit' + fit_txt
+    return f'{deck.name}: footer "{text}" and slide number in the master, {removed} per-slide footer(s) removed, {fonts} run font(s) set to {style["fonts"]["pptx_major"]} / {style["fonts"]["pptx_minor"]}, {lit} dark text run(s) lightened on dark slides, {len(fitted)} box(es) shrunk to fit' + fit_txt
 
 
 def cmd_restyle(a):
