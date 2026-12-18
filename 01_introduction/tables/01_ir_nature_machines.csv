@@ -1,0 +1,7 @@
+ingredient,bee,spider,filament printer,cake master (Kasko)
+plan,"instinct, colony","instinct, web pattern",CAD file -> slices -> G-code,"3D model, algorithmic design"
+feedstock,wax scales,liquid silk protein (dope),thermoplastic filament,"PLA filament, then silicone"
+solidifies by,cooling,"acid, ions, shear",cooling,cooling; silicone cures
+motion,"legs, mandibles","legs, spinnerets",gantry,gantry
+control,thousands of workers,one animal,"firmware, sensors","firmware, the chef's eye"
+smallest step,wall 0.073 mm (Apidologie 2022),"fibre, a few um",road ~0.4 mm (typical),layer ~0.1-0.2 mm (typical)

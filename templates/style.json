@@ -12,8 +12,18 @@
     "hide_on_cover": true,
     "cover_layouts": [
       "SECTION",
-      "Title Slide"
+      "Title Slide",
+      "Title and body"
     ]
+  },
+  "slide_number": {
+    "_about": "page number field in each slide master (bottom right, like the footer); hidden on the cover with the footer",
+    "size_pt": 8,
+    "color": "7F7F7F",
+    "right_in": 0.45,
+    "top_in": 7.21,
+    "width_in": 0.8,
+    "height_in": 0.22
   },
   "fonts": {
     "pptx_major": "Space Grotesk",
@@ -50,7 +60,8 @@
     "text": "52606D",
     "section_bg": "0F1B2D",
     "card_bg": "F3F1EC",
-    "text_on_dark": "C9D2DE"
+    "text_on_dark": "C9D2DE",
+    "ask_card_bg": "E4F1EA"
   },
   "slide": {
     "width_in": 13.333,
@@ -63,5 +74,15 @@
     "min_scale": 0.8,
     "line_height": 1.2,
     "metrics_dir": "templates/font-metrics"
+  },
+  "cards": {
+    "_about": "Card column on law / application slides (Andrei, 18 Dec 2026): first card 'Ask of any process' (or resin, application) on ask_card_bg with a green heading, then the dark relation box, then Decides (or How it works), then Forbids (or Where it stops).",
+    "order": [
+      "ask",
+      "relation",
+      "decides",
+      "forbids"
+    ],
+    "ask_heading_color": "1F7A5C"
   }
 }

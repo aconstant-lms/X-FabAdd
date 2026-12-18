@@ -1,0 +1,376 @@
+"""01_ir_* schemes of the introduction deck (chapter 01), course drawing style:
+plain cross-sections, pale flat fills, thin dark outlines, few labels with leader lines, no title.
+Colour convention of 02_technologies/README.md: feedstock pale yellow / orange, part blue / slate,
+mould grey hatching, tools light grey, carrier fluid pale cyan, motion dark arrow, heat orange.
+
+  python 01_introduction/figures/01_ir_schemes.py      ->  PNG + PDF next to this file
+
+  01_ir_bee_comb_scheme        wax scale -> chewed wax -> circular cell -> rounded hexagon, cell sizes
+  01_ir_spider_spinning_scheme gland, tapering duct (pH, ions, water, shear), spigot, fibre; orb web
+  01_ir_industry_timeline      1733 -> 2026, four industrial revolutions and the AM milestones
+  01_ir_subtractive_additive   block -> machine -> part + chips  /  feedstock -> printer -> part
+  01_ir_am_ingredients         digital model, feedstock, energy, motion, control around a part
+  01_ir_kasko_workflow         model -> print the master -> smooth -> cast silicone -> fill, freeze, unmould
+  01_ir_linear_vs_on_demand    classic shoe supply chain vs print-on-demand platform (Zellerfeld)
+"""
+from pathlib import Path
+
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import (Rectangle, Polygon, FancyBboxPatch, Circle, Ellipse, RegularPolygon,
+                                FancyArrowPatch, Wedge)
+
+plt.rcParams["font.family"] = "Inter"
+plt.rcParams["font.size"] = 14
+plt.rcParams["hatch.linewidth"] = 0.6
+
+HERE = Path(__file__).resolve().parent
+INK, GREY = "#1b2433", "#566170"
+FEED, FEED_D = "#f3e3b5", "#e2c66f"        # feedstock (kitchen pale yellow)
+ORANGE = "#eba56a"                          # feedstock (industry)
+PART, PART_D = "#9aa7b8", "#7d8ca0"         # part (slate)
+BLUE = "#bcd3ea"                            # part (kitchen blue)
+TOOL = "#d9d9d9"                            # tools
+WATER = "#dfeef4"                           # carrier fluid
+HOT = "#c4561a"; GREEN = "#1f7a5c"; DBLUE = "#2f5f9e"; MAG = "#b03a8e"
+LW = 1.0
+
+
+def canvas(w, h, xmax=100):
+    fig = plt.figure(figsize=(w, h))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, xmax); ax.set_ylim(0, xmax * h / w); ax.set_aspect("equal"); ax.axis("off")
+    return fig, ax
+
+
+def save(fig, stem):
+    for ext in ("png", "pdf"):
+        fig.savefig(HERE / f"{stem}.{ext}", dpi=200, facecolor="white")
+    plt.close(fig)
+    print("ok", stem)
+
+
+def arrow(ax, x0, y0, x1, y1, color=INK, lw=1.5, ms=14, style="-|>"):
+    ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
+                arrowprops=dict(arrowstyle=style, color=color, lw=lw, mutation_scale=ms, shrinkA=0, shrinkB=0))
+
+
+def label(ax, text, xy, xyt, ha="left", va="center", color=INK, fs=13):
+    ax.annotate(text, xy=xy, xytext=xyt, ha=ha, va=va, fontsize=fs, color=color,
+                arrowprops=dict(arrowstyle="-", color=GREY, lw=0.8, shrinkA=2, shrinkB=1))
+
+
+def step(ax, x, y, n, color=INK):
+    ax.add_patch(Circle((x, y), 1.9, fc="white", ec=color, lw=1.2, zorder=5))
+    ax.text(x, y - 0.1, str(n), ha="center", va="center", fontsize=12, fontweight="bold", color=color, zorder=6)
+
+
+def box(ax, x, y, w, h, text, fc="white", ec=INK, fs=13, color=INK, lw=LW, bold=False, r=1.2):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={r}", fc=fc, ec=ec, lw=lw))
+    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs, color=color,
+            fontweight="bold" if bold else "normal", linespacing=1.25)
+
+
+# --------------------------------------------------------------------------------------- bees
+def bee_comb():
+    fig, ax = canvas(7.0, 4.38)
+    # 1 wax scale from the abdomen (4 pairs of wax glands on the underside)
+    ax.add_patch(Ellipse((13, 44), 20, 10, fc="#e9dcc0", ec=INK, lw=LW))        # abdomen, side view
+    for i in range(4):
+        ax.add_patch(Rectangle((6.5 + 3.7 * i, 38.6), 2.6, 1.3, fc=FEED_D, ec=INK, lw=0.6))
+    ax.add_patch(Ellipse((10.5, 33.2), 5.5, 1.6, fc=FEED, ec=INK, lw=0.8))      # a scale
+    label(ax, "wax glands, 4 pairs", (9, 39.4), (1.5, 55), fs=12)
+    label(ax, "wax scale ≈ 1 mg", (10.5, 33.2), (2, 26), fs=12)
+    step(ax, 3, 46, 1)
+    # 2 chewed with saliva
+    ax.add_patch(Polygon([[29, 33], [33, 39], [39, 37], [41, 33], [36, 30]], closed=True, fc=FEED_D, ec=INK, lw=LW))
+    ax.text(35, 25.5, "chewed,\nmixed with saliva", ha="center", va="center", fontsize=12, color=INK)
+    step(ax, 27, 46, 2)
+    arrow(ax, 21, 40, 27.5, 37)
+    arrow(ax, 42.5, 35, 49, 35)
+    # 3 cells: laid as circles, warm wax flows into rounded hexagons
+    step(ax, 51, 46, 3)
+    r = 3.4
+    for j, (cx, cy) in enumerate([(57, 38), (57 + 2 * r, 38), (57 + r, 38 - 1.732 * r), (57 + 3 * r, 38 - 1.732 * r)]):
+        ax.add_patch(Circle((cx, cy), r, fc="white", ec=FEED_D, lw=2.4))
+    ax.text(62, 25.0, "laid as circles", ha="center", fontsize=12, color=INK)
+    arrow(ax, 73.5, 35, 78.5, 35, color=HOT)
+    ax.text(76, 40, "warm\nwax flows", ha="center", fontsize=11, color=HOT, linespacing=1.1)
+    rh = 3.6
+    for (cx, cy) in [(84, 38), (84 + 1.732 * rh, 38), (84 + 0.866 * rh, 38 - 1.5 * rh), (84 + 2.598 * rh, 38 - 1.5 * rh)]:
+        ax.add_patch(RegularPolygon((cx, cy), 6, radius=rh, orientation=0, fc="white", ec=FEED_D, lw=2.4))
+    ax.text(89, 25.0, "rounded hexagons", ha="center", fontsize=12, color=INK)
+    # bottom: the hexagonal cell with its sizes
+    cx, cy, R = 22, 12.0, 6.5
+    ax.add_patch(RegularPolygon((cx, cy), 6, radius=R, orientation=np.pi / 6, fc=BLUE, ec=INK, lw=1.4))
+    ax.add_patch(RegularPolygon((cx, cy), 6, radius=R - 0.9, orientation=np.pi / 6, fc="white", ec=INK, lw=0.8))
+    w = R * np.sqrt(3)
+    ax.annotate("", xy=(cx - w / 2, cy - R - 1.4), xytext=(cx + w / 2, cy - R - 1.4),
+                arrowprops=dict(arrowstyle="<->", color=INK, lw=0.9))
+    ax.text(cx + w / 2 + 2, cy - R - 1.0, "5.2–5.4 mm, worker cell", fontsize=12, va="center", color=INK)
+    label(ax, "wall ≈ 0.07 mm", (cx + w / 2 - 0.4, cy + 2), (40, 14), fs=12)
+    ax.text(62, 6.5, "hexagons share every wall:\nleast wax per cell", fontsize=12, color=GREY, va="center",
+            linespacing=1.3)
+    save(fig, "01_ir_bee_comb_scheme")
+
+
+# ------------------------------------------------------------------------------------ spiders
+def spider_spinning():
+    fig, ax = canvas(7.0, 4.38)
+    # gland sac with liquid dope
+    ax.add_patch(Ellipse((14, 42), 20, 13, fc=WATER, ec=INK, lw=LW))
+    ax.text(14, 42, "dope\n30–50 % protein\npH > 6.3", ha="center", va="center", fontsize=11.5, color=INK,
+            linespacing=1.2)
+    label(ax, "gland sac", (6, 47), (1.5, 58), fs=12)
+    # S-shaped, tapering duct
+    t = np.linspace(0, 1, 200)
+    x = 24 + 46 * t
+    y = 42 - 6 * np.sin(2 * np.pi * t) * (1 - 0.3 * t) - 6 * t
+    wdt = 3.2 * (1 - t) + 0.5
+    ax.fill(np.r_[x, x[::-1]], np.r_[y + wdt / 2, (y - wdt / 2)[::-1]], fc=WATER, ec=INK, lw=LW)
+    # gradient of solidification along the duct
+    for k in range(0, 200, 12):
+        a = k / 200
+        ax.plot([x[k], x[k]], [y[k] - wdt[k] / 2 * a, y[k] + wdt[k] / 2 * a], color=PART_D, lw=1.1 * a + 0.2)
+    label(ax, "pH falls to ≈ 5.7", (36, y[25] + 1.5), (30, 56), fs=12)
+    label(ax, "ions exchanged, water removed", (50, y[56] - 1.5), (34, 27.5), fs=12)
+    label(ax, "shear and stretch\nalign the chains", (64, y[86]), (70, 50), fs=12)
+    # spigot and fibre pulled by a leg
+    ax.add_patch(Polygon([[70, 35.8], [74, 37], [74, 34.6]], closed=True, fc=TOOL, ec=INK, lw=0.8))
+    ax.plot([74, 98], [35.8, 35.8], color=PART_D, lw=2.0)
+    arrow(ax, 88, 33.2, 97, 33.2)
+    ax.text(98, 31.5, "fibre, a few µm,\ndrawn by the legs", ha="right", va="top", fontsize=12, color=INK)
+    # orb web
+    cx, cy = 18, 12.5
+    for a in np.linspace(0, 2 * np.pi, 17)[:-1]:
+        ax.plot([cx, cx + 11 * np.cos(a)], [cy, cy + 11 * np.sin(a)], color=INK, lw=0.9)
+    th = np.linspace(0, 10 * np.pi, 600); rr = 2.0 + 8.5 * th / th.max()
+    ax.plot(cx + rr * np.cos(th), cy + rr * np.sin(th), color=FEED_D, lw=1.0)
+    ax.add_patch(Polygon([[cx - 12, cy - 11.5], [cx + 12, cy - 11.5], [cx + 12, cy + 11.5], [cx - 12, cy + 11.5]],
+                         closed=True, fill=False, ec=INK, lw=1.4))
+    ax.text(38, 19, "frame and radii: dragline silk (stiff, strong)", fontsize=12, color=INK, va="center")
+    ax.text(38, 12.5, "capture spiral: flagelliform silk (stretchy, sticky)", fontsize=12, color="#9b7a17",
+            va="center")
+    ax.text(38, 6, "room temperature, water-based, no heat", fontsize=12, color=GREY, va="center")
+    save(fig, "01_ir_spider_spinning_scheme")
+
+
+# ------------------------------------------------------------------------------------ timeline
+def industry_timeline():
+    fig, ax = canvas(11.9, 4.0, xmax=170)
+    H = 170 * 4.0 / 11.9
+
+    # non-linear axis: 1700 -> 2030, compressed before 1900
+    def X(yr):
+        knots_y = [1700, 1800, 1900, 1950, 2000, 2030]
+        knots_x = [4, 24, 52, 80, 122, 151]
+        return float(np.interp(yr, knots_y, knots_x))
+
+    y0 = 22
+    eras = [("Industry 1.0", "steam, mechanical looms", 1784, 1870, "#f0a46c"),
+            ("Industry 2.0", "electricity, mass production", 1870, 1969, "#f3c27a"),
+            ("Industry 3.0", "electronics, automation", 1969, 2011, "#7fb3bd"),
+            ("Industry 4.0", "cyber-physical systems", 2011, 2030, "#3f7f8c")]
+    for name, sub, a, b, c in eras:
+        ax.add_patch(Rectangle((X(a), y0 - 3), X(b) - X(a), 6, fc=c, ec="white", lw=1.5))
+        ax.text((X(a) + X(b)) / 2, y0 + 0.6, name, ha="center", va="center", fontsize=12.5, fontweight="bold",
+                color="white" if c == "#3f7f8c" else INK)
+        ax.text((X(a) + X(b)) / 2, y0 - 6.5, sub, ha="center", va="center", fontsize=11, color=GREY)
+    ax.plot([X(1700), X(1784)], [y0, y0], color=GREY, lw=1.0)
+    for yr in (1700, 1800, 1900, 1950, 2000):
+        ax.plot([X(yr), X(yr)], [y0 - 11, y0 - 12.2], color=GREY, lw=0.8)
+        ax.text(X(yr), y0 - 14.3, str(yr), ha="center", fontsize=11, color=GREY)
+    ax.plot([X(1700), X(2030)], [y0 - 11, y0 - 11], color=GREY, lw=0.8)
+    ax.text(X(1700), y0 - 18, "time axis compressed before 1900", fontsize=10.5, color=GREY)
+
+    events = [(1733, "1733 flying\nshuttle, J. Kay", 31, "up"),
+              (1784, "1784 power loom,\nsteam engine", 40, "up"),
+              (1913, "1913 moving assembly\nline, Ford", 36, "up"),
+              (1950, "1948–75 just in time\nToyota, T. Ohno", 44, "up"),
+              (1969, "1969 first PLC\n(Modicon)", 33.5, "up"),
+              (1984, "1984 stereolithography\npatents: André et al.,\nHull", 41, "up"),
+              (2011, "2011 ‘Industrie 4.0’\nHannover Messe", 33.5, "up"),
+              (2026, "today: AM, one of\nthe nine pillars", 44, "up")]
+    for yr, txt, yt, _ in events:
+        x = X(yr)
+        am = yr in (1984, 2026)
+        col = MAG if am else INK
+        ax.plot([x, x], [y0 + 3, yt - 2.2], color=col, lw=0.9)
+        ax.add_patch(Circle((x, y0 + 3), 0.8, fc=col, ec="white", lw=0.6, zorder=5))
+        ax.text(x, yt, txt, ha="center", va="bottom", fontsize=11.5, color=col, linespacing=1.2)
+    save(fig, "01_ir_industry_timeline")
+
+
+# --------------------------------------------------------------------- subtractive vs additive
+def subtractive_additive():
+    fig, ax = canvas(7.0, 4.75)
+    # row 1, subtractive: block -> cutter -> part + chips
+    yb = 47.5
+    ax.add_patch(Rectangle((4, yb - 7), 16, 14, fc=ORANGE, ec=INK, lw=LW))
+    ax.text(12, yb - 11.5, "block", ha="center", fontsize=12.5, color=INK)
+    arrow(ax, 23, yb, 30, yb)
+    ax.add_patch(Rectangle((33, yb - 7), 16, 14, fc=PART, ec=INK, lw=LW))
+    ax.add_patch(Polygon([[33, yb + 7], [41, yb + 7], [33, yb - 1]], closed=True, fc="white", ec=INK, lw=0.8,
+                         ls="--"))
+    ax.add_patch(Rectangle((44, yb + 4), 3, 8, fc=TOOL, ec=INK, lw=0.8))        # end mill
+    ax.text(49, yb + 9, "cutter", fontsize=12, color=INK)
+    ax.text(41, yb - 11.5, "machining", ha="center", fontsize=12.5, color=INK)
+    arrow(ax, 53, yb, 60, yb)
+    ax.add_patch(Polygon([[63, yb - 7], [79, yb - 7], [79, yb + 7], [71, yb + 7], [63, yb - 1]], closed=True,
+                         fc=PART, ec=INK, lw=LW))
+    for k in range(9):
+        ax.add_patch(Wedge((85 + (k % 3) * 3.6, yb - 5 + (k // 3) * 3), 1.6, 20, 200, fc=ORANGE, ec=INK, lw=0.5))
+    ax.text(71, yb - 11.5, "part", ha="center", fontsize=12.5, color=INK)
+    ax.text(88.5, yb - 11.5, "chips", ha="center", fontsize=12.5, color=INK)
+    ax.text(2, yb + 15.5, "Subtractive: start big, remove material", fontsize=13, fontweight="bold", color=INK)
+    # row 2, additive: feedstock -> printer -> part (+ supports)
+    yb = 12
+    for k in range(30):
+        ax.add_patch(Circle((5 + (k % 6) * 2.6, yb - 5.5 + (k // 6) * 2.6), 1.15, fc=ORANGE, ec=INK, lw=0.5))
+    ax.text(12, yb - 11.5, "powder, wire, resin", ha="center", fontsize=12.5, color=INK)
+    arrow(ax, 23, yb, 30, yb)
+    for i in range(6):
+        w = 16 - abs(i - 2.5) * 2.2
+        ax.add_patch(Rectangle((41 - w / 2, yb - 7 + i * 2.3), w, 2.3, fc=PART, ec=INK, lw=0.6))
+    ax.add_patch(Polygon([[39.5, yb + 10], [42.5, yb + 10], [41, yb + 7.2]], closed=True, fc=TOOL, ec=INK, lw=0.8))
+    ax.text(45, yb + 9, "layer by layer", fontsize=12, color=INK)
+    ax.text(41, yb - 11.5, "printing", ha="center", fontsize=12.5, color=INK)
+    arrow(ax, 53, yb, 60, yb)
+    for i in range(6):
+        w = 16 - abs(i - 2.5) * 2.2
+        ax.add_patch(Rectangle((71 - w / 2, yb - 7 + i * 2.3), w, 2.3, fc=PART, ec=INK, lw=0.6))
+    ax.add_patch(Circle((86, yb - 5.5), 1.1, fc=ORANGE, ec=INK, lw=0.5))
+    ax.add_patch(Circle((88.6, yb - 5.5), 1.1, fc=ORANGE, ec=INK, lw=0.5))
+    ax.text(71, yb - 11.5, "part", ha="center", fontsize=12.5, color=INK)
+    ax.text(88.5, yb - 11.5, "little waste", ha="center", fontsize=12.5, color=INK)
+    ax.text(2, yb + 15, "Additive: start from nothing, add material", fontsize=13, fontweight="bold", color=INK)
+    save(fig, "01_ir_subtractive_additive")
+
+
+# ------------------------------------------------------------------------------ AM ingredients
+def am_ingredients():
+    fig, ax = canvas(7.0, 4.38)
+    # the part, layer by layer, on a plate
+    ax.add_patch(Rectangle((36, 6), 28, 2.2, fc=TOOL, ec=INK, lw=LW))
+    for i in range(7):
+        w = 16 - i * 1.2
+        ax.add_patch(Rectangle((50 - w / 2, 8.2 + i * 2.1), w, 2.1, fc=PART, ec=INK, lw=0.6))
+    # nozzle / energy spot
+    ax.add_patch(Polygon([[47, 31], [53, 31], [50, 24.3]], closed=True, fc=TOOL, ec=INK, lw=LW))
+    ax.add_patch(Rectangle((47, 31), 6, 5, fc=TOOL, ec=INK, lw=LW))
+    ax.plot([50, 50], [24.3, 23.0], color=ORANGE, lw=3)
+    # five ingredients around
+    cards = [(2, 47, "Digital model", "CAD → slices → path", "#e4f1ea", GREEN),
+             (2, 27, "Feedstock", "powder, wire, filament,\nresin, paste", "#fbf1dc", "#a8480f"),
+             (2, 7, "Energy source", "laser, electron beam,\narc, heater, UV light", "#fbe7dd", HOT),
+             (71, 47, "Motion", "gantry, robot arm,\nscanning mirrors", "#eef1f4", INK),
+             (71, 27, "Control", "computer, sensors,\nclosed loop", "#e3ecf7", DBLUE)]
+    for x, y, head, sub, fc, col in cards:
+        ax.add_patch(FancyBboxPatch((x, y), 27, 13.5, boxstyle="round,pad=0,rounding_size=1.2", fc=fc, ec="none"))
+        ax.text(x + 1.6, y + 10.2, head, fontsize=13, fontweight="bold", color=col, va="center")
+        ax.text(x + 1.6, y + 4.6, sub, fontsize=11.5, color=INK, va="center", linespacing=1.2)
+    arrow(ax, 29.5, 53, 46, 34, color=GREEN)
+    arrow(ax, 29.5, 33, 46.5, 33, color="#a8480f")
+    arrow(ax, 29.5, 13, 48.5, 22.5, color=HOT)
+    arrow(ax, 70.5, 53, 54, 35.5, color=INK)
+    arrow(ax, 70.5, 33, 53.8, 33, color=DBLUE)
+    ax.text(84.5, 15, "material is added\nin finite steps:\nbead, track, layer, voxel", ha="center",
+            va="center", fontsize=12, color=GREY, linespacing=1.25)
+    save(fig, "01_ir_am_ingredients")
+
+
+# ------------------------------------------------------------------------------- Kasko workflow
+def kasko_workflow():
+    fig, ax = canvas(11.9, 3.3, xmax=170)
+    xs = [3, 37, 71, 105, 139]
+    heads = ["Model", "Print the master", "Smooth", "Cast the mould", "Fill, freeze, unmould"]
+    subs = ["3ds Max, Rhino,\nalgorithmic design", "desktop FFF, PLA,\nup to ≈ 30 h", "sand, prime,\nremove the layers",
+            "food-grade silicone\npoured on the master", "mousse, glaze, serve;\nthe mould is reused"]
+    for i, (x, h, s) in enumerate(zip(xs, heads, subs)):
+        ax.text(x + 14, 9.5, h, ha="center", fontsize=13.5, fontweight="bold", color=INK)
+        ax.text(x + 14, 3.8, s, ha="center", va="center", fontsize=11.5, color=GREY, linespacing=1.2)
+        step(ax, x + 1.5, 44, i + 1)
+        if i < 4:
+            arrow(ax, x + 28.5, 28, x + 33, 28)
+    # 1 wireframe of bubbles
+    for (cx, cy) in [(12, 22), (20, 22), (16, 29), (24, 29), (8, 29), (16, 36)]:
+        ax.add_patch(Circle((cx + 1, cy), 4.2, fill=False, ec=DBLUE, lw=0.9))
+        ax.add_patch(Ellipse((cx + 1, cy), 8.4, 2.6, fill=False, ec=DBLUE, lw=0.6))
+    # 2 printer with master on the bed
+    x = 37
+    ax.add_patch(Rectangle((x + 2, 15), 24, 26, fill=False, ec=INK, lw=LW))
+    ax.add_patch(Rectangle((x + 4, 17), 20, 1.6, fc=TOOL, ec=INK, lw=0.6))
+    for i in range(6):
+        w = 13 - abs(i - 2.5) * 1.6
+        ax.add_patch(Rectangle((x + 14 - w / 2, 18.6 + i * 1.6), w, 1.6, fc=PART, ec=INK, lw=0.4))
+    ax.add_patch(Polygon([[x + 12.5, 33], [x + 15.5, 33], [x + 14, 29.4]], closed=True, fc=TOOL, ec=INK, lw=0.7))
+    ax.plot([x + 2, x + 26], [36, 36], color=INK, lw=0.8)
+    # 3 smoothed master
+    x = 71
+    ax.add_patch(Rectangle((x + 4, 17), 20, 1.6, fc=TOOL, ec=INK, lw=0.6))
+    th = np.linspace(0, np.pi, 60)
+    ax.fill(x + 14 + 7.5 * np.cos(th), 18.6 + 9.6 * np.sin(th), fc=PART, ec=INK, lw=0.8)
+    for k in range(4):
+        ax.plot([x + 7 + 4 * k, x + 9 + 4 * k], [32, 35], color=GREY, lw=1.0)
+    # 4 silicone poured in a box around the master: the mould (grey hatching)
+    x = 105
+    ax.add_patch(Rectangle((x + 3, 15), 22, 19, fc="#efefef", ec=INK, lw=LW, hatch="////"))
+    ax.fill(x + 14 + 7.5 * np.cos(th), 15 + 9.6 * np.sin(th), fc=PART, ec=INK, lw=0.8)
+    ax.add_patch(Polygon([[x + 20, 42], [x + 23, 42], [x + 21.5, 35]], closed=True, fc=TOOL, ec=INK, lw=0.7))
+    # 5 the cake, unmoulded
+    x = 139
+    ax.add_patch(Rectangle((x + 4, 15), 20, 1.6, fc=TOOL, ec=INK, lw=0.6))
+    for (cx, cy) in [(x + 9, 20.5), (x + 14, 20.5), (x + 19, 20.5), (x + 11.5, 25), (x + 16.5, 25), (x + 14, 29.2)]:
+        ax.add_patch(Circle((cx, cy), 3.0, fc="#f4f1ea", ec=INK, lw=0.8))
+    save(fig, "01_ir_kasko_workflow")
+
+
+# ---------------------------------------------------------------- linear chain vs on demand
+def linear_vs_on_demand():
+    fig, ax = canvas(11.9, 4.4, xmax=170)
+    W = 18.2; G = 2.6; h = 9
+    # classic chain
+    y = 41
+    ax.text(1, y + 13.5, "Classic chain: design, then make in volume, then sell", fontsize=13.5, fontweight="bold",
+            color=INK)
+    steps = ["Brand\ndesign", "Moulds\n(tooling)", "Factory\nfar away", "Ship\n(weeks)", "Warehouse\nstock",
+             "Retailer\nsizes", "Consumer", "Landfill"]
+    for i, s in enumerate(steps):
+        x = 1 + i * (W + G)
+        fc = "#efefef" if i in (1,) else ("#fbe7dd" if i == 7 else "white")
+        box(ax, x, y, W, h, s, fc=fc, fs=11.5)
+        if i < len(steps) - 1:
+            arrow(ax, x + W + 0.2, y + h / 2, x + W + G - 0.2, y + h / 2, lw=1.2, ms=10)
+    for i in (2, 4, 5):          # inventory piles up
+        x = 1 + i * (W + G) + W / 2
+        ax.add_patch(Polygon([[x - 2.2, y - 1.2], [x + 2.2, y - 1.2], [x, y - 4.8]], closed=True, fc=FEED_D, ec=INK,
+                             lw=0.6))
+    ax.text(1 + 4 * (W + G) + W / 2, y - 7.2, "stock at every step", ha="center", fontsize=11, color=GREY)
+    # print on demand
+    y = 9
+    ax.text(1, y + 13.5, "Print on demand: sell first, then print near the customer", fontsize=13.5,
+            fontweight="bold", color=GREEN)
+    steps2 = ["Designer\nuploads", "Platform\nshop", "Foot scan\n(phone)", "Print\none pair", "Consumer",
+              "Return\nworn pair", "Grind,\nnew filament"]
+    xs = []
+    for i, s in enumerate(steps2):
+        x = 1 + i * (W + G)
+        xs.append(x)
+        box(ax, x, y, W, h, s, fc="#e4f1ea" if i in (3, 6) else "white", fs=11.5)
+        if i < len(steps2) - 1:
+            arrow(ax, x + W + 0.2, y + h / 2, x + W + G - 0.2, y + h / 2, lw=1.2, ms=10, color=GREEN)
+    # loop back from regrind to print
+    xa, xb = xs[6] + W / 2, xs[3] + W / 2
+    ax.plot([xa, xa], [y, y - 4.5], color=GREEN, lw=1.2)
+    ax.plot([xa, xb], [y - 4.5, y - 4.5], color=GREEN, lw=1.2)
+    arrow(ax, xb, y - 4.5, xb, y - 0.2, color=GREEN, lw=1.2, ms=10)
+    ax.text((xa + xb) / 2, y - 7.6, "one material (TPU): the shoe becomes the next feedstock", ha="center",
+            fontsize=11, color=GREEN)
+    save(fig, "01_ir_linear_vs_on_demand")
+
+
+if __name__ == "__main__":
+    bee_comb(); spider_spinning(); industry_timeline(); subtractive_additive()
+    am_ingredients(); kasko_workflow(); linear_vs_on_demand()
