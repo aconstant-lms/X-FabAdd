@@ -84,18 +84,84 @@ def inset_states(ins):
     ins.text(0.2, 5, "T", fontsize=12, color=INK, style="italic", va="center", ha="right")
 
 
+def arc_band(ax, xc, yc, r_out, thick, phi, fcs, ec=INK, lw=0.8, up=True, n=80):
+    """Layers on concentric arcs around (xc, yc), ends cut along radii (perpendicular to the layers).
+    up=True: centre above the band (ends lift); fcs: fill per layer from the outer one."""
+    th = np.linspace(-phi, phi, n); sgn = -1 if up else 1
+    r = r_out
+    for fc in fcs:
+        ri = r - thick
+        xo, yo = xc + r * np.sin(th), yc + sgn * r * np.cos(th)
+        xi, yi = xc + ri * np.sin(th), yc + sgn * ri * np.cos(th)
+        ax.fill(np.r_[xo, xi[::-1]], np.r_[yo, yi[::-1]], fc=fc, ec=ec, lw=lw)
+        r = ri
+
+
+def states_axis(a):
+    """Three states of one polymer along the same temperature axis (glassy, rubbery, melt)."""
+    a.set_xlim(-30, 300); a.set_ylim(0, 10); a.axis("off")
+    bands = [(-25, 85, PALE[0], C[0], "glassy: chains frozen", "below T$_g$"),
+             (100, 195, PALE[2], C[2], "rubbery: chains move,", "crystals still hold"),
+             (210, 298, PALE[1], C[1], "melt: chains slide", "above T$_m$ (or T$_{flow}$)")]
+    for k, (x0, x1, fc, ec, l1, l2) in enumerate(bands):
+        a.add_patch(Rectangle((x0, 0.3), x1 - x0, 9.4, fc=fc, ec=ec, lw=0.8))
+        a.text((x0 + x1) / 2, 9.2, l1, ha="center", va="top", fontsize=11, color=ec)
+        a.text((x0 + x1) / 2, 7.4, l2, ha="center", va="top", fontsize=11, color=ec)
+        for j in range(3):
+            xs0 = x0 + 8 + j * (x1 - x0 - 16) / 3
+            xs = xs0 + np.linspace(0, (x1 - x0 - 24) / 3, 6)
+            rng = np.random.default_rng(10 * k + j)
+            amp = [0.35, 0.8, 1.0][k]
+            a.plot(xs, 3.0 + amp * np.sin(np.arange(6) * 1.3 + j) + rng.uniform(-amp, amp, 6) * 0.4, color=INK, lw=1.0)
+            if k == 2:
+                a.annotate("", xy=(xs[-1] + 4, 1.2), xytext=(xs[0], 1.2), arrowprops=dict(arrowstyle="-|>", color=C[1], lw=0.8, mutation_scale=7))
+        if k == 1:
+            for j in range(4):
+                a.plot([x1 - 22, x1 - 8], [1.4 + 0.5 * j, 1.4 + 0.5 * j], color=INK, lw=1.0)
+    a.annotate("", xy=(298, -0.6), xytext=(-25, -0.6), arrowprops=dict(arrowstyle="-|>", color=GREY, lw=1.0, mutation_scale=10), annotation_clip=False)
+    a.text(-27, -1.6, "one polymer, heated:", ha="left", va="top", fontsize=11, color=GREY)
+    a.text(298, -1.6, "T", ha="right", va="top", fontsize=12, color=GREY, style="italic")
+
+
+def road_temperature_scheme(a):
+    """Side view: heated bed, earlier layers, the new road under the nozzle; colour = temperature."""
+    from matplotlib import cm, colors
+    cmap = colors.LinearSegmentedColormap.from_list("t", ["#2f5f9e", "#9fb6d6", "#f1e4c8", "#e8a87c", "#c4561a"])
+    norm = colors.Normalize(60, 240)
+    a.set_xlim(0, 100); a.set_ylim(-1, 25); a.axis("off"); a.set_aspect("auto")
+    a.add_patch(Rectangle((2, 0), 62, 2.6, fc=cmap(norm(60)), ec=INK, lw=0.8))
+    a.text(33, 1.3, "heated bed  60 °C", ha="center", va="center", fontsize=11, color="white")
+    temps = [70, 80, 95, 125]                                   # earlier layers, warmer towards the top
+    for k, T in enumerate(temps):
+        for i in range(6):
+            a.add_patch(Ellipse((7 + i * 10, 4.3 + k * 3.4), 10.2, 3.5, fc=cmap(norm(T)), ec=INK, lw=0.6))
+    y_new = 4.3 + 4 * 3.4
+    for i, T in enumerate([150, 175, 205, 230]):                 # new road: hottest just out of the nozzle
+        a.add_patch(Ellipse((7 + i * 10, y_new), 10.2, 3.5, fc=cmap(norm(T)), ec=INK, lw=0.6))
+    nx = 7 + 3 * 10 + 6
+    a.add_patch(Polygon([[nx - 4, 25], [nx + 4, 25], [nx + 4, 22.6], [nx + 1.2, 19.8], [nx - 1.2, 19.8], [nx - 4, 22.6]], fc="#c8c8c8", ec=INK, lw=0.8))
+    a.annotate("", xy=(nx + 13, 23.0), xytext=(nx + 5, 23.0), arrowprops=dict(arrowstyle="-|>", color=GREY, lw=1.0, mutation_scale=9))
+    a.text(nx + 14, 23.0, "nozzle moves", va="center", fontsize=11, color=GREY)
+    a.plot([2, 64], [y_new - 1.75, y_new - 1.75], color=C[1], lw=1.2, ls=(0, (3, 2)))
+    a.text(66, y_new - 1.9, "interface: weld only while above T$_g$", va="center", fontsize=11, color=C[1])
+    a.text(66, 8.5, "earlier layers cool\ntowards the bed", va="center", fontsize=11, color=C[0])
+    cb = a.inset_axes([0.70, 0.02, 0.28, 0.08])
+    cb.imshow(np.linspace(60, 240, 200)[None, :], cmap=cmap, norm=norm, aspect="auto", extent=(60, 240, 0, 1))
+    cb.set_yticks([]); cb.set_xticks([60, 105, 240]); cb.set_xticklabels(["60", "T$_g$ ABS", "240 °C"], fontsize=10, color=INK)
+    for sp in cb.spines.values():
+        sp.set_color(GREY)
+
+
 def inset_strain(ins):
     ins.set_xlim(0, 10); ins.set_ylim(0, 6); ins.axis("off"); bg(ins, 10, 5.6)
     ins.add_patch(Rectangle((0.2, 0.6), 4.0, 1.0, fc=GREYF, ec=INK, lw=0.8))           # cold layer
     ins.add_patch(Rectangle((0.2, 1.6), 4.0, 1.0, fc=HOTC, ec=INK, lw=0.8))            # hot road just laid
     ins.text(2.2, 3.0, "hot road on a cold layer", ha="center", fontsize=10.5, color=INK)
     ins.annotate("", xy=(5.6, 1.6), xytext=(4.6, 1.6), arrowprops=dict(arrowstyle="-|>", color=GREY, lw=1.0, mutation_scale=10))
-    t = np.linspace(-1, 1, 60); x = 7.7 + 2.0 * t; ybot = 0.6 + 0.9 * t ** 2
-    ins.fill_between(x, ybot, ybot + 1.0, color=GREYF, lw=0); ins.plot(x, ybot, color=INK, lw=0.8); ins.plot(x, ybot + 1.0, color=INK, lw=0.8)
-    ins.fill_between(x, ybot + 1.0, ybot + 1.9, color=GREYF, lw=0); ins.plot(x, ybot + 1.9, color=INK, lw=0.8)
-    ins.annotate("", xy=(6.9, 3.4), xytext=(5.9, 3.4), arrowprops=dict(arrowstyle="-|>", color=C[1], lw=1.2, mutation_scale=10))
-    ins.annotate("", xy=(8.5, 3.4), xytext=(9.5, 3.4), arrowprops=dict(arrowstyle="-|>", color=C[1], lw=1.2, mutation_scale=10))
-    ins.text(7.7, 4.0, "it cools and shrinks:\nthe pair curls", ha="center", fontsize=10.5, color=C[1])
+    arc_band(ins, 7.7, 7.3, 6.5, 0.95, 0.31, [GREYF, HOTC], up=True)                # pair curls, radial ends
+    ins.annotate("", xy=(6.9, 3.25), xytext=(5.9, 3.25), arrowprops=dict(arrowstyle="-|>", color=C[1], lw=1.2, mutation_scale=10))
+    ins.annotate("", xy=(8.5, 3.25), xytext=(9.5, 3.25), arrowprops=dict(arrowstyle="-|>", color=C[1], lw=1.2, mutation_scale=10))
+    ins.text(7.7, 3.9, "the road cools and shrinks:\nthe pair curls, ends lift", ha="center", fontsize=10.5, color=C[1])
 
 
 def inset_weld(ins):
@@ -148,7 +214,7 @@ NAMES = [r["polymer"] for r in ROWS]
 f = lambda r, k: float(r[k]) if r[k] not in ("", "-") else None
 
 # ---------------------------------------------------------------- 1 temperature window
-fig, ax = plt.subplots(figsize=FS)
+fig, (ax, axs) = plt.subplots(2, 1, figsize=(11.5, 7.6), gridspec_kw={"height_ratios": [3.2, 1.25], "hspace": 0.42})
 for i, n in enumerate(NAMES[::-1]):
     r = P[n]
     y = i
@@ -170,8 +236,7 @@ hand = [Line2D([], [], marker="o", ls="", color=INK, ms=9, label="T$_g$  glass t
         Patch(facecolor=PALE[1], edgecolor=C[1], label="nozzle")]
 ax.legend(handles=hand, frameon=False, fontsize=12, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3)
 style(ax)
-fig.subplots_adjust(right=0.70)
-inset_states(fig.add_axes([0.72, 0.10, 0.27, 0.78]))
+states_axis(axs)
 save(fig, "02_pl_fff_temperature_window")
 
 # ---------------------------------------------------------------- 2 shrinkage
@@ -230,7 +295,10 @@ ins.text(5, 9.9, "flow in the nozzle", ha="center", fontsize=11, color=INK, va="
 save(fig, "02_pl_fff_shear_thinning")
 
 # ---------------------------------------------------------------- 4 weld between roads (illustrative)
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 6.6), gridspec_kw={"wspace": 0.30})
+fig = plt.figure(figsize=(13, 7.6))
+gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.75], hspace=0.42, wspace=0.30)
+road_temperature_scheme(fig.add_subplot(gs[0, :]))
+a1, a2 = fig.add_subplot(gs[1, 0]), fig.add_subplot(gs[1, 1])
 t = np.linspace(0, 6, 600)
 Tg_abs = f(P["ABS"], "Tg_C")
 for Tenv, tau, c, lab in [(25, 1.0, C[0], "open printer, 25 °C"), (90, 1.6, C[1], "heated chamber, 90 °C")]:

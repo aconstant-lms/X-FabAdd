@@ -51,14 +51,23 @@ def road(ax, x, y, w=5.0, h=2.6, fc=PART, ec=INK):
 fig, ax = canvas()
 ax.add_patch(Rectangle((5, 6), 90, 5, fc=BED, ec=INK, lw=LW))
 ax.text(66, 2.2, "heated bed", ha="center", fontsize=17, color=INK)
-xs = np.linspace(14, 86, 200)
-u = (xs - 50) / 36
 t = 2.6                                          # layer thickness (drawn)
-for k in range(6):                               # continuous layers, curled up together at both ends
-    base = 11.2 + k * t + 9.0 * u ** 4
-    ax.fill_between(xs, base, base + t - 0.35, color=PART, lw=0)
-    ax.plot(xs, base, color=INK, lw=0.7); ax.plot(xs, base + t - 0.35, color=INK, lw=0.7)
-    ax.plot([xs[0], xs[0]], [base[0], base[0] + t - 0.35], color=INK, lw=0.7); ax.plot([xs[-1], xs[-1]], [base[-1], base[-1] + t - 0.35], color=INK, lw=0.7)
+
+
+def arc_layers(ax, xc, yc, r_out, thick, phi, n_layers, fc, centre_above=True, gap=0.35):
+    """Continuous layers on concentric arcs, ends cut along radii (perpendicular to the layers)."""
+    th = np.linspace(-phi, phi, 120); sg = -1 if centre_above else 1
+    r = r_out
+    for _ in range(n_layers):
+        ri = r - thick + gap
+        xo, yo = xc + r * np.sin(th), yc + sg * r * np.cos(th)
+        xi, yi = xc + ri * np.sin(th), yc + sg * ri * np.cos(th)
+        ax.fill(np.r_[xo, xi[::-1]], np.r_[yo, yi[::-1]], fc=fc, ec=INK, lw=0.7)
+        r -= thick
+
+
+R = 120.0
+arc_layers(ax, 50, 11.2 + R, R, t, 0.31, 6, PART)              # bottom layer touches the bed at the centre
 top = 11.2 + 6 * t + 9.0
 ax.plot([7, 93], [top + 13, top + 13], color=GREY, lw=1.0, ls="--")
 for xe in (7, 93):
@@ -66,7 +75,7 @@ for xe in (7, 93):
 ax.text(50, top + 14.2, "length as laid, hot", ha="center", fontsize=15, color=GREY)
 arrow(ax, 7, top + 8.5, 17, top + 8.5); arrow(ax, 93, top + 8.5, 83, top + 8.5)
 ax.text(50, top + 7.5, "each layer shrinks as it cools", ha="center", fontsize=17, color=RED)
-label(ax, "corners\nlift", (14.5, 33), (1, 24))
+label(ax, "corners\nlift", (14.6, 26), (1, 34))
 label(ax, "gap", (19, 13.0), (24, 3.0))
 save(fig, "02_pl_defect_warping")
 
@@ -150,12 +159,10 @@ fig, ax = canvas()
 ax.add_patch(Rectangle((6, 2), 88, 12, fc=RESIN, ec=INK, lw=LW))
 ax.add_patch(Rectangle((6, 2), 88, 1.6, fc="#e8eef6", ec=INK, lw=0.8))
 ax.add_patch(Rectangle((14, 50), 72, 5, fc="#c8c8c8", ec=INK, lw=LW))
-xs = np.linspace(18, 82, 60)
-top = 50 - 0.0 * xs
-curl = 6.0 * ((xs - 50) / 32) ** 2                        # thin plate curls away from the platform
-ax.fill_between(xs, 40 + curl, 50 - 0 * xs + np.where(abs(xs - 50) < 20, 0, curl * 0.6), color=PART, ec=INK, lw=LW)
+arc_layers(ax, 50, 50 - 140, 140, 3.2, 0.24, 3, PART, centre_above=False, gap=0.0)   # ends bend down, away from the platform
 ax.add_patch(Rectangle((40, 4.5), 20, 2.4, fc=PART_D, ec=RED, lw=1.0))   # torn layer stuck on the film
-label(ax, "layer torn off, left on the film", (55, 5.7), (32, 22))
-arrow(ax, 24, 42, 24, 49); arrow(ax, 76, 42, 76, 49)
-label(ax, "cure shrinkage\ncurls the part", (80, 45), (68, 30), ha="left")
+label(ax, "layer torn off, left on the film", (55, 5.7), (22, 19))
+arrow(ax, 11, 49, 11, 40); arrow(ax, 89, 49, 89, 40)
+label(ax, "gap: the corners pull\noff the platform", (17.5, 48), (1, 32))
+label(ax, "newest layer\nshrinks: the\npart curls", (62, 40.5), (74, 27), ha="left")
 save(fig, "02_pl_defect_curl_peel")
