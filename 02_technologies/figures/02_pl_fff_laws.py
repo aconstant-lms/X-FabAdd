@@ -46,6 +46,102 @@ def save(fig, stem):
     print("ok", stem)
 
 
+
+# ---------------------------------------------------------------- small schematics drawn inside the charts
+from matplotlib.patches import Rectangle, Ellipse, Circle, FancyBboxPatch
+GREYF, ROADC, HOTC = "#9aa7b8", "#9aa7b8", "#e8a87c"
+
+
+def chain(ax, x0, y0, n=9, dx=0.45, amp=0.35, seed=0, color=INK, lw=1.0, wavy=True):
+    rng = np.random.default_rng(seed)
+    xs = x0 + dx * np.arange(n)
+    ys = y0 + (amp * np.sin(np.arange(n) * 1.3 + seed) if wavy else 0) + rng.uniform(-amp, amp, n) * 0.5
+    ax.plot(xs, ys, color=color, lw=lw, solid_joinstyle="round")
+
+
+def bg(ins, w, h):
+    ins.add_patch(FancyBboxPatch((0, 0), w, h, boxstyle="round,pad=0.1,rounding_size=0.3", fc="white", ec=GRID, lw=0.8, zorder=-5, clip_on=False))
+
+
+def inset_states(ins):
+    ins.set_xlim(0, 10); ins.set_ylim(0, 10); ins.axis("off")
+    bands = [(0.2, 3.1, PALE[0], C[0], "glassy: chains frozen,\nbelow T$_g$"),
+             (3.4, 6.4, PALE[2], C[2], "rubbery: chains move,\ncrystals still hold"),
+             (6.7, 9.7, PALE[1], C[1], "melt: chains slide,\nabove T$_m$ (or T$_{flow}$)")]
+    for y0, y1, fc, ec, lab in bands:
+        ins.add_patch(Rectangle((1.2, y0), 8.6, y1 - y0, fc=fc, ec=ec, lw=0.8))
+        ins.text(5.5, y1 - 0.25, lab, ha="center", va="top", fontsize=10.5, color=ec)
+    for k in range(3):                                            # glassy: tight, still
+        chain(ins, 2.2 + 2.2 * k, 0.9, n=5, dx=0.35, amp=0.25, seed=k)
+    for k in range(3):                                            # rubbery: looser, plus a small crystal
+        chain(ins, 2.0 + 2.5 * k, 4.1, n=6, dx=0.35, amp=0.45, seed=10 + k)
+    for j in range(4):
+        ins.plot([7.9, 9.2], [4.0 + 0.22 * j, 4.0 + 0.22 * j], color=INK, lw=1.0)
+    for k in range(3):                                            # melt: chains slide
+        chain(ins, 2.0 + 2.5 * k, 7.4, n=6, dx=0.38, amp=0.5, seed=20 + k)
+        ins.annotate("", xy=(4.3 + 2.5 * k - 0.3, 7.25), xytext=(3.4 + 2.5 * k - 0.3, 7.25), arrowprops=dict(arrowstyle="-|>", color=C[1], lw=0.8, mutation_scale=7))
+    ins.annotate("", xy=(0.5, 9.7), xytext=(0.5, 0.2), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.0, mutation_scale=10))
+    ins.text(0.2, 5, "T", fontsize=12, color=INK, style="italic", va="center", ha="right")
+
+
+def inset_strain(ins):
+    ins.set_xlim(0, 10); ins.set_ylim(0, 6); ins.axis("off"); bg(ins, 10, 5.6)
+    ins.add_patch(Rectangle((0.2, 0.6), 4.0, 1.0, fc=GREYF, ec=INK, lw=0.8))           # cold layer
+    ins.add_patch(Rectangle((0.2, 1.6), 4.0, 1.0, fc=HOTC, ec=INK, lw=0.8))            # hot road just laid
+    ins.text(2.2, 3.0, "hot road on a cold layer", ha="center", fontsize=10.5, color=INK)
+    ins.annotate("", xy=(5.6, 1.6), xytext=(4.6, 1.6), arrowprops=dict(arrowstyle="-|>", color=GREY, lw=1.0, mutation_scale=10))
+    t = np.linspace(-1, 1, 60); x = 7.7 + 2.0 * t; ybot = 0.6 + 0.9 * t ** 2
+    ins.fill_between(x, ybot, ybot + 1.0, color=GREYF, lw=0); ins.plot(x, ybot, color=INK, lw=0.8); ins.plot(x, ybot + 1.0, color=INK, lw=0.8)
+    ins.fill_between(x, ybot + 1.0, ybot + 1.9, color=GREYF, lw=0); ins.plot(x, ybot + 1.9, color=INK, lw=0.8)
+    ins.annotate("", xy=(6.9, 3.4), xytext=(5.9, 3.4), arrowprops=dict(arrowstyle="-|>", color=C[1], lw=1.2, mutation_scale=10))
+    ins.annotate("", xy=(8.5, 3.4), xytext=(9.5, 3.4), arrowprops=dict(arrowstyle="-|>", color=C[1], lw=1.2, mutation_scale=10))
+    ins.text(7.7, 4.0, "it cools and shrinks:\nthe pair curls", ha="center", fontsize=10.5, color=C[1])
+
+
+def inset_weld(ins):
+    ins.set_xlim(0, 15); ins.set_ylim(-0.6, 7); ins.axis("off"); ins.add_patch(FancyBboxPatch((0, -0.6), 15, 7.4, boxstyle="round,pad=0.1,rounding_size=0.3", fc="white", ec=GRID, lw=0.8, zorder=-5, clip_on=False))
+    for k, (lab, reach) in enumerate([("t = 0", 0.0), ("t < τ$_{rep}$", 0.8), ("t ≈ τ$_{rep}$", 1.8)]):
+        x0 = 0.3 + 5 * k
+        ins.add_patch(Rectangle((x0, 3.0), 4.2, 2.4, fc=GREYF, ec=INK, lw=0.7, alpha=0.6))   # upper road
+        ins.add_patch(Rectangle((x0, 0.6), 4.2, 2.4, fc="#c9d1dc", ec=INK, lw=0.7, alpha=0.6))  # lower road
+        ins.plot([x0, x0 + 4.2], [3.0, 3.0], color=C[1], lw=1.2, ls=(0, (3, 2)))
+        rng = np.random.default_rng(k)
+        for j in range(3):                                         # chains from the upper road reach down
+            xs = x0 + 0.6 + 1.3 * j + 0.25 * np.sin(np.linspace(0, 6, 12))
+            ys = np.linspace(4.9, 3.15 - reach, 12)
+            ins.plot(xs, ys, color=INK, lw=0.9)
+            xs2 = x0 + 1.2 + 1.3 * j + 0.25 * np.sin(np.linspace(1, 7, 12))
+            ys2 = np.linspace(1.1, 2.85 + reach, 12)
+            ins.plot(xs2, ys2, color=C[0], lw=0.9)
+        ins.text(x0 + 2.1, 5.8, lab, ha="center", fontsize=10.5, color=INK)
+    ins.text(7.5, -0.1, "chains cross the interface and entangle", ha="center", fontsize=10.5, color=C[1])
+
+
+def inset_steam(ins):
+    ins.set_xlim(0, 10); ins.set_ylim(0, 10); ins.axis("off")
+    ins.add_patch(Polygon([[1.0, 9.8], [9.0, 9.8], [5.9, 4.4], [5.9, 3.0], [4.1, 3.0], [4.1, 4.4]], closed=True, fc=PALE[1], ec=INK, lw=1.0))
+    rng = np.random.default_rng(5)
+    for _ in range(18):
+        y = rng.uniform(4.0, 9.3); half = 0.9 + (y - 4.4) * 0.6 if y > 4.4 else 0.8
+        ins.add_patch(Circle((5 + rng.uniform(-half, half) * 0.8, y), 0.13, fc=C[0], ec="none"))
+    ins.text(9.6, 7.6, "water dissolved\nin the melt,\nunder pressure", ha="left", va="center", fontsize=10.5, color=C[0])
+    ins.add_patch(FancyBboxPatch((4.2, 0.2), 1.6, 2.6, boxstyle="round,pad=0,rounding_size=0.6", fc=PALE[1], ec=INK, lw=0.8))
+    for (x, y, r) in [(4.8, 2.3, 0.25), (5.3, 1.6, 0.4), (4.7, 0.9, 0.55), (6.6, 1.4, 0.75)]:
+        ins.add_patch(Circle((x, y), r, fc="white", ec=C[0], lw=0.9))
+    ins.text(7.6, 1.3, "steam at 1 atm:\nbubbles, popping", ha="left", va="center", fontsize=10.5, color=C[0])
+
+
+def inset_filament(ins):
+    ins.set_xlim(0, 12); ins.set_ylim(-0.4, 6.6); ins.axis("off"); ins.add_patch(FancyBboxPatch((0, -0.4), 12, 7.0, boxstyle="round,pad=0.1,rounding_size=0.3", fc="white", ec=GRID, lw=0.8, zorder=-5, clip_on=False))
+    for (y, h, lab, c) in [(4.3, 0.9, "d", C[0]), (2.3, 1.3, "d + δd", C[1])]:
+        ins.add_patch(Rectangle((1.0, y - h / 2), 7.0, h, fc=PALE[1] if c == C[1] else PALE[0], ec=c, lw=1.0))
+        ins.add_patch(Ellipse((8.0, y), 0.5, h, fc=PALE[1] if c == C[1] else PALE[0], ec=c, lw=1.0))
+        ins.text(8.6, y, lab, va="center", fontsize=11, color=c)
+    ins.annotate("", xy=(8.0, 5.6), xytext=(1.0, 5.6), arrowprops=dict(arrowstyle="<->", color=INK, lw=0.9, mutation_scale=9))
+    ins.text(4.5, 5.75, "same length pushed", ha="center", va="bottom", fontsize=10.5, color=INK)
+    ins.text(4.5, -0.15, "volume grows as d²", ha="center", va="bottom", fontsize=10.5, color=C[1])
+
+
 ROWS = list(csv.DictReader(open(HERE.parent / "tables" / "02_pl_fff_polymer_properties.csv", encoding="utf-8")))
 P = {r["polymer"]: r for r in ROWS}
 NAMES = [r["polymer"] for r in ROWS]
@@ -74,6 +170,8 @@ hand = [Line2D([], [], marker="o", ls="", color=INK, ms=9, label="T$_g$  glass t
         Patch(facecolor=PALE[1], edgecolor=C[1], label="nozzle")]
 ax.legend(handles=hand, frameon=False, fontsize=12, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3)
 style(ax)
+fig.subplots_adjust(right=0.70)
+inset_states(fig.add_axes([0.72, 0.10, 0.27, 0.78]))
 save(fig, "02_pl_fff_temperature_window")
 
 # ---------------------------------------------------------------- 2 shrinkage
@@ -93,8 +191,9 @@ ax.set_xlim(-0.6, len(NAMES) + 1.6)
 ax.set_xticks(x); ax.set_xticklabels(NAMES, fontsize=13, color=INK)
 ax.set_ylabel("linear shrinkage after deposition  (%)", color=INK, fontsize=14)
 ax.set_ylim(0, 3.2)
-ax.legend(frameon=False, fontsize=12, loc="upper left")
+ax.legend(frameon=False, fontsize=12, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2)
 style(ax); ax.grid(False, axis="x")
+inset_strain(ax.inset_axes([0.02, 0.52, 0.44, 0.44]))
 save(fig, "02_pl_fff_shrinkage")
 
 # ---------------------------------------------------------------- 3 shear thinning (illustrative Cross model, PLA-like melt)
@@ -150,10 +249,11 @@ a2.plot(r, np.minimum(r, 1) ** 0.25, color=C[2], lw=2.4)
 a2.set_xscale("log"); a2.set_xlim(1e-3, 10); a2.set_ylim(0, 1.1)
 a2.set_xlabel("weld time / reptation time  t / τ$_{rep}$", color=INK, fontsize=14)
 a2.set_ylabel("weld strength / bulk strength", color=INK, fontsize=14)
-a2.annotate("slope 1/4", xy=(0.03, 0.03 ** 0.25), xytext=(0.004, 0.75), color=INK, fontsize=12,
+a2.annotate("slope 1/4", xy=(0.006, 0.006 ** 0.25), xytext=(0.0015, 0.75), color=INK, fontsize=12,
             arrowprops=dict(arrowstyle="-", color=GREY, lw=1))
 a2.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
 style(a2)
+inset_weld(a2.inset_axes([0.43, 0.05, 0.55, 0.34]))
 save(fig, "02_pl_fff_weld")
 
 # ---------------------------------------------------------------- 5 moisture: steam at the nozzle exit, in % volume expansion
@@ -167,7 +267,7 @@ for n, wv, fc, c in [("PA12", P["PA12"]["water_50RH_pct"], PALE[3], C[3]), ("PA6
     ax.axvspan(lo, hi, color=fc, zorder=0)
     ax.text((lo + hi) / 2, 300, f"{n} filament left\nin room air\n(23 °C, 50 %\nrelative humidity)", ha="center", color=c, fontsize=11.5)
 ax.plot(w, V, color=INK, lw=2.4)
-ax.text(0.15, 7300, "steam released by the water in a PA6 melt,\n250 °C at the nozzle exit, 1 atm", color=INK, fontsize=12, va="top")
+ax.text(1.27, 8800, "steam released by the water in a PA6 melt,\n250 °C at the nozzle exit, 1 atm", color=INK, fontsize=12, va="top")
 v1 = (0.01 * rho / Mw) * R * (T + 273.15) / p * 1e8
 ax.plot(1, v1, "o", color=INK, ms=8); ax.annotate(f"1 % water → {v1:,.0f} %".replace(",", " "), xy=(1, v1), xytext=(1.3, v1 - 1100), fontsize=12, color=INK,
                                                  arrowprops=dict(arrowstyle="-", color=GREY, lw=0.9))
@@ -176,14 +276,15 @@ ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:,.0f}".replace(",",
 ax.set_xlabel("water content of the filament  (% by weight)", color=INK, fontsize=14)
 ax.set_ylabel("volume expansion, steam / melt  (%)", color=INK, fontsize=14)
 style(ax)
+inset_steam(ax.inset_axes([0.0, 0.44, 0.24, 0.54]))
 save(fig, "02_pl_fff_moisture")
 
 # ---------------------------------------------------------------- 6 filament diameter -> flow error
 fig, ax = plt.subplots(figsize=FS)
 dd = np.linspace(0, 0.10, 200)
 for d, c in [(1.75, C[1]), (2.85, C[0])]:
-    ax.plot(dd, 200 * dd / d, color=c, lw=2.4, label=f"{d} mm filament")
-ax.legend(frameon=False, fontsize=12, loc="lower right")
+    ax.plot(dd, 200 * dd / d, color=c, lw=2.4)
+    ax.text(0.099, 200 * 0.099 / d + 0.35, f"{d} mm filament", ha="right", va="bottom", color=c, fontsize=12)
 for tol, lab in [(0.02, "±0.02 mm\nPrusament"), (0.05, "±0.05 mm\ncommon")]:
     ax.axvline(tol, color=GREY, lw=1, ls="--")
     ax.text(tol + 0.002, 11.2, lab, color=GREY, fontsize=12, va="top")
@@ -192,4 +293,5 @@ ax.set_xlim(0, 0.10); ax.set_ylim(0, 12)
 ax.set_xlabel("diameter tolerance  ±δd  (mm)", color=INK, fontsize=14)
 ax.set_ylabel("flow error  ±δQ / Q  (%)", color=INK, fontsize=14)
 style(ax)
+inset_filament(ax.inset_axes([0.60, 0.035, 0.38, 0.26]))
 save(fig, "02_pl_fff_filament_flow")
