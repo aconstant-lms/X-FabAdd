@@ -49,20 +49,25 @@ def road(ax, x, y, w=5.0, h=2.6, fc=PART, ec=INK):
 
 # ------------------------------------------------------------- FFF 1: warping, corner lift
 fig, ax = canvas()
-ax.add_patch(Rectangle((5, 8), 90, 5, fc=BED, ec=INK, lw=LW))
-ax.text(50, 4.5, "heated bed", ha="center", fontsize=17, color=INK)
-n, w = 12, 5.0
-x0 = 50 - n * w / 2
-for k in range(6):                      # layers: the stack curls up at both ends
-    for i in range(n):
-        u = (i + 0.5) / n - 0.5
-        lift = 9.0 * (abs(u) * 2) ** 2.2 * (0.25 + 0.75 * k / 5) ** 0.0
-        ax.add_patch(FancyBboxPatch((x0 + i * w + 0.3, 13.15 + k * 2.6 + lift), w - 0.6, 2.3,
-                                    boxstyle="round,pad=0,rounding_size=1.1", fc=PART, ec=INK, lw=0.8))
-arrow(ax, 22, 35, 36, 35); arrow(ax, 78, 35, 64, 35)
-ax.text(50, 38.5, "top layers shrink as they cool", ha="center", fontsize=17, color=RED)
-label(ax, "corner lifts off the bed", (x0 + 1.5, 15.5), (3, 52))
-label(ax, "gap", (x0 + w * 1.2, 13.8), (14, 24))
+ax.add_patch(Rectangle((5, 6), 90, 5, fc=BED, ec=INK, lw=LW))
+ax.text(66, 2.2, "heated bed", ha="center", fontsize=17, color=INK)
+xs = np.linspace(14, 86, 200)
+u = (xs - 50) / 36
+t = 2.6                                          # layer thickness (drawn)
+for k in range(6):                               # continuous layers, curled up together at both ends
+    base = 11.2 + k * t + 9.0 * u ** 4
+    ax.fill_between(xs, base, base + t - 0.35, color=PART, lw=0)
+    ax.plot(xs, base, color=INK, lw=0.7); ax.plot(xs, base + t - 0.35, color=INK, lw=0.7)
+    ax.plot([xs[0], xs[0]], [base[0], base[0] + t - 0.35], color=INK, lw=0.7); ax.plot([xs[-1], xs[-1]], [base[-1], base[-1] + t - 0.35], color=INK, lw=0.7)
+top = 11.2 + 6 * t + 9.0
+ax.plot([7, 93], [top + 13, top + 13], color=GREY, lw=1.0, ls="--")
+for xe in (7, 93):
+    ax.plot([xe, xe], [top + 11.8, top + 14.2], color=GREY, lw=1.0)              # length as laid
+ax.text(50, top + 14.2, "length as laid, hot", ha="center", fontsize=15, color=GREY)
+arrow(ax, 7, top + 8.5, 17, top + 8.5); arrow(ax, 93, top + 8.5, 83, top + 8.5)
+ax.text(50, top + 7.5, "each layer shrinks as it cools", ha="center", fontsize=17, color=RED)
+label(ax, "corners\nlift", (14.5, 33), (1, 24))
+label(ax, "gap", (19, 13.0), (24, 3.0))
 save(fig, "02_pl_defect_warping")
 
 # ------------------------------------------------------------- FFF 2: weak layers, delamination

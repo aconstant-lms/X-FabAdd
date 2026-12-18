@@ -65,10 +65,10 @@ for (x, y, r) in [(nx + 5.0, tip + 1.6, 0.9), (nx + 7.2, tip + 4.4, 0.7)]:
     ax.add_patch(Circle((x, y), r, fc="#dfe8f4", ec=BLUE, lw=0.7))
 # labels, right column
 X = 122
-label(ax, "filament  d = 1.75 mm", (nx + 2.6, tip + 62), (X, tip + 62))
+label(ax, "filament  d", (nx + 2.6, tip + 62), (X, tip + 62))
 label(ax, "drive gears push a length", (nx + 12.4, gy), (X, gy))
 label(ax, "heater block  T$_{nozzle}$", (nx + 16, tip + 20), (X, tip + 22))
-label(ax, "nozzle  D = 0.4 mm", (nx + 2.5, tip + 0.5), (X, tip + 13))
+label(ax, "nozzle  D", (nx + 2.5, tip + 0.5), (X, tip + 13))
 label(ax, "fresh road, above T$_g$", (nx + 2, y0 + 2.8), (X, y0 + 7.5))
 # labels, left
 label(ax, "weld between layers", (34, y0 + 0.1), (22, tip + 9), ha="center")
