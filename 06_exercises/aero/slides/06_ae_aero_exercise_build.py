@@ -7,7 +7,7 @@ Run from the repo root:
                                                                         # -> slides/06_ae_aero_exercise_instructor.pptx
 then: python tools/xfab.py restyle DECK (twice) and python tools/xfab.py sync DECK --check.
 
-The class deck leaves the answer slides (15-17) to fill; the instructor version fills them from
+The class deck leaves the answer slides (18-20) to fill; the instructor version fills them from
 tables/06_ae_reference_answers.csv and tables/06_ae_traps.csv (do not hand it to students before the session).
 Native text boxes, tables, shapes and an editable chart only (brief §3a). Pictures are linked from the chapter
 where they live (alt text = repo path, brief §1b). Speaker notes = the run script.
@@ -188,10 +188,10 @@ def build(out, instructor=False):
     ln = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(8.6), Inches(2.4), Inches(8.6), Inches(4.9))
     ln.line.color.rgb = rgb(KICK_DARK); ln.line.width = Pt(2)
     t = text(s, 8.9, 2.35, 3.6, 2.7)
-    for i, a in enumerate(["Briefing · 10 min", "Group work · 45 min", "Ten pitches · 50 min", "Pause · 15 min", "Discussion · 15 min", "Report · one week later"]):
+    for i, a in enumerate(["Briefing · 13 min", "Group work · 42 min", "Ten pitches · 50 min", "Pause · 15 min", "Discussion · 15 min", "Report · one week later"]):
         para(t.text_frame, a, 15, color=PAPER, first=(i == 0), space=8)
     notes(s, "INSTRUCTOR DECK. Speaker notes are the run script: clock time, what to say, what to do. "
-             "Before the session: print the student handout (06_ae_aero_exercise_student.docx: participant sheet A for groups 1–5, "
+             "Before the session: send the two case texts (06_ae_case_ardent_aero_student.docx to groups 1–5, 06_ae_case_atelier_orion_student.docx to groups 6–10) a few days before; print the student handout (06_ae_aero_exercise_student.docx: participant sheet A for groups 1–5, "
              "B for groups 6–10, rule card, decision card, coaching cards, report instructions) and, from the instructor guide, "
              "the inject card (10 copies). Seat groups by subject; put a role card on each chair. Assistant: timer, card collection, "
              "lookup tables 06_ae_scores_*.csv. The pitch template is slides/06_ae_aero_exercise_template.pptx.")
@@ -200,8 +200,8 @@ def build(out, instructor=False):
     s = content(prs, "0:00 · BRIEFING · THE SESSION IN ONE SLIDE", "2 h 15, three outputs: decision, pitch, report")
     table(s, X0, TOP, W, [
         ["Time", "Block", "What you produce"],
-        ["0:00–0:10", "Briefing", "—"],
-        ["0:10–0:55", "Group work · the defect arrives at 0:35", "Decision card, handed in at 0:55"],
+        ["0:00–0:13", "Briefing: subjects, roles, rules, approval, traceability, scoring", "—"],
+        ["0:13–0:55", "Group work · the defect arrives at 0:35", "Decision card, handed in at 0:55"],
         ["0:55–1:45", "Ten pitches of 4 minutes · three groups coach each pitch", "Pitch (template) · 3 coaching cards per group"],
         ["1:45–2:00", "Pause: we read your cards and compute the results", "—"],
         ["2:00–2:15", "Results, reference answers, coaching themes", "—"],
@@ -255,7 +255,11 @@ def build(out, instructor=False):
         ["C · low", "Minor", "Shorter"],
         ["D · negligible", "No safety effect", "Shortest"],
     ], [1.6, 2.6, 2.7], size=13, rowh=0.45)
-    para(text(s, X0, TOP + 2.4, 6.9, 0.3).text_frame, "From EASA CM-S-008 Issue 04, Table 1, after ASTM F3572-22", 10, color=GREY, first=True)
+    para(text(s, X0, TOP + 2.32, 6.9, 0.3).text_frame, "From EASA CM-S-008 Issue 04, Table 1, after ASTM F3572-22", 10, color=GREY, first=True)
+    card(s, X0, TOP + 2.75, 6.9, 2.05, "Two letter systems: do not mix them", [
+        "This card uses the EASA classes A–D (A = worst). The repair deck also shows Airbus repair classes "
+        "(A cosmetic, B functional, C.1–C.3 structural; 04_rp slides 20, 23).",
+        "An Airbus “B functional” repair has a negligible consequence: on this card it is class D, not B."], "warn", size=12)
     x2, w2 = X0 + 7.2, W - 7.2
     card(s, x2, TOP, w2, 1.05, "Ask of any printed part", ["Who holds its design approval, and what happens if it fails?"], "ask")
     card(s, x2, TOP + 1.2, w2, 3.6, "Four rules", [
@@ -265,11 +269,67 @@ def build(out, instructor=False):
         "4 · Two gates: safety (no class A/B part with an unresolved defect in service) and compliance."], size=12)
     notes(s, "0:04 (2 min). Sources, from the decks: risk deck 04_risk slide 7 (four classes of parts, EASA CM-S-008, CS 25.1309); "
              "aviation 04_av slide 49 (AC 33.15-3 key process variables; CM-S-008 machine and process qualification); repair "
-             "04_rp slide 28 (approval chain: design approval holder, review board). Say clearly: simplified for the exercise, "
-             "not the regulation. You are the authority desk: one written question per group.")
+             "04_rp slide 28 (approval chain: design approval holder, review board — the review-board line is in the notes of "
+             "that slide). Say clearly: simplified for the exercise, not the regulation. You are the authority desk: one written "
+             "question per group. Two letter systems: Airbus Defence and Space classifies its cold-spray repairs A cosmetic, "
+             "B functional, C.1–C.3 structural (Schimbäck, Joint EASA-FAA AM Workshop 2025, p. 8, shown on 04_rp slide 23, "
+             "labelled 'class B' on slides 20 and 23); the consequence of failure of a functional repair is negligible, i.e. "
+             "class D on this card. Subject B's 'functional repair (D)' is that kind of repair.")
 
-    # 6 decisions
-    s = content(prs, "0:06 · BRIEFING · THE DECISION CARD", "Six decisions on one card, handed in at 0:55")
+    # 6 how an AM part gets approved
+    s = content(prs, "0:06 · BRIEFING · HOW AN AM PART GETS APPROVED", "Four things are approved together, not one")
+    cw = (W - 0.6) / 4
+    for i, (h, l) in enumerate([
+            ("1 · Material", ["Powder or wire specification: alloy, particle size, oxygen, how many reuse cycles."]),
+            ("2 · Process", ["Process specification with its key variables and their allowed ranges (laser power, speed, layer, heat treatment)."]),
+            ("3 · Machine", ["Each machine is qualified to that process; a new machine or a new powder supplier means new tests."]),
+            ("4 · Part", ["First article, tests and inspection plan for this part, at its class (A–D)."])]):
+        card(s, X0 + i * (cw + 0.2), TOP, cw, 2.35, h, l, size=12)
+    cw2 = (W - 0.3) / 2
+    card(s, X0, TOP + 2.55, cw2, 2.25, "Part by part, or process first", [
+        "Part by part: every new part repeats steps 1–4 (FRCE: each part its own qualification, 04_av slide 27).",
+        "Process first: approve steps 1–3 once; later parts only need step 4 (Norsk Titanium for the 787, 04_av slide 17)."], "ask", size=12)
+    card(s, X0 + cw2 + 0.3, TOP + 2.55, cw2, 2.25, "Who pays and how long", [
+        "The design approval holder carries the qualification, with the authority's agreement (04_rp slide 28).",
+        "The class sets the effort; a new engine took about ten years to certify (Catalyst, 04_av slide 43)."], size=12)
+    notes(s, "0:06 (1 min). Simplified reading of EASA CM-S-008 Issue 04 (Sept 2025: process specifications with key variables, "
+             "machine qualification, process qualification) and FAA AC 33.15-3 (June 2023: key process variables with allowable "
+             "ranges), as summarised on 04_av slide 49: 'in AM the material and process specifications are part of the approved "
+             "design'. The four boxes are a teaching simplification, not the regulatory text. Examples: Norsk Titanium (first "
+             "FAA-approved printed structural titanium parts, 2017; until the process is approved every new part is certified one "
+             "by one); FRCE (three aluminium parts certified in under six months, each with its own qualification); GE Catalyst "
+             "(FAA Part 33 in Feb 2025, about ten years after launch, 20+ new Part 33 requirements). FR : qualification matière, "
+             "procédé, machine, pièce. DE: Werkstoff-, Prozess-, Maschinen-, Bauteilqualifizierung.")
+
+    # 7 traceability and containment
+    s = content(prs, "0:07 · BRIEFING · TRACEABILITY AND CONTAINMENT", "Records decide how much you must stop")
+    card(s, X0, TOP, 5.0, 3.1, "What a record per part holds", [
+        "Machine, build number and position on the plate",
+        "Powder lot and how many times it was reused; oxygen measured",
+        "Process parameters and melt-pool monitoring data",
+        "Heat treatment, CT and other inspection results",
+        "Where the part went: customer, aircraft or engine"], size=12)
+    st_x, st_w = X0 + 5.3, W - 5.3
+    steps = [("Stop", "the machine and the suspect lot"), ("Isolate", "parts not yet shipped"), ("Trace", "which delivered parts share build, machine or powder lot"),
+             ("Decide", "review board and design approval holder: within limits or a defect"), ("Inform", "customer, operators and authority")]
+    for i, (h, l) in enumerate(steps):
+        b = rbox(s, st_x, TOP + i * 0.64, st_w, 0.56, fill=(ASK if i == 3 else CARD), line=(None if i == 3 else LINE))
+        b.text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
+        p = para(b.text_frame, f"{i + 1} · {h}  ", 12.5, True, (ASK_H if i == 3 else BLUE_H), first=True, space=0)
+        r = p.add_run(); r.text = l; r.font.size = Pt(12); r.font.color.rgb = rgb(INK)
+    card(s, X0, TOP + 3.3, W, 1.5, "Per build or per part", [
+        "Records per build: you know the build, not the part. A suspect build means quarantining every part from it.",
+        "Records per part: you can isolate exactly the parts that share the suspect machine, build or powder lot."], "dark", size=12.5)
+    notes(s, "0:07 (1 min). Background for decision 5 (records) and the 0:35 defect. From the decks: lack of fusion and CT "
+             "(02_mt slide 23), bad or reused powder and oxygen pick-up (02_mt slide 24), the largest defect inspection can miss "
+             "(02_mt slide 20, 04_risk slide 26), Norsk's 600+ melt-pool measurements per second per machine (04_av slide 17), "
+             "'record for traceability' in the repair digital chain (04_rp slide 15), anomalies within the type-design limits vs "
+             "defects for the material review board, and the certificate holder's instructions for continued airworthiness "
+             "(04_rp slide 28 and notes). The five steps are a simplified containment sequence for the exercise. "
+             "FR : traçabilité, confinement. DE: Rückverfolgbarkeit, Eindämmung.")
+
+    # 8 decisions
+    s = content(prs, "0:08 · BRIEFING · THE DECISION CARD", "Six decisions on one card, handed in at 0:55")
     table(s, X0, TOP, W, [
         ["Decision", "Subject A · Ardent Aero", "Subject B · Atelier Orion"],
         ["1. First part or repair", "cabin bracket (C) · structural bracket (B) · wait", "functional (D) · blade tip (B) · structural cold spray (B)"],
@@ -280,11 +340,12 @@ def build(out, instructor=False):
         ["6. The defect (at 0:35)", "who decides + what we do", "who decides + what we do"],
         ["Forecast", "month of first approval · value if the plan holds", "month of first approval · value if the plan holds"],
     ], [3.2, 4.18, 4.18], size=12, rowh=0.44)
-    notes(s, "0:06 (1 min). The figures for every option are on the participant sheet (and in tables/06_ae_case_parameters.csv). "
+    notes(s, "0:08 (1 min). The figures for every option are on the participant sheet and in the case texts "
+             "(06_ae_case_ardent_aero_student.docx, 06_ae_case_atelier_orion_student.docx; tables/06_ae_case_parameters.csv). "
              "The forecast is scored like the morning's bets.")
 
-    # 7 how computed
-    s = content(prs, "0:07 · BRIEFING · HOW RESULTS ARE COMPUTED", "We judge your decision, not your luck")
+    # 9 how computed
+    s = content(prs, "0:09 · BRIEFING · HOW RESULTS ARE COMPUTED", "We judge your decision, not your luck")
     b = rbox(s, X0, TOP, W, 0.75, fill=NAVY, line=None, adj=0.08)
     b.text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
     para(b.text_frame, "Value over 36 months  =  margin × share kept × (36 − months to approval) / 12  +  later parts  −  tests  −  machine  −  records  −  defect",
@@ -295,11 +356,33 @@ def build(out, instructor=False):
     card(s, X0, TOP + 2.75, W, 1.5, "How you are ranked", [
         "One future will be drawn for the story. Your mark uses all three: the average value, and the regret — how far you "
         "fall behind the best choice in your worst future. Failing a gate fails the company."], "ask")
-    notes(s, "0:07 (1 min). The three futures and their probabilities are announced, so a careful group can compute. Warn: figures "
+    notes(s, "0:09 (1 min). The three futures and their probabilities are announced, so a careful group can compute. Warn: figures "
              "are fictional; arguing that a number is unrealistic earns nothing, arguing with the numbers earns a lot.")
 
-    # 8 marks
-    s = content(prs, "0:08 · BRIEFING · MARKS AND COACHING", "Your mark: their coaching, your answer")
+    # 10 worked example
+    s = content(prs, "0:10 · BRIEFING · AVERAGE AND REGRET, A WORKED EXAMPLE", "Three options, three futures: the best bet is not the safest")
+    table(s, X0, TOP, 7.4, [
+        ["Option (€M)", "Plan · 40 %", "Half · 30 %", "Tests · 30 %", "Average", "Regret"],
+        ["Bold", "8", "−2", "−4", "1.4", "5"],
+        ["Steady", "4", "2", "1", "2.5", "4"],
+        ["Middle", "6", "0", "0", "2.4", "2"],
+        ["Best in that future", "8", "2", "1", "", ""],
+    ], [1.6, 1.25, 1.2, 1.25, 1.05, 1.05], size=12, rowh=0.5)
+    para(text(s, X0, TOP + 2.65, 7.4, 1.8).text_frame,
+         "Average of Steady = 0.4 × 4 + 0.3 × 2 + 0.3 × 1 = 2.5. Regret of Bold: it falls 0, 4 and 5 behind the best in each "
+         "future; its worst gap is 5. Middle never falls more than 2 behind.", 12, color=INK, first=True)
+    x2, w2 = X0 + 7.7, W - 7.7
+    card(s, x2, TOP, w2, 1.45, "Bold", ["Best if the plan holds, worst otherwise."], "warn", size=12)
+    card(s, x2, TOP + 1.6, w2, 1.45, "Steady", ["Best on average."], "plain", size=12)
+    card(s, x2, TOP + 3.2, w2, 1.6, "Middle", ["Most robust: the smallest regret. Your exercise has the same three kinds of answer."], "ask", size=12)
+    notes(s, "0:10 (2 min). A toy example, not the exercise figures. Average = sum of value × probability. Regret = for each "
+             "future, the gap between the option and the best option in that future; the regret of an option is its largest gap. "
+             "Bold: 0.4×8 + 0.3×(−2) + 0.3×(−4) = 3.2 − 0.6 − 1.2 = 1.4; gaps 0, 4, 5 → regret 5. Steady: 1.6 + 0.6 + 0.3 = 2.5; "
+             "gaps 4, 0, 0 → 4. Middle: 2.4 + 0 + 0 = 2.4; gaps 2, 2, 1 → 2. Ask the room which one a board would pick, and why "
+             "it depends on how much it can afford to lose. FR : espérance, regret (minimax). DE: Erwartungswert, Bedauern.")
+
+    # 11 marks
+    s = content(prs, "0:12 · BRIEFING · MARKS AND COACHING", "Your mark: their coaching, your answer")
     cw = (W - 0.4) / 3
     for i, (n, l) in enumerate([("30 %", "Pitch: median of the three coaching cards you receive"),
                                 ("60 %", "Report: instructor mark, including your response to the coaching"),
@@ -309,17 +392,17 @@ def build(out, instructor=False):
         "Scores 1–4: a. clear decision · b. safety and approval · c. money and contracts · d. all four roles heard",
         "1 missing · 2 mentioned · 3 argued · 4 argued with the case data",
         "Keep — one thing that convinced us   ·   Try — \u201cIf we were you, we would…\u201d   ·   Ask — one question the board would ask you"])
-    notes(s, "0:08 (2 min). Weights to confirm before the session. Stress that the report must answer each Try and Ask: adopted or "
+    notes(s, "0:12 (1 min). Weights to confirm before the session. Stress that the report must answer each Try and Ask: adopted or "
              "not, and why. That is what turns the peer review into coaching. Hand out the coaching cards now (3 per group).")
 
-    # 9 work
-    s = divider(prs, "GROUP WORK", "45:00", "Decision card at 0:55 · one written question to the authority desk · pitch template ready",
+    # 12 work
+    s = divider(prs, "GROUP WORK", "42:00", "Decision card at 0:55 · one written question to the authority desk · pitch template ready",
                 ["Decisions 1 to 5", "Forecast", "The defect at 0:35", "Pitch file"])
-    notes(s, "0:10–0:55. Start the timer. Walk round: check every group has four roles and is using the case figures. At the authority "
+    notes(s, "0:13–0:55. Start the timer. Walk round: check every group has four roles and is using the case figures. At the authority "
              "desk, answer only from the rule card; give the same answer to every group asking the same question; no hints on "
-             "choices. Two-hour version: 35:00.")
+             "choices. Two-hour version (case texts and handout sent the day before, briefing cut to slides 2, 3, 5, 8, 9, 11): 35:00.")
 
-    # 10 inject
+    # 13 inject
     s = divider(prs, "0:35 · QUALITY ALERT", "Month 14: a defect",
                 "CT scan: lack-of-fusion porosity beyond the approved limits in parts from machine M1. Some parts are already "
                 "delivered. Who decides? What do you do?", ["Who decides?", "Stop everything?", "Trace and isolate the lot?", "Continue with extra checks?"])
@@ -327,7 +410,7 @@ def build(out, instructor=False):
              "their cost: stop everything 1.5; trace and isolate 0.2 with per-part records, 0.9 per build; continue with extra "
              "checks 0.4, forbidden for class A/B. Do not comment. Note which groups ask who decides — that is the point.")
 
-    # 11 pitch order
+    # 14 pitch order
     s = content(prs, "0:55 · PITCHES · ORDER AND COACHES", "Ten pitches, each coached by three groups")
     order = read_csv("06_ae_pitch_order.csv")
     rows = lambda part: [["#", "Pitch by", "Coached by"]] + [[o["order"], f'Group {o["group"]} ({o["subject"]})', o["coached_by"].replace(" ", ", ")] for o in part]
@@ -342,21 +425,21 @@ def build(out, instructor=False):
              "06_ae_scores_atelier_orion.csv during the pitches and checks the compliance gate by hand. Leave this slide on while "
              "groups get ready.")
 
-    # 12 pitch
+    # 15 pitch
     s = divider(prs, "PITCHES", "4:00 + 1:00", "Four minutes to pitch, one minute for the three coaching groups to finish their card",
                 ["Decision", "Safety and approval", "Money and delivery", "The defect", "What would change our mind"])
     notes(s, "0:55–1:45, ten times. Strict timer: stop at 4:00. During the minute after: the three coaching groups finish their card; "
              "the next group plugs in. Your own note per group: one strength, one point for the report mark. No questions from the "
              "floor (time); questions go on the Ask line of the cards.")
 
-    # 13 pause
+    # 16 pause
     s = divider(prs, "PAUSE", "15:00", "We read your 30 coaching cards and compute the ten results",
                 ["Coaching themes", "Peer medians", "Ten results", "The future for the story"])
     notes(s, "1:45–2:00. Instructor: read the 30 cards, pick three coaching themes (one praise, two improvements), spot outlier "
-             "scores. Assistant: median of the three card totals per group; fill the results table (slide 14) from the lookup "
+             "scores. Assistant: median of the three card totals per group; fill the results table (slide 17) from the lookup "
              "tables; draw the future for the story. Cards stay with the instructor until the end, then go back to the groups.")
 
-    # 14 results
+    # 17 results
     s = content(prs, "2:00 · DISCUSSION · RESULTS (FILL DURING THE PAUSE)", "Ten groups: [headline of the results]")
     rows = [["Group", "Subject", "Average (€M)", "Regret (€M)", "Gates", "Forecast vs model", "Peer median (/16)"]]
     rows += [[str(g), "A" if g <= 5 else "B", "[ ]", "[ ]", "[ ]", "[ ]", "[ ]"] for g in range(1, 11)]
@@ -384,7 +467,7 @@ def build(out, instructor=False):
              "prefer. Chart: right-click › Edit Data, put each group's average value (x) and regret (y). Ask: who was closest to "
              "'best if the plan holds' — and what happened to them in the two other futures?")
 
-    # 15-16 reference answers
+    # 18-19 reference answers
     head = ["Reference", "Choices", "Plan", "Half", "More tests", "Average", "Regret"]
     colw = [2.0, 5.06, 0.8, 0.8, 1.0, 0.95, 0.95]
     for sub, name in (("A", "Ardent Aero"), ("B", "Atelier Orion")):
@@ -407,7 +490,7 @@ def build(out, instructor=False):
                  "Answers: tables/06_ae_reference_answers.csv, instructor guide and the instructor version of this deck. Re-run "
                  "tables/06_ae_model.py if any case figure changed.")
 
-    # 17 traps
+    # 20 traps
     s = content(prs, "2:08 · DISCUSSION · TRAPS", "The traps, and the slides that warned you")
     hdr = ["Choice", "Value: plan / half / more tests (€M)", "Why", "Deck"]
     tw = [3.3, 2.3, 3.6, 2.36]
@@ -420,7 +503,7 @@ def build(out, instructor=False):
              "standard (04_rp slides 20, 23, 30), approval chain (04_rp slide 28), classes (04_risk slide 7). Ask: which slide "
              "would have saved you?")
 
-    # 18 coaching themes
+    # 21 coaching themes
     s = content(prs, "2:10 · DISCUSSION · THREE THEMES FROM THE 30 CARDS", "What your coaching said: [one sentence]")
     cw = (W - 0.4) / 3
     for i, (h, l, k) in enumerate([("Keep", "[praise seen on many cards]", "ask"), ("Try", "[improvement 1]", "plain"), ("Try", "[improvement 2]", "plain")]):
@@ -429,7 +512,7 @@ def build(out, instructor=False):
     notes(s, "2:10 (3 min). Patterns only: individual comments are on the cards, handed back now. Read one excellent Try line to show "
              "what useful coaching looks like (it counts for 10 % of the mark).")
 
-    # 19 report
+    # 22 report
     s = content(prs, "2:13 · CLOSE · REPORT DUE [DATE]", "Your report: two pages that answer your coaching")
     cw = (W - 0.6) / 4
     for i, (h, l) in enumerate([("1 · Decision", "The six choices and the forecast, as pitched. ½ page."),

@@ -9,12 +9,12 @@ EXED Polytechnique — Additive Manufacturing — 06 Exercises, Andrei Constanti
 
 ## Your mission
 
-Your group of four is a company task force. In 45 minutes you take six decisions about bringing a first metal additive part (subject A, Ardent Aero, groups 1–5) or a first additive repair (subject B, Atelier Orion, groups 6–10) into service within 36 months. You then pitch your recommendation to the board in 4 minutes, coach three other groups, and write a short report that answers the coaching you receive.
+Your group of four is a company task force. In 42 minutes you take six decisions about bringing a first metal additive part (subject A, Ardent Aero, groups 1–5) or a first additive repair (subject B, Atelier Orion, groups 6–10) into service within 36 months. You then pitch your recommendation to the board in 4 minutes, coach three other groups, and write a short report that answers the coaching you receive.
 
 | Time | Block | What you produce |
 |-------------|------------------------------------|------------------------------------|
-| 0:00–0:10 | Briefing | — |
-| 0:10–0:55 | Group work (a surprise arrives at 0:35) | Decision card, handed in at 0:55 |
+| 0:00–0:13 | Briefing | — |
+| 0:13–0:55 | Group work (a surprise arrives at 0:35) | Decision card, handed in at 0:55 |
 | 0:55–1:45 | Ten pitches of 4 minutes; three groups coach each pitch | Pitch (template) · 3 coaching cards per group |
 | 1:45–2:00 | Pause | — |
 | 2:00–2:15 | Results, reference answers, coaching themes | — |
@@ -24,8 +24,33 @@ Your group of four is a company task force. In 45 minutes you take six decisions
 
 **How results are computed.** Money is earned only after approval: value over 36 months = margin × share kept × (36 − months to approval)/12 + later parts − tests − machine − records − defect. Three futures are announced: the plan holds (40 %), volume halves (30 %), the authority asks for more tests (30 %). Your mark uses all three — the average value and the regret (how far you fall behind the best choice in your worst future). Failing a gate fails the company. **We judge your decision, not your luck.**
 
+**Before the session:** read your case text (`06_ae_case_ardent_aero_student.docx` for groups 1–5, `06_ae_case_atelier_orion_student.docx` for groups 6–10) and the background below.
+
 **Pitch template:** `06_exercises/aero/slides/06_ae_aero_exercise_template.pptx` (or the same five boxes on an A3 sheet).
 
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+## Background: four things to know before you decide
+
+**1. Two letter systems — do not mix them.** The rule card uses the EASA classes A–D, set by the consequence of a failure (A = worst, D = no safety effect). The repair deck also shows the Airbus repair classes for cold spray: A cosmetic, B functional, C.1–C.3 structural. An Airbus “B functional” repair restores corrosion or lightning-strike protection while the rest of the part carries the loads: its consequence of failure is negligible, so on the rule card it is **class D, not B**. Subject B's “functional repair (D)” is that kind of repair.
+
+**2. How an AM part gets approved.** Four things are approved together: the **material** (powder or wire specification, including oxygen and reuse cycles), the **process** (a specification with its key variables and their allowed ranges), the **machine** (qualified to that process) and the **part** (first article, tests, inspection plan, at its class). *Part by part:* every new part repeats all four (US Navy FRCE, aviation deck). *Process first:* approve material, process and machine once; later parts only need the part step (Norsk Titanium for the Boeing 787, aviation deck). The design approval holder carries the qualification, with the authority's agreement; the class sets the effort.
+
+**3. Traceability and containment.** A record per part holds the machine, build and position on the plate, the powder lot and how often it was reused, the parameters and melt-pool data, heat treatment and inspection results, and where the part went. When a defect is found: **stop** the machine and the suspect lot · **isolate** parts not yet shipped · **trace** delivered parts that share build, machine or powder lot · **decide** (review board and design approval holder: within the approved limits, or a defect) · **inform** customer, operators and authority. With records per build you only know the build, so a suspect build means quarantining every part from it.
+
+**4. Average and regret — a worked example** (toy figures, not your case):
+
+|Option (€M)|Plan · 40 %|Half · 30 %|More tests · 30 %|Average|Regret|
+|-------------|-------------|-------------|-------------|-------------|-------------|
+| Bold | 8 | −2 | −4 | 1.4 | 5 |
+| Steady | 4 | 2 | 1 | 2.5 | 4 |
+| Middle | 6 | 0 | 0 | 2.4 | 2 |
+| Best in that future | 8 | 2 | 1 | | |
+
+Average = value × probability, summed: Steady = 0.4 × 4 + 0.3 × 2 + 0.3 × 1 = 2.5. Regret = the largest gap between an option and the best option in each future: Bold falls 0, 4 and 5 behind, so its regret is 5; Middle never falls more than 2 behind. Bold is best if the plan holds, Steady is best on average, Middle is the most robust — your case has the same three kinds of answer.
 
 ```{=openxml}
 <w:p><w:r><w:br w:type="page"/></w:r></w:p>
@@ -97,7 +122,7 @@ certificates. It wants its first additive repair in service within **36 months**
 
 | | Functional repair of gearbox housings (cold spray) | Blade-tip repair (DED) | Structural repair of housings (cold spray) |
 |------------------------------------|------------------------------------|----------------------|------------------------------------|
-| Class (rule card, in this case) | D — no safety effect: restores corrosion protection, the housing carries the loads | B — major | B — major; no public standard yet for structural cold spray |
+| Class (rule card, in this case) | D — no safety effect: restores corrosion protection, the housing carries the loads (an Airbus “B functional” repair is class D here) | B — major | B — major; no public standard yet for structural cold spray |
 | Margin per year, if the plan holds | €1.5 M | €7.0 M | €9.0 M |
 | Margin per year, if volume halves (fewer shop visits) | €0.9 M | €3.5 M | €4.5 M |
 | Months to approval (part by part) | 8 | 18 | 40 |
@@ -146,6 +171,7 @@ asks for more tests (30 %): blade tip +10 months, structural cold spray +12, fun
 1. **Classes by consequence of failure** (from EASA CM-S-008 Issue 04, Table 1, after ASTM F3572-22):
    A high (catastrophic or hazardous) · B medium (major) · C low (minor) · D negligible (no safety effect).
    The higher the class, the more data and time the approval needs. **Class A is not possible within 36 months.**
+   *Not the Airbus repair classes* (A cosmetic, B functional, C structural): an Airbus “B functional” repair is class D here.
 2. **Frozen recipe.** A part or repair is approved with its machine, powder and parameters. Changing any of them
    means a new approval (simplified from FAA AC 33.15-3 and CM-S-008).
 3. **Someone must hold the design approval.** A repair cannot be released without a design approval holder.

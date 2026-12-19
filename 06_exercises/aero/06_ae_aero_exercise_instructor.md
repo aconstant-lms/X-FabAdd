@@ -18,7 +18,7 @@ EXED Polytechnique — Additive Manufacturing — 06 Exercises, Andrei Constanti
 | Subjects | A Ardent Aero (groups 1–5): first printed bracket · B Atelier Orion (groups 6–10): first additive repair, independent shop |
 | Deliverables | Decision card (0:55) · 4-minute pitch on the template · 3 coaching cards per group · 2-page report with the response to coaching |
 | Marks | 30 % pitch (median of 3 peer cards) · 60 % report (instructor) · 10 % quality of the coaching given |
-| Files | Class deck `slides/06_ae_aero_exercise.pptx` (answer slides blank) · instructor deck `slides/06_ae_aero_exercise_instructor.pptx` · template `slides/06_ae_aero_exercise_template.pptx` · student handout `06_ae_aero_exercise_student.docx` · model and tables `tables/06_ae_*` |
+| Files | Class deck `slides/06_ae_aero_exercise.pptx` (answer slides blank) · instructor deck `slides/06_ae_aero_exercise_instructor.pptx` · template `slides/06_ae_aero_exercise_template.pptx` · student handout `06_ae_aero_exercise_student.docx` · case texts `06_ae_case_ardent_aero_student.docx`, `06_ae_case_atelier_orion_student.docx` · model and tables `tables/06_ae_*` |
 
 
 ```{=openxml}
@@ -32,17 +32,16 @@ With 4-minute pitches, a 15-minute pause and a 15-minute discussion the exercise
 
 | Time | Block | Slides | Notes |
 |-------------|------------------------------------|-------------|------------------------------------|
-| 0:00–0:10 | Briefing | 1–8 | Groups already seated by subject, roles given on arrival |
-| 0:10–0:55 | Group work (45 min) | 9 | Decisions 1–5 on the decision card |
-| 0:35 | **Inject**: the defect | 10 | Inject card handed to every group; decision 6 added |
+| 0:00–0:13 | Briefing | 1–11 | Groups already seated by subject, roles given on arrival; case texts read beforehand |
+| 0:13–0:55 | Group work (42 min) | 12 | Decisions 1–5 on the decision card |
+| 0:35 | **Inject**: the defect | 13 | Inject card handed to every group; decision 6 added |
 | 0:55 | Decision cards handed in | — | The assistant looks them up in the model during the pitches |
-| 0:55–1:45 | **10 pitches × 4 min** + 1 min after each for the 3 reviewing groups to finish their card | 11–12 | Order alternates A and B (student handout, pitch order) |
-| 1:45–2:00 | **Pause, 15 min** | 13 | Instructor and assistant collect the 30 cards, enter the scores, pick 3 coaching themes, prepare the results chart |
-| 2:00–2:15 | **Discussion, 15 min** | 14–19 | Results 5 min · reference answers and traps 5 min · coaching themes and report instructions 5 min |
+| 0:55–1:45 | **10 pitches × 4 min** + 1 min after each for the 3 reviewing groups to finish their card | 14–15 | Order alternates A and B (student handout, pitch order) |
+| 1:45–2:00 | **Pause, 15 min** | 16 | Instructor and assistant collect the 30 cards, enter the scores, pick 3 coaching themes, prepare the results chart |
+| 2:00–2:15 | **Discussion, 15 min** | 17–22 | Results 5 min · reference answers and traps 5 min · coaching themes and report instructions 5 min |
 | after | Cards returned to the groups; report due one week later | — | |
 
-**Two-hour version:** send the participant sheet and rule card the day before, brief in 5 min, and work for 35 min
-(inject at 0:25). 5 + 35 + 50 + 15 + 15 = 120 min.
+**Two-hour version:** send the case texts, participant sheet and rule card the day before, brief in 5 min (slides 2, 3, 5, 8, 9, 11; the approval, traceability and worked-example slides are in the student handout's background), and work for 35 min (inject at 0:25). 5 + 35 + 50 + 15 + 15 = 120 min.
 
 ## 2. How a group's result is computed
 
@@ -145,8 +144,8 @@ Best value one option can reach (if the rest is chosen well), for quick feedback
 
 | Time | Instructor | Assistant |
 |-------------|------------------------------------|------------------------------------|
-| 0:00–0:10 | Briefing (slides 1–8). Stress: fictional figures, simplified rules, "we judge the decision" | Hands out sheets and rule cards; checks each group has four roles |
-| 0:10–0:55 | Authority desk: answers written questions only from the rule card (same answer to every group asking the same) | Timekeeper |
+| 0:00–0:13 | Briefing (slides 1–11: subjects, roles, rule card with the two letter systems, approval, traceability, decision card, scoring, worked example, marks). Stress: fictional figures, simplified rules, "we judge the decision" | Hands out sheets and rule cards; checks each group has four roles |
+| 0:13–0:55 | Authority desk: answers written questions only from the rule card (same answer to every group asking the same) | Timekeeper |
 | 0:35 | Inject card to all groups at once | |
 | 0:55 | Collect decision cards | Looks up the ten cards in `tables/06_ae_scores_ardent_aero.csv` / `06_ae_scores_atelier_orion.csv`; checks the compliance gate by hand; fills the results chart |
 | 0:55–1:45 | Chairs pitches; notes one strength and one point per group for the report mark | Timer 4:00 + 1:00; makes sure the three reviewing groups write |
@@ -203,6 +202,9 @@ Which coaching comment would you most like to receive?
 
 ## 9. To check before use
 
+- **Two letter systems** (class deck slide 5, student handout background): the repair deck (04_rp slides 20, 23) labels Airbus functional cold-spray repairs "class B" in Airbus's own scheme (A cosmetic, B functional, C.1–C.3 structural). On the rule card that repair is class D. Say it in the briefing: a group that reads "B" may wrongly think "continue with extra checks" fails the gate for subject B's functional repair.
+- The review-board rule (rule 4) is on 04_rp slide 28 only in the speaker notes; the rule card states it in full.
+
 - Rule card wording against EASA CM-S-008 Issue 04 and FAA AC 33.15-3 (kept "simplified for the exercise").
 - Class B for the blade-tip repair is an assumption of the case, not a statement about real blade-tip repairs.
 - Re-run `tables/06_ae_model.py` after any change to the case figures and update §3–4 (and rebuild the instructor deck).
@@ -212,4 +214,4 @@ Which coaching comment would you most like to receive?
 - Case figures and answers: edit `tables/06_ae_model.py`, run it; it rewrites every `tables/06_ae_*.csv`.
 - Decks: `python 06_exercises/aero/slides/06_ae_aero_exercise_build.py` (class deck) and `--instructor` (answers from the CSVs); template: `06_ae_aero_exercise_template_build.py`; then `python tools/xfab.py restyle DECK` twice and `sync DECK --check`.
 - This guide and the student handout: edit the `.md` next to the `.docx` and convert with pandoc (`06_ae_reference.docx` holds the course fonts).
-- Slide 14 of the decks: type each group's average value and regret in the table and in the chart (right-click › Edit Data).
+- Slide 17 of the decks: type each group's average value and regret in the table and in the chart (right-click › Edit Data).

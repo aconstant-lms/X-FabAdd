@@ -42,7 +42,8 @@ the same `slides/`, `figures/` (+ `index.csv`), `tables/`:
 ```
 06_exercises/   exercises across chapters (one section per exercise)
   aero/       slides/06_ae_aero_exercise.pptx (+ PDF, _instructor.pptx with answers, _template.pptx for the groups),
-              06_ae_aero_exercise_student.docx, _instructor.docx (answers), tables/06_ae_* (case data, model, answers)
+              06_ae_aero_exercise_student.docx, case texts 06_ae_case_*_student.docx, _instructor.docx (answers),
+              tables/06_ae_* (case data, model, answers)
 ```
 
 A new topic in such a chapter = a new subfolder (`04_industries/medical/…`). The toolkit handles
