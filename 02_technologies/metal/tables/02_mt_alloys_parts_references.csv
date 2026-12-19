@@ -1,0 +1,26 @@
+key,reference,url,used_for
+BCG 2019,"D. Küpper, W. Heising, T. Krüger, A. Gocke, A. Ganeriwalla, Surviving Disruption in Additive Manufacturing, BCG, Jan. 2019, Exhibit 4",https://www.bcg.com/publications/2019/surviving-disruption-additive-manufacturing,eight alloys
+Urwahn,"Urwahn Engineering GmbH, Magdeburg",https://www.urwahn.com/,bikes
+Urwahn video,Urwahn YouTube channel,https://www.youtube.com/@urwahnbikes,bikes
+Druckwelle,"Druckwelle, ingenieur.de podcast on AM, episode on Urwahn with S. Meinecke (Folge 45 on ingenieur.de, to check)",https://druckwelle.podigee.io/46-neue-episode,bikes
+metal-am 2025,"Additively manufactured steel bike frames by Urwahn, Trumpf, and H+E, Metal AM, 20 Mar 2025",https://www.metal-am.com/additively-manufactured-steel-bike-frames-by-urwahn-trumpf-and-he/,bikes
+bike-x 2024,"Urwahn zeigt Softride 2.0 Serie, bike-x.de, 17 Sep 2024 (Waldwiesel from 3,499 EUR)",https://www.bike-x.de/e-bike/news/urwahn-neue-softride-rahmen-3d-druck/,bikes
+TOUR 2026,"Urwahn Softride Ti64 limited edition, tour-magazin.de, 25 Jan 2026",https://www.tour-magazin.de/en/frame/urwahn-softride-ti64-limited-edition-bike-frame-made-from-aerospace-material/,bikes
+Hi-Light,Hi-Light titanium bicycles (Hebei Hanglun Technology),https://www.tibicycle.com/ ; https://www.hanglung.com/,bikes
+metal-am 2024,"Leading titanium bike manufacturer looks to produce 50,000 metal AM parts annually, Metal AM, 2024",https://www.metal-am.com/leading-titanium-bike-manufacturer-looking-to-produce-50000-metal-am-parts-annually/,bikes
+3dprint 312450,"Farsoon and Hi-Light aim to 3D print 50,000 bike parts per year, 3DPrint.com",https://3dprint.com/312450/farsoon-and-hi-light-aim-to-3d-print-50000-bike-parts-per-year/,bikes
+HBD 2025,"HBD and Hi-Light Titanium Bicycles, mtdcnc.com, 20 Nov 2025; voxelmatters.com",https://www.voxelmatters.com/hbd-brings-metal-3d-printing-to-titanium-bicycle-production/,bikes
+LEAP 71 gallery,"LEAP 71 gallery (CC BY-SA): dual-metal electric motor stator, Fraunhofer IGCV, Nikon SLM",https://leap71.com/gallery/,copper
+IGCV,"Fraunhofer IGCV, additive manufacturing of metals and multi-material",https://www.igcv.fraunhofer.de/en/research/competences/multi-material,copper
+Oel 2023,"M. Oel et al., Multi-material laser powder bed fusion additive manufacturing of concentrated wound stator teeth, Addit. Manuf. Lett. 7 (2023) 100165",https://doaj.org/article/9a8c7598750f408ca3f5d76f79771dcb,copper
+develop3d 2026,"G. Brown, EOS takes 3D printing to the final frontier, DEVELOP3D, 23 Jul 2026",https://develop3d.com/profiles/eos-takes-3d-printing-to-the-final-frontier/,copper
+metal-am 2024b,"LEAP 71 hot fires additively manufactured rocket engine designed without human intervention, Metal AM, 24 Jun 2024",https://www.metal-am.com/?p=100875,copper
+Sheffield 2024,University of Sheffield test fire world-first AI designed rocket engine,https://sheffield.ac.uk/mac/news/university-sheffield-test-fire-world-first-ai-designed-rocket-engine,copper
+ILT 2025,"Fraunhofer ILT, AI-engineered additively manufactured copper aerospike engine, product sheet, Formnext 2025",https://www.additiv.fraunhofer.de/content/dam/rapidprototyping/formnext-25/product%20sheet_Leap71_ILT.pdf,copper
+LEAP 71 2025,"LEAP 71 hot-fires two orbital-class methalox engines designed autonomously by Noyron, 11 Dec 2025",https://leap71.com/2025/12/11/leap-71-hot-fires-two-orbital-class-methalox-engines-designed-autonomously-by-noyron/,copper
+DebRoy 2018,"T. DebRoy et al., Additive manufacturing of metallic components – Process, structure and properties, Prog. Mater. Sci. 92 (2018) 112–224",,microstructure
+Kok 2018,"T. Kok et al., Anisotropy and heterogeneity of microstructure and mechanical properties in metal additive manufacturing: a critical review, Mater. Des. 139 (2018) 565–586",,microstructure
+King 2014,"W. E. King et al., Observation of keyhole-mode laser melting in laser powder-bed fusion additive manufacturing, J. Mater. Process. Technol. 214 (2014) 2915–2925",,microstructure
+Martin 2017,"J. H. Martin et al., 3D printing of high-strength aluminium alloys, Nature 549 (2017) 365–369",,microstructure
+Strano 2013,"G. Strano et al., Surface roughness analysis, modelling and prediction in selective laser melting, J. Mater. Process. Technol. 213 (2013) 589–597",,microstructure
+Hall-Petch,"E. O. Hall, Proc. Phys. Soc. B 64 (1951) 747; N. J. Petch, J. Iron Steel Inst. 174 (1953) 25",,microstructure

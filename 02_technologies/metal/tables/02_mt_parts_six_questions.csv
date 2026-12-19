@@ -1,0 +1,25 @@
+pair,question,part,answer,source
+bicycles,1 window,Urwahn (steel),"Trumpf supplies machine and parameters, H+E builds; steel grade not published",metal-am.com 20 Mar 2025
+bicycles,1 window,Hi-Light (Ti-6Al-4V),"Ti-6Al-4V, the best-documented PBF titanium; Farsoon FS350M, four lasers",metal-am.com 2024
+bicycles,2 stress,Urwahn (steel),Long thin-walled steel parts: expect stress relief before cutting from the plate,expect
+bicycles,2 stress,Hi-Light (Ti-6Al-4V),"Expect stress relief on the plate, as for every Ti-6Al-4V PBF part",expect
+bicycles,3 defect,Urwahn (steel),Pores at node-tube welds and as-built faces under fatigue; method not published,bike-magazin.de 2023
+bicycles,3 defect,Hi-Light (Ti-6Al-4V),"Maker cites no welding heat-affected zone, long fatigue life; method not published",Eurobike 2026 exhibitor page
+bicycles,4 surfaces,Urwahn (steel),Outside ground and painted; inside of printed sections as built (expect),bike-magazin.de 2023; expect
+bicycles,4 surfaces,Hi-Light (Ti-6Al-4V),Tube seats and bearing faces machined (expect); visible raw titanium finish,expect
+bicycles,5 hours,Urwahn (steel),"Small customised series carried by a 3,500-9,000 EUR bike",bike-x.de 2024; Andrei (upper bound to check)
+bicycles,5 hours,Hi-Light (Ti-6Al-4V),"38 printed parts a day (2024), target 50,000 a year; casting for mass production",3dprintingjournal; voxelmatters 2025
+bicycles,6 qualification,Urwahn (steel),Frame tests to ISO 4210 for each model,ISO 4210
+bicycles,6 qualification,Hi-Light (Ti-6Al-4V),ISO 4210 per frame family; custom geometry inside the tested family (expect),ISO 4210; expect
+copper,1 window,LEAP 71 / IGCV stator,"Multi-material PBF is experimental: readiness level 4-5 (Fraunhofer IGCV, 2022)",publica.fraunhofer.de 2022
+copper,1 window,LEAP 71 / AMCM thruster,"CuCrZr on EOS M 290 (AMCM), later AconityMIDI+ (Aconity3D); heat treatment after printing",metal-am.com 2024; Fraunhofer ILT 2025
+copper,2 stress,LEAP 71 / IGCV stator,Copper and steel expand differently: stress at every interface,handbook
+copper,2 stress,LEAP 71 / AMCM thruster,"Hot wall, cryogenic coolant: thermal stress at every firing; TKL-5 built in two parts",TCT 2024
+copper,3 defect,LEAP 71 / IGCV stator,"A crack at a copper-steel interface, a bridge between turns (short circuit)",expect
+copper,3 defect,LEAP 71 / AMCM thruster,A pore linking coolant channel and chamber; inspection method not published,expect
+copper,4 surfaces,LEAP 71 / IGCV stator,Coil surfaces insulated; slots and cooling channels as built,expect
+copper,4 surfaces,LEAP 71 / AMCM thruster,Channels as built (pressure drop); flanges and seals machined,expect
+copper,5 hours,LEAP 71 / IGCV stator,"Prototype: print hours against the cost of winding, not published",-
+copper,5 hours,LEAP 71 / AMCM thruster,"Design < 2 weeks, print to hot fire < 2 weeks; an engine every 4 weeks for 18 months",sheffield.ac.uk 2024; leap71.com 11 Dec 2025
+copper,6 qualification,LEAP 71 / IGCV stator,Electrical and thermal tests; no series qualification yet,expect
+copper,6 qualification,LEAP 71 / AMCM thruster,Hot-fire tests per engine; flight qualification still ahead (as published),leap71.com 2025
