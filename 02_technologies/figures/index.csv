@@ -91,7 +91,7 @@ file,slides,caption,source,credit,license,notes
 02_f05_binder_jetting_chain.png,02_mf_technologies_old_2026-11-09.pptx:32; 02_sa_set_aside.pptx:21; 02_sa_set_aside.pptx:54,"Binder jetting: print, cure, depowder, debind and sinter",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f05_binder_jetting_chain.tex; build: python tools/build_figures.py
 02_f05_binder_jetting_chain.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_f06_laser_powder_bed_fusion.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_f06_laser_powder_bed_fusion.png,02_mf_technologies_old_2026-11-09.pptx:33; 02_mt_metal_technologies.pptx:1; 02_pl_polymer_technologies_old_2026-11-17.pptx:11; 02_sa_set_aside.pptx:1; 02_sa_set_aside.pptx:36; 02_sa_set_aside.pptx:51,Laser powder bed fusion,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f06_laser_powder_bed_fusion.tex; build: python tools/build_figures.py
+02_f06_laser_powder_bed_fusion.png,02_mf_technologies_old_2026-11-09.pptx:33; 02_pl_polymer_technologies_old_2026-11-17.pptx:11; 02_sa_set_aside.pptx:1; 02_sa_set_aside.pptx:36; 02_sa_set_aside.pptx:51,Laser powder bed fusion,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f06_laser_powder_bed_fusion.tex; build: python tools/build_figures.py
 02_f06_laser_powder_bed_fusion.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_f07_directed_energy_deposition.pdf,,,,Andrei Constantinescu,own drawing,vector export
 02_f07_directed_energy_deposition.png,02_mf_technologies_old_2026-11-09.pptx:34; 02_sa_set_aside.pptx:22; 02_sa_set_aside.pptx:52,"Directed energy deposition (laser, powder)",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_f07_directed_energy_deposition.tex; build: python tools/build_figures.py
