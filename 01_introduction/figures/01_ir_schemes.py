@@ -17,7 +17,7 @@ mould grey hatching, tools light grey, carrier fluid pale cyan, motion dark arro
   01_ir_midsole_dfam           moulded foam vs graded lattice midsole; glued stack vs one printed part
   01_ir_breakeven_moulding_am  cost per pair vs volume, moulding vs printing (illustrative values)
   01_ir_shoe_supply_chain      classic 18-month footwear chain vs printed / automated near the customer
-  01_ir_business_chains        five chains design -> end of life (classic, Kasko, Adidas, Nike, Zellerfeld), AM icon
+  01_ir_business_chains        five chains design -> end of life (classic, Kasko, Adidas, Nike, Zellerfeld), printed steps in magenta
   01_ir_industry4_pillars      the nine technologies of Industry 4.0 (BCG 2015), icons in the Industry 4.0 colour
 """
 from pathlib import Path
@@ -561,17 +561,17 @@ def _midsole_outline(x0, y0, L=40, H=9):
 
 
 def midsole_dfam():
-    fig, ax = canvas(7.0, 4.4)
+    fig, ax = canvas(7.0, 4.95)
+    T = 8.0                                    # vertical offset of the top panels
     # top-left: uniform foam
-    xs, top, bot = _midsole_outline(3, 39)
+    xs, top, bot = _midsole_outline(3, 39 + T)
     ax.fill(np.r_[xs, xs[::-1]], np.r_[top, bot[::-1]], fc=FEED, ec=INK, lw=LW)
-    ax.text(23, 55, "Moulded foam (EVA)", ha="center", fontsize=12.5, fontweight="bold", color=INK)
-    ax.text(23, 35, "same foam everywhere", ha="center", fontsize=11, color=GREY)
+    ax.text(23, 55 + T, "Moulded foam (EVA)", ha="center", fontsize=12.5, fontweight="bold", color=INK)
+    ax.text(23, 35 + T, "same foam everywhere", ha="center", fontsize=11, color=GREY)
     # top-right: graded lattice
-    x0, y0, L = 54, 39, 40
+    x0, y0, L = 54, 39 + T, 40
     xs, top, bot = _midsole_outline(x0, y0, L)
     ax.fill(np.r_[xs, xs[::-1]], np.r_[top, bot[::-1]], fc="white", ec=INK, lw=LW)
-    k = 0.0
     xc = x0 + 0.6
     while xc < x0 + L - 0.5:
         frac = (xc - x0) / L                   # 0 toe, 1 heel
@@ -583,25 +583,44 @@ def midsole_dfam():
                                    lw=0.9 if frac < 0.5 else 0.6))
             yc += cell
         xc += cell
-    ax.text(74, 55, "Printed lattice (DLS)", ha="center", fontsize=12.5, fontweight="bold", color=MAG)
-    label(ax, "forefoot: small, stiff cells\nreturn energy", (59, 44), (50, 30.5), fs=10.5)
-    label(ax, "heel: large, soft cells\nabsorb the impact", (88, 45), (79, 30.5), fs=10.5)
-    # bottom: part count
-    ax.text(23, 22, "Glued stack: 4–5 parts + glue", ha="center", fontsize=12, fontweight="bold", color=INK)
+    ax.text(74, 55 + T, "Printed lattice (DLS)", ha="center", fontsize=12.5, fontweight="bold", color=MAG)
+    label(ax, "forefoot: small, stiff cells\nreturn energy", (59, 44 + T), (50, 30.5 + T), fs=10.5)
+    label(ax, "heel: large, soft cells\nabsorb the impact", (88, 45 + T), (79, 30.5 + T), fs=10.5)
+    # bottom-left: glued stack of four materials
+    yb = 9.0
+    ax.text(23, yb + 21, "Glued stack: 4–5 parts + glue", ha="center", fontsize=12, fontweight="bold", color=INK)
     names = [("insole", "#efefef"), ("midsole foam", FEED), ("plate", PART), ("outsole rubber", "#5c5c5c")]
     for i, (n, c) in enumerate(names):
-        y = 16 - i * 4.2
+        y = yb + 15 - i * 4.2
         ax.add_patch(FancyBboxPatch((6, y), 34, 2.4, boxstyle="round,pad=0,rounding_size=1.1", fc=c, ec=INK, lw=0.7))
         ax.text(42, y + 1.2, n, va="center", fontsize=10.5, color=INK)
         if i < 3:
             ax.plot([8, 38], [y - 0.9, y - 0.9], color=HOT, lw=1.0, ls=(0, (2, 2)))
-    ax.text(23, 0.4, "glue lines (orange)", ha="center", fontsize=10, color=HOT)
-    ax.text(77, 22, "Printed: 1 lattice part", ha="center", fontsize=12, fontweight="bold", color=MAG)
-    for i in range(9):
-        for j in range(3):
-            ax.add_patch(Rectangle((62 + i * 3.4, 9 + j * 3.4), 3.0, 3.0, fill=False, ec=MAG, lw=0.8))
-    ax.text(77, 4.0, "+ printed upper (Flyprint):\nno glue, no stitches", ha="center", va="center", fontsize=10.5,
-            color=INK, linespacing=1.15)
+    ax.text(23, yb - 0.6, "glue lines (orange)", ha="center", fontsize=10, color=HOT)
+    # bottom-right: one printed lattice, graded through the thickness like the stack
+    ax.text(77, yb + 21, "Printed: 1 lattice part", ha="center", fontsize=12, fontweight="bold", color=MAG)
+    X0, X1, Y0, Y1 = 58.0, 88.5, yb + 2.0, yb + 17.4
+    bands = [(Y1 - 2.6, Y1, 1.3), (Y1 - 8.6, Y1 - 2.6, 3.0), (Y1 - 11.2, Y1 - 8.6, 1.3), (Y0, Y1 - 11.2, 0.85)]
+    for (ya, yt, c) in bands:          # insole: fine; foam: large soft cells; plate: fine stiff; outsole: densest
+        n = max(1, int(round((X1 - X0) / c)))
+        dx = (X1 - X0) / n
+        m = max(1, int(round((yt - ya) / c)))
+        dy = (yt - ya) / m
+        for i in range(n):
+            ax.plot([X0 + i * dx] * 2, [ya, yt], color=MAG, lw=0.7 if c > 1 else 0.5)
+        for j in range(m):
+            ax.plot([X0, X1], [ya + j * dy] * 2, color=MAG, lw=0.7 if c > 1 else 0.5)
+    ax.add_patch(FancyBboxPatch((X0, Y0), X1 - X0, Y1 - Y0, boxstyle="round,pad=0,rounding_size=1.0", fill=False,
+                                ec=MAG, lw=2.6))
+    ax.text(X1 + 1.2, (Y1 - 8.6 + Y1 - 2.6) / 2, "large\ncells", fontsize=9.5, color=GREY, va="center",
+            linespacing=1.0)
+    ax.text(X1 + 1.2, (Y0 + Y1 - 11.2) / 2, "dense", fontsize=9.5, color=GREY, va="center")
+    ax.text(77, yb - 0.6, "+ printed upper (Flyprint): no glue, no stitches", ha="center", fontsize=10, color=INK)
+    # last row: recycling
+    ax.text(23, 2.6, "multi-material: difficult recycling", ha="center", va="center", fontsize=13,
+            fontweight="bold", color=HOT)
+    ax.text(77, 2.6, "mono-material: easy recycling", ha="center", va="center", fontsize=13, fontweight="bold",
+            color=GREEN)
     save(fig, "01_ir_midsole_dfam")
 
 
@@ -708,15 +727,15 @@ def business_chains():
         for j, (txt, am) in enumerate(cells):
             x = x0 + j * (W + G)
             skip = txt.startswith("no ")
-            fc = "#e3f0f2" if am else ("#f4f4f4" if skip else "white")
-            ec = I4 if am else ("#b9b9b9" if skip else INK)
+            fc = "#f6e4ef" if am else ("#f4f4f4" if skip else "white")
+            ec = MAG if am else ("#b9b9b9" if skip else INK)
             ax.add_patch(FancyBboxPatch((x, y), W, h, boxstyle="round,pad=0,rounding_size=1.0", fc=fc, ec=ec,
                                         lw=1.2 if am else 0.7))
             ax.text(x + W / 2, y + h / 2, txt, ha="center", va="center", fontsize=10,
                     color=GREY if skip else INK, linespacing=1.1)
             if am:
-                ax.add_patch(Circle((x + W - 1.2, y + h), 2.0, fc="white", ec=I4, lw=0.9, zorder=3))
-                _icon(ax, "am", x + W - 1.2, y + h, s=1.2, c=I4)
+                ax.add_patch(Circle((x + W - 1.2, y + h), 2.0, fc="white", ec=MAG, lw=0.9, zorder=3))
+                _icon(ax, "am", x + W - 1.2, y + h, s=1.2, c=MAG)
             if j < len(cells) - 1:
                 arrow(ax, x + W + 0.15, y + h / 2, x + W + G - 0.15, y + h / 2, lw=1.0, ms=8, color=col)
         if name == "Zellerfeld":       # recycling loop back to production
@@ -725,9 +744,9 @@ def business_chains():
             ax.plot([xa, xa], [y, y - 2.0], color=GREEN, lw=1.0)
             ax.plot([xa, xb], [y - 2.0, y - 2.0], color=GREEN, lw=1.0)
             arrow(ax, xb, y - 2.0, xb, y - 0.15, color=GREEN, lw=1.0, ms=8)
-    ax.add_patch(Circle((3.2, ytop), 2.0, fc="white", ec=I4, lw=0.9, zorder=3))
-    _icon(ax, "am", 3.2, ytop, s=1.2, c=I4)
-    ax.text(6.3, ytop, "additive\nmanufacturing", va="center", fontsize=10, color=I4, linespacing=1.05)
+    ax.add_patch(Circle((3.2, ytop), 2.0, fc="white", ec=MAG, lw=0.9, zorder=3))
+    _icon(ax, "am", 3.2, ytop, s=1.2, c=MAG)
+    ax.text(6.3, ytop, "additive\nmanufacturing", va="center", fontsize=10, color=MAG, linespacing=1.05)
     save(fig, "01_ir_business_chains")
 
 
