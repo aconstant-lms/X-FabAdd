@@ -11,6 +11,7 @@ Slides, figures and tables, organised by chapter.
 | 3. Materials in design | `03_materials_in_design/` |
 | 4. Industries | `04_industries/` |
 | 5. Economics | `05_economics/` |
+| 6. Exercises across chapters (one section per exercise) | `06_exercises/` |
 
 Each chapter folder contains:
 
@@ -57,7 +58,7 @@ another chapter. It appears in every name, so files are never mixed up:
 | Git branch | `NN-code-what` | `02-pl-laws` |
 
 Codes in use: `mf` manufacturing, `pl` polymer, `mt` metal, `ex` exercise, `sa` set aside (02); `ir` introduction (01); `av` aviation,
-`rp` repair, `rk` risk, `sp` space, `rl` rail, `ex` group exercise (04). A new section takes a free
+`rp` repair, `rk` risk, `sp` space, `rl` rail, `ex` group exercise (04); `ae` aero exercise (06). A new section takes a free
 code: two letters, never a single letter followed by digits (that is the old chapter 02 part scheme,
 `02_f02_…`), never an existing word (`am`, `ge`, `pw`, `risk` …).
 
