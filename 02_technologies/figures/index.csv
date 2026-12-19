@@ -55,7 +55,7 @@ file,slides,caption,source,credit,license,notes
 02_c09_four_routes.png,02_mf_technologies_old_2026-11-09.pptx:23; 02_sa_set_aside.pptx:30,"Where the geometry is stored: mould, dies, tool path, layer file",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_c09_four_routes.tex; build: python tools/build_figures.py
 02_c09_four_routes.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_c10_hip.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_c10_hip.png,02_mt_metal_technologies.pptx:20; 02_sa_set_aside.pptx:12,"Hot isostatic pressing: pressure vessel, furnace, argon 100-200 MPa, pore closure",after ASTM F3301; Atkinson & Rickinson 1991,Andrei Constantinescu,own drawing,source: 02_c10_hip.tex; build: python tools/build_figures.py
+02_c10_hip.png,02_mt_metal_technologies.pptx:21; 02_sa_set_aside.pptx:12,"Hot isostatic pressing: pressure vessel, furnace, argon 100-200 MPa, pore closure",after ASTM F3301; Atkinson & Rickinson 1991,Andrei Constantinescu,own drawing,source: 02_c10_hip.tex; build: python tools/build_figures.py
 02_c10_hip.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_d01_file_layer_voxel.pdf,,,,Andrei Constantinescu,own drawing,vector export
 02_d01_file_layer_voxel.png,02_mf_manufacturing.pptx:4; 02_mf_technologies_old_2026-11-09.pptx:25; 02_pl_polymer_technologies_old_2026-11-17.pptx:3; 02_sa_set_aside.pptx:49,"Part: from voxel to path to layer to part; printing strategy vs shape (digital CAD file, NURBS control points)",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_d01_file_layer_voxel.tex; build: python tools/build_figures.py
@@ -210,32 +210,32 @@ file,slides,caption,source,credit,license,notes
 02_l06_yield_stress.png,02_pl_polymer_technologies_old_2026-11-17.pptx:31,"Height held up by a yield stress, h = tau_y / rho g",,Andrei Constantinescu,own drawing,
 02_m00_metal_physics.py,,,,Andrei Constantinescu,own drawing,chart source (matplotlib) for 02_m01-02_m04
 02_m01_melt_cool.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_m01_melt_cool.png,02_mt_metal_technologies.pptx:17,"Cooling and crystallisation: G-R solidification map with process boxes, and cell or dendrite spacing vs cooling rate",Kurz & Fisher (1998); DebRoy et al. (2018),Andrei Constantinescu,own drawing,
+02_m01_melt_cool.png,02_mt_metal_technologies.pptx:18,"Cooling and crystallisation: G-R solidification map with process boxes, and cell or dendrite spacing vs cooling rate",Kurz & Fisher (1998); DebRoy et al. (2018),Andrei Constantinescu,own drawing,
 02_m02_residual_stress.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_m02_residual_stress.png,02_mt_metal_technologies.pptx:18,"Internal stresses: two-bar model (hot layer on cold part) and E alpha dT vs as-built yield strength, four alloys (estimates)",Mercelis & Kruth (2006),Andrei Constantinescu,own drawing,
+02_m02_residual_stress.png,02_mt_metal_technologies.pptx:19,"Internal stresses: two-bar model (hot layer on cold part) and E alpha dT vs as-built yield strength, four alloys (estimates)",Mercelis & Kruth (2006),Andrei Constantinescu,own drawing,
 02_m03_murakami_fatigue.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_m03_murakami_fatigue.png,02_mt_metal_technologies.pptx:19,"Cycles, defects and fatigue: schematic S-N curves (wrought, AM HIP + machined, AM as built) and Murakami sqrt(area) fatigue limit",Murakami (2002); Beretta & Romano (2017),Andrei Constantinescu,own drawing,
+02_m03_murakami_fatigue.png,02_mt_metal_technologies.pptx:20,"Cycles, defects and fatigue: schematic S-N curves (wrought, AM HIP + machined, AM as built) and Murakami sqrt(area) fatigue limit",Murakami (2002); Beretta & Romano (2017),Andrei Constantinescu,own drawing,
 02_m04_rate_resolution.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_m04_rate_resolution.png,02_mt_metal_technologies.pptx:21; 04_am_aviation.pptx:30,"Metal AM build rate vs smallest feature: laser PBF, binder jetting, DED powder, cold spray, WAAM","metal process slide, makers data sheets",Andrei Constantinescu,own drawing,
+02_m04_rate_resolution.png,02_mt_metal_technologies.pptx:22; 04_am_aviation.pptx:30,"Metal AM build rate vs smallest feature: laser PBF, binder jetting, DED powder, cold spray, WAAM","metal process slide, makers data sheets",Andrei Constantinescu,own drawing,
 02_n00_metal_supply.py,,,,Andrei Constantinescu,own drawing,"chart source (matplotlib, geopandas<1 for Natural Earth) for 02_n01-02_n07"
 02_n01_metal_price_vs_volume.pdf,,,,Andrei Constantinescu,own drawing,vector export (02_n00_metal_supply.py)
-02_n01_metal_price_vs_volume.png,02_mt_metal_technologies.pptx:35,"Metal AM machine price vs build volume, colour = maker's region","tables/02_machines_metal_makers.csv (aggregators, listings, 05_Market)",Andrei Constantinescu,own drawing,indicative prices
-02_n02_map_europe_labels.png,02_mt_metal_technologies.pptx:36,Metal machine makers in Europe,tables/02_machines_metal_makers.csv; Natural Earth (public domain),Andrei Constantinescu,own drawing,
+02_n01_metal_price_vs_volume.png,02_mt_metal_technologies.pptx:36,"Metal AM machine price vs build volume, colour = maker's region","tables/02_machines_metal_makers.csv (aggregators, listings, 05_Market)",Andrei Constantinescu,own drawing,indicative prices
+02_n02_map_europe_labels.png,02_mt_metal_technologies.pptx:37,Metal machine makers in Europe,tables/02_machines_metal_makers.csv; Natural Earth (public domain),Andrei Constantinescu,own drawing,
 02_n02_map_europe_labels.svg,,,,Andrei Constantinescu,own drawing,vector export (02_n00_metal_supply.py)
-02_n02_map_world_numbered.png,02_mt_metal_technologies.pptx:36,Metal machine makers outside Europe,tables/02_machines_metal_makers.csv; Natural Earth (public domain),Andrei Constantinescu,own drawing,
+02_n02_map_world_numbered.png,02_mt_metal_technologies.pptx:37,Metal machine makers outside Europe,tables/02_machines_metal_makers.csv; Natural Earth (public domain),Andrei Constantinescu,own drawing,
 02_n02_map_world_numbered.svg,,,,Andrei Constantinescu,own drawing,vector export (02_n00_metal_supply.py)
 02_n03_powder_prices.pdf,,,,Andrei Constantinescu,own drawing,vector export (02_n00_metal_supply.py)
-02_n03_powder_prices.png,02_mt_metal_technologies.pptx:33,AM powder price ranges vs bulk metal,tables/02_metal_powder_prices.csv,Andrei Constantinescu,own drawing,prices to confirm with supplier quotes
-02_n04_map_europe_labels.png,02_mt_metal_technologies.pptx:32,Powder makers in Europe,tables/02_powder_makers.csv; Natural Earth (public domain),Andrei Constantinescu,own drawing,
+02_n03_powder_prices.png,02_mt_metal_technologies.pptx:34,AM powder price ranges vs bulk metal,tables/02_metal_powder_prices.csv,Andrei Constantinescu,own drawing,prices to confirm with supplier quotes
+02_n04_map_europe_labels.png,02_mt_metal_technologies.pptx:33,Powder makers in Europe,tables/02_powder_makers.csv; Natural Earth (public domain),Andrei Constantinescu,own drawing,
 02_n04_map_europe_labels.svg,,,,Andrei Constantinescu,own drawing,vector export (02_n00_metal_supply.py)
-02_n04_map_world_numbered.png,02_mt_metal_technologies.pptx:32,Powder makers outside Europe,tables/02_powder_makers.csv; Natural Earth (public domain),Andrei Constantinescu,own drawing,
+02_n04_map_world_numbered.png,02_mt_metal_technologies.pptx:33,Powder makers outside Europe,tables/02_powder_makers.csv; Natural Earth (public domain),Andrei Constantinescu,own drawing,
 02_n04_map_world_numbered.svg,,,,Andrei Constantinescu,own drawing,vector export (02_n00_metal_supply.py)
 02_n05_powder_co2.pdf,,,,Andrei Constantinescu,own drawing,vector export (02_n00_metal_supply.py)
-02_n05_powder_co2.png,02_mt_metal_technologies.pptx:34,CO2 of virgin vs recycled feedstock,"Davies (Sandvik), PowderMet 2023; tables/02_powder_co2.csv",Andrei Constantinescu,own drawing (data cited),
+02_n05_powder_co2.png,02_mt_metal_technologies.pptx:35,CO2 of virgin vs recycled feedstock,"Davies (Sandvik), PowderMet 2023; tables/02_powder_co2.csv",Andrei Constantinescu,own drawing (data cited),
 02_n06_metal_market.pdf,,,,Andrei Constantinescu,own drawing,vector export (02_n00_metal_supply.py)
-02_n06_metal_market.png,02_mt_metal_technologies.pptx:38,Metal AM market 2016-2028 and metal PBF units,AMPOWER Report 2024/2025 figures; tables/02_metal_market_ampower.csv,Andrei Constantinescu,own drawing (data cited),"redrawn from published numbers, not the AMPOWER chart"
+02_n06_metal_market.png,02_mt_metal_technologies.pptx:39,Metal AM market 2016-2028 and metal PBF units,AMPOWER Report 2024/2025 figures; tables/02_metal_market_ampower.csv,Andrei Constantinescu,own drawing (data cited),"redrawn from published numbers, not the AMPOWER chart"
 02_n07_powder_routes.pdf,,,,Andrei Constantinescu,own drawing,vector export (02_n00_metal_supply.py)
-02_n07_powder_routes.png,02_mt_metal_technologies.pptx:31,"Four powder atomisation routes, schematic",after metal-am.com powder introduction,Andrei Constantinescu,own drawing,
+02_n07_powder_routes.png,02_mt_metal_technologies.pptx:32,"Four powder atomisation routes, schematic",after metal-am.com powder introduction,Andrei Constantinescu,own drawing,
 02_pl_bjt_animation.gif,02_pl_am_tech_polymers.pptx:3,"Polymer binder jetting: an inkjet head jets binder into cold powder where the section is, blade recoats; depowdering, then infiltration (part turns darker)","own drawing (pycairo isometric) after Ziaee & Crane, Addit. Manuf. 28, 781 (2019)",Andrei Constantinescu,own drawing,source: 02_pl_bjt_animation.py; reuses 02_h08 (LPBF) wells and recoater
 02_pl_bjt_animation.py,,,,Andrei Constantinescu,own drawing,animation source (tools/iso_anim.py)
 02_pl_defect_curl_peel.pdf,,,,Andrei Constantinescu,own drawing,vector export
