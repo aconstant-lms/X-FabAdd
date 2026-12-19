@@ -67,7 +67,7 @@ file,slides,caption,source,credit,license,notes
 02_e01_material_paths.png,02_mf_technologies_old_2026-11-09.pptx:27,Four material paths to a solid,after Kruth 1991; Gebhardt & Hötter 2016 §2.3; Kruth et al. 2005; Tuncer & Bose 2020,Andrei Constantinescu,own drawing,source: 02_e01_material_paths.tex; build: python tools/build_figures.py
 02_e01_material_paths.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_e02_clocks.pdf,,,,Andrei Constantinescu,own drawing,vector export
-02_e02_clocks.png,02_mf_manufacturing.pptx:6; 02_mf_technologies_old_2026-11-09.pptx:43; 02_mt_metal_technologies.pptx:16; 02_pl_polymer_technologies_old_2026-11-17.pptx:22,"Clocks: time for the material to set, log scale",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_e02_clocks.tex; build: python tools/build_figures.py
+02_e02_clocks.png,02_mf_technologies_old_2026-11-09.pptx:43; 02_mt_metal_technologies.pptx:16; 02_pl_polymer_technologies_old_2026-11-17.pptx:22; 02_sa_set_aside.pptx:41,"Clocks: time for the material to set, log scale",own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_e02_clocks.tex; build: python tools/build_figures.py
 02_e02_clocks.tex,,,,Andrei Constantinescu,own drawing,TikZ source
 02_e03_layer_interfaces.pdf,,,,Andrei Constantinescu,own drawing,vector export
 02_e03_layer_interfaces.png,02_mf_technologies_old_2026-11-09.pptx:45; 02_mt_metal_technologies.pptx:18; 02_pl_polymer_technologies_old_2026-11-17.pptx:24; 02_sa_set_aside.pptx:40,Six layer interfaces: what joins layer n to n−1,own drawing (TikZ),Andrei Constantinescu,own drawing,source: 02_e03_layer_interfaces.tex; build: python tools/build_figures.py
