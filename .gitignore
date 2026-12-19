@@ -5,3 +5,7 @@ Thumbs.db
 __pycache__/
 *.pyc
 figures_catalogue.pptx
+
+# group exercise: private instructor material (answers) never goes to this public repo
+04_industries/exercise/**/*_answers.*
+04_industries/exercise/**/answers*.json
