@@ -28,6 +28,7 @@ the same `slides/`, `figures/` (+ `index.csv`), `tables/`:
   polymer/       slides/02_pl_am_tech_polymers.pptx (+ old 17 Nov version)
   metal/         slides/02_mt_metal_technologies.pptx (+ PDF)
   exercise/      02_ex_polymer_exercise_student.docx, _instructor.docx
+  set_aside/     02_sa_set_aside.pptx (parked slides, not taught; none yet)
   figures/ tables/   chapter 02 figures and tables until they move into the sections
 04_industries/
   aviation/   slides/04_am_aviation.pdf/.pptx            figures/04_av_*   tables/04_av_*
@@ -54,7 +55,7 @@ another chapter. It appears in every name, so files are never mixed up:
 | Table | `NN_code_what.csv` | `04_av_engine_programmes.csv` |
 | Git branch | `NN-code-what` | `02-pl-laws` |
 
-Codes in use: `mf` manufacturing, `pl` polymer, `mt` metal, `ex` exercise (02); `av` aviation,
+Codes in use: `mf` manufacturing, `pl` polymer, `mt` metal, `ex` exercise, `sa` set aside (02); `ir` introduction (01); `av` aviation,
 `rp` repair, `rk` risk, `sp` space, `rl` rail, `ex` group exercise (04). A new section takes a free
 code: two letters, never a single letter followed by digits (that is the old chapter 02 part scheme,
 `02_f02_…`), never an existing word (`am`, `ge`, `pw`, `risk` …).

@@ -12,10 +12,11 @@ Every file of a section starts with `02_` and the section code.
 
 | Section | Code | Folder | Deck |
 |---|---|---|---|
-| Manufacturing (traditional processes, set-aside slides) | `mf` | `manufacturing/` | `02_mf_manufacturing.pptx` (+ `02_mf_technologies_old_2026-11-09.pptx`, first version, reference only) |
+| Manufacturing (traditional processes and AM process overview) | `mf` | `manufacturing/` | `02_mf_manufacturing.pptx` (+ `02_mf_technologies_old_2026-11-09.pptx`, first version, reference only) |
 | Polymer technologies | `pl` | `polymer/` | `02_pl_am_tech_polymers.pptx` (36 slides, 17 Dec 2026; the 66-slide version of 17 Nov is kept as `02_pl_polymer_technologies_old_2026-11-17.pptx`) |
 | Metal technologies | `mt` | `metal/` | `02_mt_metal_technologies.pptx` |
 | Exercise "Polymer AM 2022 → 2026" | `ex` | `exercise/` | `02_ex_polymer_exercise_student.docx`, `02_ex_polymer_exercise_instructor.docx` (answers — do not hand out) |
+| Set aside (parked slides: kept, not taught) | `sa` | `set_aside/` | none yet — slides taken out of the mf, pl or mt decks go to `02_sa_set_aside.pptx` |
 
 **Figures and tables are still in the chapter folders `figures/` and `tables/`.** They move into the
 sections when the reorganised decks arrive: each one goes to the section of the deck that uses it and
