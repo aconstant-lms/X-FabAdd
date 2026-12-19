@@ -14,7 +14,7 @@ Every file of a section starts with `02_` and the section code.
 |---|---|---|---|
 | Manufacturing (traditional processes and AM process overview) | `mf` | `manufacturing/` | `02_mf_manufacturing.pptx` (+ `02_mf_technologies_old_2026-11-09.pptx`, first version, reference only) |
 | Polymer technologies | `pl` | `polymer/` | `02_pl_am_tech_polymers.pptx` (36 slides, 17 Dec 2026; the 66-slide version of 17 Nov is kept as `02_pl_polymer_technologies_old_2026-11-17.pptx`) |
-| Metal technologies | `mt` | `metal/` | `02_mt_metal_technologies.pptx` (39 slides, 19 Dec 2026: four technologies, Part 1 alloys and parts, Part 2 metallic microstructures with a DED repair application, Part 3 five laws and two printing-defect slides, Part 4 machines, powders and makers, Part 5 references) |
+| Metal technologies | `mt` | `metal/` | `02_mt_metal_technologies.pptx` (43 slides, 19 Dec 2026: four technologies, Part 1 alloys and parts, Part 2 metallic microstructures with a DED repair application, Part 3 five laws and two printing-defect slides and four site-specific microstructure examples (Seita & Hutchinson, Nature 2026), Part 4 machines, powders and makers, Part 5 references) |
 | Exercise "Polymer AM 2022 → 2026" | `ex` | `exercise/` | `02_ex_polymer_exercise_student.docx`, `02_ex_polymer_exercise_instructor.docx` (answers — do not hand out) |
 | Set aside (parked slides: kept, not taught) | `sa` | `set_aside/` | `02_sa_set_aside.pptx` (63 slides, 19 Dec 2026; Part 9 = 16 slides parked from the metal deck) — slides taken out of the mf, pl or mt decks go here |
 
