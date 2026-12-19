@@ -2,8 +2,8 @@
 
 | File | What it is |
 |---|---|
-| `04_av_aviation_applications.pptx` | **Master copy**: editable export of the claude.ai deck "AM in Aviation — Applications" (56 slides, version of 27 Nov 2026, exported 2 Dec; 60 slides since 19 Dec), course fonts, footer and slide number in the master; every picture has its repo path as alt text and the file is in `../figures/` (`xfab.py sync --check` clean). |
-| `04_av_aviation_applications.pdf` | Picture render of the PowerPoint (60 slides, 19 Dec 2026: executive-style proposal slide 14 and slides 32, 34, 36 summarising chapter 02; before the step 3 fact corrections), made with LibreOffice and the course fonts. Read-only; regenerate after each change. Replaces `04_am_aviation_web.pdf` (53 slides, 26 Nov). |
+| `04_av_aviation_applications.pptx` | **Master copy**: editable export of the claude.ai deck "AM in Aviation — Applications" (56 slides, version of 27 Nov 2026, exported 2 Dec; 59 slides since 19 Dec, executive style), course fonts, footer and slide number in the master; every picture has its repo path as alt text and the file is in `../figures/` (`xfab.py sync --check` clean). |
+| `04_av_aviation_applications.pdf` | Picture render of the PowerPoint (59 slides, 19 Dec 2026, executive style: examples and chapter 02 summaries as big picture + three numbers + one lesson; before the step 3 fact corrections), made with LibreOffice and the course fonts. Read-only; regenerate after each change. Replaces `04_am_aviation_web.pdf` (53 slides, 26 Nov). |
 | `04_av_aviation_applications_deck/` | Source of the claude.ai deck: `deck.json`, `slides/<id>.html`, `assets.json`, `export_deck.py`. |
 
 Online deck (owner only): https://claude.ai/artifact/7anGcjnyWJtXAgcpMGCcPK — its title should
