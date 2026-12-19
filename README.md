@@ -31,7 +31,7 @@ the same `slides/`, `figures/` (+ `index.csv`), `tables/`:
   set_aside/     slides/02_sa_set_aside.pptx (+ PDF; parked slides, not taught)
   figures/ tables/   chapter 02 figures and tables until they move into the sections
 04_industries/
-  aviation/   slides/04_am_aviation.pptx (+ _web.pdf, _deck/ source)  figures/04_av_*   tables/04_av_*
+  aviation/   slides/04_av_aviation_applications.pptx (+ _web.pdf, _deck/ source)  figures/04_av_*   tables/04_av_*
   repair/     slides/04_am_repair_figures_test.pptx      figures/          tables/
   risk/       slides/04_risk_human_activities.pptx (+ PDF)  figures/       tables/
   space/      slides/04_am_space.pptx                    figures/04_sp_*   tables/

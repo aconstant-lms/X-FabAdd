@@ -1,8 +1,8 @@
 """Render the claude.ai deck (this folder) to PDF, as it looks online.
 
-  python export_deck.py      ->  ../04_am_aviation_web.pdf   one page per slide
+  python export_deck.py      ->  ../04_av_aviation_applications_web.pdf   one page per slide
 
-Course rule: picture renders are PDF only. The editable PowerPoint is ../04_am_aviation.pptx.
+Course rule: picture renders are PDF only. The editable PowerPoint is ../04_av_aviation_applications.pptx.
 
 Fonts: Space Grotesk (titles) and Inter (text), as in claude.ai. Space Grotesk is read from
 @fontsource (npm pack @fontsource/space-grotesk; tar xzf into /tmp/sg); Inter must be installed.
@@ -16,7 +16,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
-OUT = HERE.parent / "04_am_aviation_web"
+OUT = HERE.parent / "04_av_aviation_applications_web"
 SG = "/tmp/sg/package/files"
 FONTS = "".join(f'@font-face{{font-family:"Space Grotesk";font-weight:{w};src:url(file://{SG}/space-grotesk-latin-{w}-normal.woff2)}}'
                 for w in (300, 400, 500, 600, 700))
