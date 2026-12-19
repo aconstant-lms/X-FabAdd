@@ -12,6 +12,8 @@ mould grey hatching, tools light grey, carrier fluid pale cyan, motion dark arro
   01_ir_am_ingredients         digital model, feedstock, energy, motion, control around a part
   01_ir_kasko_workflow         model -> print the master -> smooth -> cast silicone -> fill, freeze, unmould
   01_ir_linear_vs_on_demand    classic shoe supply chain vs print-on-demand platform (Zellerfeld)
+  01_ir_timeline_strip_<key>   era band + years in one line, the slide's event in magenta (slides 11-16)
+  01_ir_industry4_pillars      the nine technologies of Industry 4.0 (BCG 2015), icons in the Industry 4.0 colour
 """
 from pathlib import Path
 
@@ -45,9 +47,10 @@ def canvas(w, h, xmax=100):
     return fig, ax
 
 
-def save(fig, stem):
+def save(fig, stem, transparent=False):
     for ext in ("png", "pdf"):
-        fig.savefig(HERE / f"{stem}.{ext}", dpi=200, facecolor="white")
+        fig.savefig(HERE / f"{stem}.{ext}", dpi=200, facecolor="none" if transparent else "white",
+                    transparent=transparent)
     plt.close(fig)
     print("ok", stem)
 
@@ -371,6 +374,141 @@ def linear_vs_on_demand():
     save(fig, "01_ir_linear_vs_on_demand")
 
 
+# ------------------------------------------------------------- timeline strip (slides 11-16)
+ERAS = [("Industry 1.0", 1784, 1870, "#f0a46c", INK), ("Industry 2.0", 1870, 1969, "#f3c27a", INK),
+        ("Industry 3.0", 1969, 2011, "#7fb3bd", INK), ("Industry 4.0", 2011, 2030, "#3f7f8c", "white")]
+I4 = "#3f7f8c"
+STRIP_EVENTS = {"kay": (1733, None, "1733 flying shuttle"), "ford": (1913, None, "1913 moving assembly line"),
+                "ohno": (1948, 1975, "1948–75 Toyota, just in time"),
+                "andre": (1984, None, "16 July 1984 French stereolithography patent"),
+                "hull": (1984, None, "8 Aug 1984 Hull's stereolithography patent"),
+                "industry4": (2011, None, "2011 Industrie 4.0")}
+
+
+def timeline_strip(key):
+    """Era band and years merged in one line, with this slide's event highlighted (magenta)."""
+    W, Hh = 11.9, 0.8
+    fig, ax = canvas(W, Hh, xmax=170)
+
+    def X(yr):
+        return float(np.interp(yr, [1700, 1800, 1900, 1950, 2000, 2030], [1, 25, 57, 84, 130, 169]))
+
+    yb, hb = 1.6, 4.4
+    ax.add_patch(Rectangle((X(1700), yb + hb / 2 - 0.15), X(1784) - X(1700), 0.3, fc=GREY, ec="none"))
+    for name, a, b, c, tc in ERAS:
+        ax.add_patch(Rectangle((X(a), yb), X(b) - X(a), hb, fc=c, ec="white", lw=1.2))
+        ax.text(X(a) + 1.0, yb + hb / 2, f"{a}  {name}", ha="left", va="center", fontsize=10.5,
+                fontweight="bold", color=tc)
+    ax.text(X(1700), yb + hb / 2 + 1.0, "1700", ha="left", va="bottom", fontsize=9.5, color=GREY)
+    for k, (yr, yr2, txt) in STRIP_EVENTS.items():
+        if k == key:
+            continue
+        ax.add_patch(Circle((X(yr), yb + hb), 0.55, fc=INK, ec="white", lw=0.5, zorder=5))
+    yr, yr2, txt = STRIP_EVENTS[key]
+    x = X(yr)
+    if yr2:
+        ax.add_patch(Rectangle((x, yb + hb - 0.25), X(yr2) - x, 0.9, fc=MAG, ec="none", zorder=6))
+        x = (x + X(yr2)) / 2
+    else:
+        ax.add_patch(Circle((x, yb + hb), 1.0, fc=MAG, ec="white", lw=0.8, zorder=6))
+    ha = "left" if x < 30 else ("right" if x > 140 else "center")
+    ax.text(x + (1.6 if ha == "left" else -1.6 if ha == "right" else 0), yb + hb + 1.2, txt, ha=ha, va="bottom",
+            fontsize=11, fontweight="bold", color=MAG)
+    save(fig, f"01_ir_timeline_strip_{key}", transparent=True)
+
+
+# ------------------------------------------------------------- Industry 4.0: nine technologies
+def _icon(ax, kind, cx, cy, s=3.2, c=I4):
+    lw = 1.6
+    n0, l0 = len(ax.patches), len(ax.lines)
+    _draw_icon(ax, kind, cx, cy, s, c, lw)
+    for a in list(ax.patches)[n0:] + list(ax.lines)[l0:]:
+        a.set_zorder(4)
+
+
+def _draw_icon(ax, kind, cx, cy, s, c, lw):
+    if kind == "robot":
+        ax.add_patch(Rectangle((cx - s * .55, cy - s), s * 1.1, s * .35, fc=c, ec=c))
+        ax.plot([cx, cx - s * .25, cx + s * .55], [cy - s * .65, cy + s * .35, cy + s * .55], color=c, lw=lw * 1.8,
+                solid_capstyle="round")
+        for (px, py) in [(cx, cy - s * .65), (cx - s * .25, cy + s * .35)]:
+            ax.add_patch(Circle((px, py), s * .14, fc="white", ec=c, lw=lw))
+        ax.plot([cx + s * .55, cx + s * .8, cx + s * .8], [cy + s * .55, cy + s * .75, cy + s * .3], color=c, lw=lw)
+    elif kind == "gear":
+        t = np.linspace(0, 2 * np.pi, 97)
+        r = s * (0.72 + 0.16 * (np.cos(8 * t) > 0))
+        ax.fill(cx + r * np.cos(t), cy + r * np.sin(t), fc=c, ec=c)
+        ax.add_patch(Circle((cx, cy), s * .3, fc="white", ec="white"))
+    elif kind == "network":
+        pts = [(cx - s * .7, cy - s * .5), (cx + s * .7, cy - s * .5), (cx, cy + s * .7), (cx, cy - s * .05)]
+        for a in pts[:3]:
+            ax.plot([a[0], pts[3][0]], [a[1], pts[3][1]], color=c, lw=lw)
+        for i, (px, py) in enumerate(pts):
+            ax.add_patch(Circle((px, py), s * (.28 if i == 3 else .22), fc=c if i == 3 else "white", ec=c, lw=lw))
+    elif kind == "wifi":
+        for r in (0.4, 0.75, 1.1):
+            ax.add_patch(Wedge((cx, cy - s * .6), s * r, 45, 135, width=s * .16, fc=c, ec="none"))
+        ax.add_patch(Circle((cx, cy - s * .6), s * .14, fc=c, ec=c))
+    elif kind == "lock":
+        ax.add_patch(FancyBboxPatch((cx - s * .6, cy - s * .8), s * 1.2, s * .95, boxstyle="round,pad=0,rounding_size=0.3",
+                                    fc=c, ec=c))
+        ax.add_patch(Wedge((cx, cy + s * .15), s * .45, 0, 180, width=s * .16, fc=c, ec="none"))
+        ax.plot([cx + s * .45 - s * .08] * 2, [cy + s * .15, cy + s * .1], color=c, lw=lw)
+        ax.plot([cx - s * .45 + s * .08] * 2, [cy + s * .15, cy + s * .1], color=c, lw=lw)
+        ax.add_patch(Circle((cx, cy - s * .35), s * .13, fc="white", ec="white"))
+    elif kind == "cloud":
+        for (dx, dy, r) in [(-.45, -.1, .42), (0.05, .2, .58), (.5, -.1, .4)]:
+            ax.add_patch(Circle((cx + dx * s, cy + dy * s), r * s, fc=c, ec=c))
+        ax.add_patch(Rectangle((cx - s * .45, cy - s * .52), s * .95, s * .42, fc=c, ec=c))
+    elif kind == "am":
+        for i in range(4):
+            w = s * (1.4 - i * .22)
+            ax.add_patch(Rectangle((cx - w / 2, cy - s * .9 + i * s * .32), w, s * .3, fc=c, ec="white", lw=0.6))
+        ax.add_patch(Polygon([[cx - s * .25, cy + s * .95], [cx + s * .25, cy + s * .95], [cx, cy + s * .55]],
+                             closed=True, fc=c, ec=c))
+    elif kind == "ar":
+        for dx in (-.5, .5):
+            ax.add_patch(FancyBboxPatch((cx + dx * s - s * .38, cy - s * .3), s * .76, s * .55,
+                                        boxstyle="round,pad=0,rounding_size=0.25", fc=c, ec=c))
+        ax.plot([cx - s * .12, cx + s * .12], [cy + s * .05] * 2, color=c, lw=lw)
+        ax.plot([cx - s * .88, cx - s * 1.05], [cy + s * .2, cy + s * .35], color=c, lw=lw)
+        ax.plot([cx + s * .88, cx + s * 1.05], [cy + s * .2, cy + s * .35], color=c, lw=lw)
+    elif kind == "data":
+        for i, h in enumerate((.6, 1.0, 1.4)):
+            ax.add_patch(Rectangle((cx - s * .8 + i * s * .42, cy - s * .8), s * .3, h * s, fc=c, ec=c))
+        ax.add_patch(Circle((cx + s * .45, cy + s * .15), s * .38, fc="white", ec=c, lw=lw * 1.2))
+        ax.plot([cx + s * .72, cx + s * 1.0], [cy - s * .12, cy - s * .42], color=c, lw=lw * 1.8)
+
+
+def industry4_pillars():
+    fig, ax = canvas(6.0, 4.1)
+    cx, cy, R = 50, 34, 23
+    ax.add_patch(Circle((cx, cy), R, fill=False, ec=I4, lw=1.0, ls=(0, (2, 3))))
+    ax.text(cx, cy + 1.5, "Industry 4.0", ha="center", va="center", fontsize=15, fontweight="bold", color=I4)
+    ax.text(cx, cy - 4, "nine technologies", ha="center", va="center", fontsize=11, color=GREY)
+    items = [("robot", "Autonomous robots"), ("gear", "Simulation"), ("network", "System\nintegration"),
+             ("wifi", "Internet\nof Things"), ("lock", "Cybersecurity"), ("cloud", "Cloud\ncomputing"),
+             ("am", "Additive\nmanufacturing"), ("ar", "Augmented\nreality"), ("data", "Big data,\nanalytics")]
+    for i, (kind, lab) in enumerate(items):
+        a = np.pi / 2 - i * 2 * np.pi / 9
+        x, y = cx + R * np.cos(a), cy + R * np.sin(a)
+        am = kind == "am"
+        ax.add_patch(Circle((x, y), 5.0, fc="white", ec=MAG if am else I4, lw=1.6 if am else 0.9, zorder=2))
+        _icon(ax, kind, x, y, s=2.9, c=MAG if am else I4)
+        ca = np.cos(a)
+        ha = "center" if abs(ca) < 0.3 else ("left" if ca > 0 else "right")
+        lx = x + (6.4 if ha == "left" else -6.4 if ha == "right" else 0)
+        ly = y + (7.2 if np.sin(a) > 0.8 else 0) if ha == "center" else y
+        if ha == "center" and np.sin(a) < 0:
+            ly = y - 7.2
+        ax.text(lx, ly, lab, ha=ha, va="center", fontsize=11.5, color=MAG if am else INK,
+                fontweight="bold" if am else "normal", linespacing=1.1)
+    save(fig, "01_ir_industry4_pillars")
+
+
 if __name__ == "__main__":
     bee_comb(); spider_spinning(); industry_timeline(); subtractive_additive()
     am_ingredients(); kasko_workflow(); linear_vs_on_demand()
+    for k in STRIP_EVENTS:
+        timeline_strip(k)
+    industry4_pillars()
