@@ -35,7 +35,7 @@ def load():
     rows = []
     with open(TABLE, encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            for k in ("t_min_s", "t_max_s", "t_rep_s", "e_rep_J_cm3"):
+            for k in ("t_min_s", "t_max_s", "t_rep_s", "e_rep_J_cm3", "e_min_J_cm3", "e_max_J_cm3"):
                 r[k] = float(r[k])
             rows.append(r)
     return rows
