@@ -23,7 +23,7 @@ from matplotlib.patches import Polygon, Ellipse, Circle, Rectangle, FancyArrowPa
 
 HERE = Path(__file__).resolve().parent
 INK, GREY = "#1b2433", "#566170"
-METAL, METAL2, POWDER, PLATE = "#dfe8f4", "#d2deed", "#c9c3b6", "#e6e3dc"
+METAL, METAL2, POWDER, PLATE = "#9aa7b8", "#aab5c4", "#e8dcc0", "#d9d9d9"   # polymer defect palette (PART, BED)
 RED, BLUE, WARM = "#c4561a", "#2f5f9e", "#f6e0d3"
 LW = 0.9
 for f in font_manager.findSystemFonts():
