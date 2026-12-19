@@ -1,0 +1,8 @@
+choice,values_plan_half_more_tests,why,deck
+"Chinese machine for the class B bracket, in-house, part by part (A)",−2.90 / −4.90 / −6.90,"Machine qualification eats the saving: frozen recipe (AC 33.15-3, CM-S-008)",04_av slide 49 (supplier models)
+Build-to-print for the structural bracket (A),−0.20 / −1.60 / −2.60,"No consolidation, so no value",04_av slides 46–49 (supplier models)
+"Structural cold-spray repair, own approval (B)",−6.90 / −6.90 / −6.90,40 months: no approval within 36; no public standard,"04_rp slides 20, 23, 30"
+Own design approval for the blade tip (B),2.67 / −1.42 / −3.17,Reverse engineering and extra tests,"04_rp slides 28–29 (approval chain, business models)"
+Records per build,defect costs 0.9 instead of 0.2,Whole builds quarantined instead of one lot; per-part records cost only 0.3–0.4,04_rp slide 15 (digital chain)
+“Continue” with a class B part · production decides alone,gate: fail,Safety and compliance gates,04_risk slide 7 (classes); 04_rp slide 28 (approval chain)
+Wait one year (A),0.00 / 0.00 / 0.00,"Safe, but last in the room if the plan holds; no learning",—

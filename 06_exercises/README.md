@@ -9,8 +9,24 @@ two-letter code in every file name:
 
 | Section | Code | Folder | Files |
 |---|---|---|---|
-| Aero exercise | `ae` | `aero/` | `06_ae_aero_exercise.pptx` (+ PDF), `06_ae_aero_exercise_student.docx`, `06_ae_aero_exercise_instructor.docx` (answers — do not hand out), `06_ae_aero_exercise_template.pptx` |
+| Aero exercise — “One AM centre under the authority's rules” (10 groups of 4, two subjects, 4-minute pitches, peer coaching, report) | `ae` | `aero/` | `slides/06_ae_aero_exercise.pptx` (+ PDF; class deck, answer slides blank), `slides/06_ae_aero_exercise_instructor.pptx`, `slides/06_ae_aero_exercise_template.pptx` (pitch template for the groups), `06_ae_aero_exercise_student.docx`, `06_ae_aero_exercise_instructor.docx`, `tables/06_ae_*.csv` + `06_ae_model.py` |
 
 Names: `06_<code>_<what>[_student|_instructor|_template].<ext>`; figures `06_ae_<what>.png`,
 tables `06_ae_<what>.csv`. Figures from other chapters are linked where they are (alt text =
 their repo path), not copied.
+
+## Files with answers — do not hand to students before the session
+
+`aero/`: `06_ae_aero_exercise_instructor.docx`, `slides/06_ae_aero_exercise_instructor.pptx`,
+`tables/06_ae_reference_answers.csv`, `tables/06_ae_traps.csv`, `tables/06_ae_scores_ardent_aero.csv`,
+`tables/06_ae_scores_atelier_orion.csv`, `tables/06_ae_model.py`. Students get the class deck, the student handout,
+the template and `tables/06_ae_case_parameters.csv`.
+
+## Rebuilding (aero)
+
+`python 06_exercises/aero/tables/06_ae_model.py` (tables) → `slides/06_ae_aero_exercise_build.py` (class deck) and
+`--instructor` → `slides/06_ae_aero_exercise_template_build.py` → `python tools/xfab.py restyle DECK` (twice) and
+`sync DECK --check`. Handouts: edit the `.md` next to each `.docx`, then
+`pandoc X.md -o X.docx --reference-doc=06_ae_reference.docx` (course fonts).
+Figures are linked from chapter 04 (alt text = repo path): `04_industries/aviation/figures/04_av_topology_optimised_aircraft_brackets.jpg`,
+`04_industries/repair/figures/04_pw_gtf_case_repair.jpg`.

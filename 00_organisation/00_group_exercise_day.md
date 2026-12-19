@@ -1,5 +1,7 @@
 # Group exercise day: forecasting in the morning, organising in the afternoon
 
+> **Moved (19 Dec 2026):** this exercise now lives in `06_exercises/aero/` (code `ae`): class deck, instructor deck, pitch template, student and instructor handouts, model and tables. This file is kept as design history.
+
 EXED Polytechnique — Additive Manufacturing, by Andrei Constantinescu 2027.
 Proposal of 29 November 2026 (prospective, nothing built yet). For Andrei to choose and adjust.
 

@@ -37,7 +37,12 @@ the same `slides/`, `figures/` (+ `index.csv`), `tables/`:
   risk/       slides/04_risk_human_activities.pptx (+ PDF)  figures/       tables/
   space/      slides/04_am_space.pptx                    figures/04_sp_*   tables/
   rail/       04_rl_db_workshop.md (+ PDF)               figures/04_rl_*   tables/04_rl_*
-  exercise/   slides/04_ex_instructor_deck.pptx, 04_ex_pitch_template.pptx (group exercise; plan in 00_organisation/)
+```
+
+```
+06_exercises/   exercises across chapters (one section per exercise)
+  aero/       slides/06_ae_aero_exercise.pptx (+ PDF, _instructor.pptx with answers, _template.pptx for the groups),
+              06_ae_aero_exercise_student.docx, _instructor.docx (answers), tables/06_ae_* (case data, model, answers)
 ```
 
 A new topic in such a chapter = a new subfolder (`04_industries/medical/…`). The toolkit handles
@@ -58,7 +63,7 @@ another chapter. It appears in every name, so files are never mixed up:
 | Git branch | `NN-code-what` | `02-pl-laws` |
 
 Codes in use: `mf` manufacturing, `pl` polymer, `mt` metal, `ex` exercise, `sa` set aside (02); `ir` introduction (01); `av` aviation,
-`rp` repair, `rk` risk, `sp` space, `rl` rail, `ex` group exercise (04); `ae` aero exercise (06). A new section takes a free
+`rp` repair, `rk` risk, `sp` space, `rl` rail (04); `ae` aero exercise (06; the former 04 group exercise `ex`, moved on 19 Dec 2026). A new section takes a free
 code: two letters, never a single letter followed by digits (that is the old chapter 02 part scheme,
 `02_f02_…`), never an existing word (`am`, `ge`, `pw`, `risk` …).
 
