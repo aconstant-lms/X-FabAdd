@@ -17,6 +17,7 @@ mould grey hatching, tools light grey, carrier fluid pale cyan, motion dark arro
   01_ir_midsole_dfam           moulded foam vs graded lattice midsole; glued stack vs one printed part
   01_ir_breakeven_moulding_am  cost per pair vs volume, moulding vs printing (illustrative values)
   01_ir_shoe_supply_chain      classic 18-month footwear chain vs printed / automated near the customer
+  01_ir_business_chains        five chains design -> end of life (classic, Kasko, Adidas, Nike, Zellerfeld), AM icon
   01_ir_industry4_pillars      the nine technologies of Industry 4.0 (BCG 2015), icons in the Industry 4.0 colour
 """
 from pathlib import Path
@@ -669,6 +670,67 @@ def shoe_supply_chain():
     save(fig, "01_ir_shoe_supply_chain")
 
 
+
+# ------------------------------------------------------------- five business models, one chain
+def business_chains():
+    """Five chains from design to end of life; the AM icon (Industry 4.0 colour) where printing intervenes."""
+    fig, ax = canvas(11.9, 5.0, xmax=170)
+    cols = ["Design", "Prototype", "Tooling", "Production", "Distribution", "Client", "End of life"]
+    x0, W, G = 24.0, 18.4, 2.3
+    rows = [("Classic\nproduction", INK, [
+                ("2D sketch,\nCAD", 0), ("hand-made\nsamples, weeks", 0), ("steel moulds\nper size", 0),
+                ("mass production\nfar away", 0), ("ship, stock,\nretailer", 0), ("standard\nsizes", 0),
+                ("landfill", 0)]),
+            ("Kasko\nmoulds, cakes", "#a8480f", [
+                ("algorithmic\n3D model", 0), ("printed\nmaster", 1), ("silicone mould\ncast on master", 0),
+                ("moulds made\nby hand / factory", 0), ("sold online\nworldwide", 0), ("chef bakes\nthe cake", 0),
+                ("cake eaten,\nmould reused", 0)]),
+            ("Adidas", DBLUE, [
+                ("runner data,\n3D model", 0), ("printed samples\nin days", 1), ("lattice needs\nno mould", 1),
+                ("DLS midsole +\nassembly in Asia", 1), ("ship, stock,\nretailer", 0), ("standard\nsizes", 0),
+                ("landfill", 0)]),
+            ("Nike", KICK_C, [
+                ("athlete data,\n3D model", 0), ("SLS, Flyprint:\n16× faster", 1), ("steel moulds\nper size", 0),
+                ("factory in Asia;\nprinted for elites", 1), ("ship, stock,\nretailer", 0), ("standard\nsizes", 0),
+                ("landfill", 0)]),
+            ("Zellerfeld", GREEN, [
+                ("designer\nuploads", 0), ("printed\nsample", 1), ("no moulds", 0),
+                ("printed to order\n(TPU)", 1), ("sent direct", 0), ("foot scan,\nmade to fit", 0),
+                ("returned, ground,\nreprinted", 1)])]
+    ytop = 68.0
+    for j, c in enumerate(cols):
+        ax.text(x0 + j * (W + G) + W / 2, ytop, c, ha="center", va="center", fontsize=12, fontweight="bold",
+                color=GREY)
+    h, gap = 9.2, 2.2
+    for i, (name, col, cells) in enumerate(rows):
+        y = ytop - 4.5 - (i + 1) * h - i * gap
+        ax.text(1, y + h / 2, name, va="center", fontsize=12, fontweight="bold", color=col, linespacing=1.1)
+        for j, (txt, am) in enumerate(cells):
+            x = x0 + j * (W + G)
+            skip = txt.startswith("no ")
+            fc = "#e3f0f2" if am else ("#f4f4f4" if skip else "white")
+            ec = I4 if am else ("#b9b9b9" if skip else INK)
+            ax.add_patch(FancyBboxPatch((x, y), W, h, boxstyle="round,pad=0,rounding_size=1.0", fc=fc, ec=ec,
+                                        lw=1.2 if am else 0.7))
+            ax.text(x + W / 2, y + h / 2, txt, ha="center", va="center", fontsize=10,
+                    color=GREY if skip else INK, linespacing=1.1)
+            if am:
+                ax.add_patch(Circle((x + W - 1.2, y + h), 2.0, fc="white", ec=I4, lw=0.9, zorder=3))
+                _icon(ax, "am", x + W - 1.2, y + h, s=1.2, c=I4)
+            if j < len(cells) - 1:
+                arrow(ax, x + W + 0.15, y + h / 2, x + W + G - 0.15, y + h / 2, lw=1.0, ms=8, color=col)
+        if name == "Zellerfeld":       # recycling loop back to production
+            xa = x0 + 6 * (W + G) + W / 2
+            xb = x0 + 3 * (W + G) + W / 2
+            ax.plot([xa, xa], [y, y - 2.0], color=GREEN, lw=1.0)
+            ax.plot([xa, xb], [y - 2.0, y - 2.0], color=GREEN, lw=1.0)
+            arrow(ax, xb, y - 2.0, xb, y - 0.15, color=GREEN, lw=1.0, ms=8)
+    ax.add_patch(Circle((3.2, ytop), 2.0, fc="white", ec=I4, lw=0.9, zorder=3))
+    _icon(ax, "am", 3.2, ytop, s=1.2, c=I4)
+    ax.text(6.3, ytop, "additive\nmanufacturing", va="center", fontsize=10, color=I4, linespacing=1.05)
+    save(fig, "01_ir_business_chains")
+
+
 if __name__ == "__main__":
     bee_comb(); spider_spinning(); industry_timeline(); subtractive_additive()
     am_ingredients(); kasko_workflow(); linear_vs_on_demand()
@@ -676,3 +738,4 @@ if __name__ == "__main__":
         timeline_strip(k)
     industry4_pillars()
     shoes_am_timeline(); midsole_dfam(); breakeven_chart(); shoe_supply_chain()
+    business_chains()
