@@ -28,7 +28,7 @@ the same `slides/`, `figures/` (+ `index.csv`), `tables/`:
   polymer/       slides/02_pl_am_tech_polymers.pptx (+ old 17 Nov version)
   metal/         slides/02_mt_metal_technologies.pptx (+ PDF)
   exercise/      02_ex_polymer_exercise_student.docx, _instructor.docx
-  set_aside/     02_sa_set_aside.pptx (parked slides, not taught; none yet)
+  set_aside/     slides/02_sa_set_aside.pptx (+ PDF; parked slides, not taught)
   figures/ tables/   chapter 02 figures and tables until they move into the sections
 04_industries/
   aviation/   slides/04_am_aviation.pdf/.pptx            figures/04_av_*   tables/04_av_*
