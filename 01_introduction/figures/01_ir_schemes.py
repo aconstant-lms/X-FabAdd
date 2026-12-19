@@ -13,6 +13,10 @@ mould grey hatching, tools light grey, carrier fluid pale cyan, motion dark arro
   01_ir_kasko_workflow         model -> print the master -> smooth -> cast silicone -> fill, freeze, unmould
   01_ir_linear_vs_on_demand    classic shoe supply chain vs print-on-demand platform (Zellerfeld)
   01_ir_timeline_strip_<key>   era band + years in one line, the slide's event in magenta (slides 11-16)
+  01_ir_shoes_am_timeline      Nike and Adidas 2013-2021: prototyping vs end-use printed parts
+  01_ir_midsole_dfam           moulded foam vs graded lattice midsole; glued stack vs one printed part
+  01_ir_breakeven_moulding_am  cost per pair vs volume, moulding vs printing (illustrative values)
+  01_ir_shoe_supply_chain      classic 18-month footwear chain vs printed / automated near the customer
   01_ir_industry4_pillars      the nine technologies of Industry 4.0 (BCG 2015), icons in the Industry 4.0 colour
 """
 from pathlib import Path
@@ -36,6 +40,7 @@ PART, PART_D = "#9aa7b8", "#7d8ca0"         # part (slate)
 BLUE = "#bcd3ea"                            # part (kitchen blue)
 TOOL = "#d9d9d9"                            # tools
 WATER = "#dfeef4"                           # carrier fluid
+KICK_C = "#c4561a"
 HOT = "#c4561a"; GREEN = "#1f7a5c"; DBLUE = "#2f5f9e"; MAG = "#b03a8e"
 LW = 1.0
 
@@ -506,9 +511,168 @@ def industry4_pillars():
     save(fig, "01_ir_industry4_pillars")
 
 
+# ------------------------------------------------------------- running shoes: Nike and Adidas
+def shoes_am_timeline():
+    """Two lanes, 2012-2021: prototyping uses (blue) and end-use parts (magenta)."""
+    fig, ax = canvas(7.0, 4.3)
+
+    def X(yr):
+        return 14 + (yr - 2012.6) * 9.6
+
+    lanes = [("Nike", 38, KICK_C), ("Adidas", 14, DBLUE)]
+    for name, y, c in lanes:
+        ax.plot([X(2012.6), X(2021.4)], [y, y], color=GREY, lw=1.0)
+        ax.text(1, y, name, fontsize=13, fontweight="bold", color=c, va="center")
+    for yr in range(2013, 2022):
+        ax.plot([X(yr), X(yr)], [2.8, 3.6], color=GREY, lw=0.8)
+        ax.text(X(yr), 0.6, str(yr), ha="center", fontsize=10.5, color=GREY)
+    ax.plot([X(2012.6), X(2021.4)], [3.2, 3.2], color=GREY, lw=0.8)
+    ev = [(2013.15, 38, "SLS cleat plate\nVapor Laser Talon", MAG, 1),
+          (2013.5, 38, "12 rounds of sole\nsamples in 6 months", DBLUE, -1),
+          (2018.3, 38, "Flyprint TPU upper:\nprototyping 16× faster", MAG, 1),
+          (2013.5, 14, "sample check:\n4–6 weeks → 1–2 days", DBLUE, 1),
+          (2015.6, 14, "Futurecraft 3D\n(Materialise)", DBLUE, -1),
+          (2017.3, 14, "Futurecraft 4D, Carbon DLS\n5 000 → 100 000 pairs", MAG, 1),
+          (2016.5, 14, "", "#8a8a8a", 0)]
+    ax.add_patch(Rectangle((X(2016.0), 12.6), X(2020.3) - X(2016.0), 2.8, fc="#d9d9d9", ec="none", zorder=1))
+    ax.text(X(2018.9), 8.2, "Speedfactory Ansbach,\nAtlanta 2016–2020", ha="center", va="center", fontsize=10.5,
+            color=GREY, linespacing=1.15)
+    for yr, y, txt, c, side in ev:
+        if not txt:
+            continue
+        ax.add_patch(Circle((X(yr), y), 1.0, fc=c, ec="white", lw=0.8, zorder=5))
+        ty = y + 3.2 if side > 0 else y - 3.2
+        ax.text(X(yr) + (0 if yr > 2014 else 1.6), ty, txt, ha="center" if yr > 2014 else "left",
+                va="bottom" if side > 0 else "top", fontsize=10.5, color=c, linespacing=1.15)
+    ax.add_patch(Circle((50, 58.6), 0.9, fc=DBLUE, ec="none")); ax.text(52, 58.6, "prototyping", fontsize=10.5,
+                                                                         va="center", color=INK)
+    ax.add_patch(Circle((72, 58.6), 0.9, fc=MAG, ec="none")); ax.text(74, 58.6, "end-use part", fontsize=10.5,
+                                                                       va="center", color=INK)
+    save(fig, "01_ir_shoes_am_timeline")
+
+
+def _midsole_outline(x0, y0, L=40, H=9):
+    t = np.linspace(0, 1, 120)
+    top = y0 + H * (0.55 + 0.45 * (1 - t) ** 0.7)
+    bot = y0 + 0.8 * np.sin(np.pi * np.clip((t - 0.75) / 0.25, 0, 1)) ** 2
+    xs = x0 + L * (1 - t)            # toe at the left, heel at the right
+    return xs, top, bot
+
+
+def midsole_dfam():
+    fig, ax = canvas(7.0, 4.4)
+    # top-left: uniform foam
+    xs, top, bot = _midsole_outline(3, 39)
+    ax.fill(np.r_[xs, xs[::-1]], np.r_[top, bot[::-1]], fc=FEED, ec=INK, lw=LW)
+    ax.text(23, 55, "Moulded foam (EVA)", ha="center", fontsize=12.5, fontweight="bold", color=INK)
+    ax.text(23, 35, "same foam everywhere", ha="center", fontsize=11, color=GREY)
+    # top-right: graded lattice
+    x0, y0, L = 54, 39, 40
+    xs, top, bot = _midsole_outline(x0, y0, L)
+    ax.fill(np.r_[xs, xs[::-1]], np.r_[top, bot[::-1]], fc="white", ec=INK, lw=LW)
+    k = 0.0
+    xc = x0 + 0.6
+    while xc < x0 + L - 0.5:
+        frac = (xc - x0) / L                   # 0 toe, 1 heel
+        cell = 1.5 + 2.4 * frac                # small stiff cells at the toe, large soft cells at the heel
+        ht = y0 + 9 * (0.55 + 0.45 * frac ** 0.7)
+        yc = y0 + 0.4
+        while yc + cell < ht - 0.1 + cell * 0.5:
+            ax.add_patch(Rectangle((xc, yc), cell * 0.9, min(cell * 0.9, ht - yc - 0.2), fill=False, ec=PART_D,
+                                   lw=0.9 if frac < 0.5 else 0.6))
+            yc += cell
+        xc += cell
+    ax.text(74, 55, "Printed lattice (DLS)", ha="center", fontsize=12.5, fontweight="bold", color=MAG)
+    label(ax, "forefoot: small, stiff cells\nreturn energy", (59, 44), (50, 30.5), fs=10.5)
+    label(ax, "heel: large, soft cells\nabsorb the impact", (88, 45), (79, 30.5), fs=10.5)
+    # bottom: part count
+    ax.text(23, 22, "Glued stack: 4–5 parts + glue", ha="center", fontsize=12, fontweight="bold", color=INK)
+    names = [("insole", "#efefef"), ("midsole foam", FEED), ("plate", PART), ("outsole rubber", "#5c5c5c")]
+    for i, (n, c) in enumerate(names):
+        y = 16 - i * 4.2
+        ax.add_patch(FancyBboxPatch((6, y), 34, 2.4, boxstyle="round,pad=0,rounding_size=1.1", fc=c, ec=INK, lw=0.7))
+        ax.text(42, y + 1.2, n, va="center", fontsize=10.5, color=INK)
+        if i < 3:
+            ax.plot([8, 38], [y - 0.9, y - 0.9], color=HOT, lw=1.0, ls=(0, (2, 2)))
+    ax.text(23, 0.4, "glue lines (orange)", ha="center", fontsize=10, color=HOT)
+    ax.text(77, 22, "Printed: 1 lattice part", ha="center", fontsize=12, fontweight="bold", color=MAG)
+    for i in range(9):
+        for j in range(3):
+            ax.add_patch(Rectangle((62 + i * 3.4, 9 + j * 3.4), 3.0, 3.0, fill=False, ec=MAG, lw=0.8))
+    ax.text(77, 4.0, "+ printed upper (Flyprint):\nno glue, no stitches", ha="center", va="center", fontsize=10.5,
+            color=INK, linespacing=1.15)
+    save(fig, "01_ir_midsole_dfam")
+
+
+def breakeven_chart():
+    fig = plt.figure(figsize=(7.0, 4.4))
+    ax = fig.add_axes([0.11, 0.14, 0.86, 0.74])
+    N = np.logspace(1, 6, 300)
+    C_tool, c_im, c_am = 300_000.0, 8.0, 45.0
+    im = C_tool / N + c_im
+    am = np.full_like(N, c_am)
+    ax.loglog(N, im, color=INK, lw=2.0)
+    ax.loglog(N, am, color=MAG, lw=2.0)
+    Nst = C_tool / (c_am - c_im)
+    ax.axvline(Nst, color=GREY, lw=0.8, ls=(0, (3, 3)))
+    ax.plot([Nst], [c_am], "o", color=GREY, ms=6)
+    ax.text(Nst * 1.15, 300, "break-even\nN* = C_tool / (c_AM − c_IM)\n≈ 8 000 pairs",
+            fontsize=10.5, color=INK, va="center")
+    ax.text(15, 500, "injection moulding:\nC_tool / N + c_IM", color=INK, fontsize=11)
+    ax.text(25, c_am * 1.35, "printing: c_AM, no tooling", color=MAG, fontsize=11)
+    ax.fill_between(N, 1, 1e5, where=N < Nst, color=MAG, alpha=0.05, lw=0)
+    ax.text(14, 2.2, "AM cheaper", color=MAG, fontsize=10.5)
+    ax.text(2e5, 2.2, "moulding cheaper", color=INK, fontsize=10.5, ha="center")
+    ax.set_xlim(10, 1e6); ax.set_ylim(1.5, 5e4)
+    ax.set_xlabel("pairs made of one model (all sizes)", fontsize=11)
+    ax.set_ylabel("cost per pair of midsoles (€)", fontsize=11)
+    ax.tick_params(labelsize=10)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    fig.text(0.11, 0.975, "Illustrative values: C_tool = €300 000 (moulds for every size), c_IM = €8, c_AM = €45 per pair",
+             ha="left", va="top", fontsize=9.5, color=GREY)
+    save(fig, "01_ir_breakeven_moulding_am")
+
+
+def shoe_supply_chain():
+    fig, ax = canvas(11.9, 4.4, xmax=170)
+    W = 19.6; G = 2.2; h = 9
+    y = 41
+    ax.text(1, y + 13.5, "Classic footwear chain: up to 18 months from sketch to shelf", fontsize=13.5,
+            fontweight="bold", color=INK)
+    steps = ["Design\nsketch", "Samples\n≈ 12 months", "Moulds\nper size", "Factory\nin Asia", "Ship\n(weeks)",
+             "Warehouse\nstock", "Retailer orders\n6 months ahead"]
+    for i, st in enumerate(steps):
+        x = 1 + i * (W + G)
+        box(ax, x, y, W, h, st, fc="#efefef" if i == 2 else "white", fs=11)
+        if i < len(steps) - 1:
+            arrow(ax, x + W + 0.2, y + h / 2, x + W + G - 0.2, y + h / 2, lw=1.2, ms=10)
+    for i in (3, 5, 6):
+        x = 1 + i * (W + G) + W / 2
+        ax.add_patch(Polygon([[x - 2.2, y - 1.2], [x + 2.2, y - 1.2], [x, y - 4.8]], closed=True, fc=FEED_D, ec=INK,
+                             lw=0.6))
+    ax.text(1 + 5 * (W + G) + W / 2, y - 7.4, "stock to forecast and to mark down", ha="center", fontsize=10.5,
+            color=GREY)
+    y = 9
+    ax.text(1, y + 13.5, "Printed and automated near the customer: days or weeks", fontsize=13.5, fontweight="bold",
+            color=GREEN)
+    steps2 = ["3D model\n+ runner data", "Print midsole\n(no moulds)", "Robots assemble\nnear the market",
+              "Store or\nonline", "Consumer"]
+    W2 = 28; G2 = 3.6
+    for i, st in enumerate(steps2):
+        x = 1 + i * (W2 + G2)
+        box(ax, x, y, W2, h, st, fc="#e4f1ea" if i in (1, 2) else "white", fs=11)
+        if i < len(steps2) - 1:
+            arrow(ax, x + W2 + 0.2, y + h / 2, x + W2 + G2 - 0.2, y + h / 2, lw=1.2, ms=10, color=GREEN)
+    ax.text(85, y - 4.2, "Speedfactory (Ansbach 2016, Atlanta 2017): closed by April 2020, technology moved to "
+            "suppliers in Asia", ha="center", fontsize=10.5, color=GREY)
+    save(fig, "01_ir_shoe_supply_chain")
+
+
 if __name__ == "__main__":
     bee_comb(); spider_spinning(); industry_timeline(); subtractive_additive()
     am_ingredients(); kasko_workflow(); linear_vs_on_demand()
     for k in STRIP_EVENTS:
         timeline_strip(k)
     industry4_pillars()
+    shoes_am_timeline(); midsole_dfam(); breakeven_chart(); shoe_supply_chain()
