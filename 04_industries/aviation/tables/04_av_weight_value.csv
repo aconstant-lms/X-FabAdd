@@ -1,10 +1,11 @@
 per_kg_removed_from_each_engine,a320neo_737max,a330neo_787
-Extra fuel to carry 1 kg per flight hour (any mass),3.0%,3.5%
-Block hours per year (assumed),"3,500 h","5,000 h"
-Engines per aircraft,2,2
-Fuel saved per aircraft per year,≈210 kg,≈350 kg
-CO₂ avoided per year (3.16 kg / kg fuel),≈660 kg,≈1.1 t
-"Per year, fuel at 2025 avg ($90/bbl)",≈€130,≈€215
-"Per year, IATA 2026 forecast ($152/bbl)",≈€220,≈€365
-"Per year, Oct 2026 weekly ($190/bbl)",≈€275,≈€455
-Over 25 years in service,"€3,200–6,800","€5,400–11,400"
+Fuel for 1 kg / hour,0.030 kg,0.035 kg
+Flight h / aircraft / year,"3,500 h","5,000 h"
+Engines / aircraft,2,2
+Fuel saved / aircraft / year,≈210 kg,≈350 kg
+CO₂ avoided / aircraft / year,≈660 kg,≈1.1 t
+€ / aircraft / year ($90 / 152 / 190 per bbl),"€130 / 220 / 275","€215 / 365 / 455"
+€ / aircraft / 25 years,"€3,200–6,800","€5,400–11,400"
+Fuel / engine / life (25 yr),≈2.6 t,≈4.4 t
+€ / engine / life (25 yr),"€1,600–3,400","€2,700–5,700"
+notes,"Fuel for 1 kg / hour: 3%/h Aircraft IT; 3.5%/h OpenAirlines. Flight hours: ≈10 h/day narrow-body, ≈14 h/day wide-body; engine life 25 yr ≈ 87,500 / 125,000 h. CO₂ 3.16 kg/kg fuel. Jet A-1 0.8 kg/L, 159 L/bbl, €1 = $1.15, undiscounted.",

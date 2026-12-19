@@ -1,0 +1,41 @@
+slide,picture,source page,credit,license,notes
+cover,LEAP assembly line Villaroche,01_introduction.pdf (course),Safran,to check,online deck only
+timeline,Lima hip cup banner,https://prnewswire.com/news-releases/lima-corporate-celebrates-10-years-of-3d-printing-trabecular-titanium-616123024.html,Lima Corporate / PR Newswire,to check,online deck only
+timeline (2015 Aviation),Rolls-Royce Trent XWB-97 printed front bearing housing (full view),https://www.theengineer.co.uk/content/news/rolls-royce-breaks-additive-record-with-printed-trent-xwb-bearing,Rolls-Royce via The Engineer (story also on https://3dprintingindustry.com/news/rolls-royce-flies-largest-3d-printed-part-ever-flown-61608/),to check (press image),replaces the A380 testbed livery photo
+timeline,Siemens printed gas-turbine blade,https://www.digitalengineering247.com/article/siemens-3d-prints-power-turbine-blades/additive-manufacturing,Siemens,to check,online deck only
+timeline,Bugatti printed brake caliper,https://newsroom.bugatti.com/press-releases/world-premiere-brake-caliper-from-3-d-printer,Bugatti,to check (press image),online deck only
+timeline,FRCE metal printer operator,https://www.dvidshub.net/image/9643113/frce-delivers-first-metal-3d-printed-parts-fleet,"US Navy photo, Heather Wilburn",US government work (DVIDS terms) - to check,online deck only
+timeline / why-am / applications / ex-t25 / ge-timeline / catalyst-1,"LEAP nozzle, T25, Catalyst, GE9X, T901, timeline parts",01_introduction.pdf and GE capability slides (course),GE Aerospace,to check,online deck only
+why-am,GE Catalyst cutaway,https://avweb.com/ownership/catalyst-turboprop-certified/,GE Aerospace via AVweb,to check,online deck only
+applications / ex-a350,Airbus team with w-DED titanium part,https://3dadept.com/airbus-relies-on-w-ded-to-produce-structural-aircraft-parts/,Airbus,to check (press image),online deck only
+applications / ex-liebherr,A380 spoiler valve block,https://www.liebherr.com/en-ae/n/world-premier-first-ever-3d-printed-primary-flight-control-component-from-liebherr-aerospace-flown-on-an-airbus-aircraft-24183-4788229,Liebherr-Aerospace,to check (press image),online deck only
+ex-ge9x,GE9X TiAl LPT blades,user upload (Avio Aero),Avio Aero,to check,"printed in Cameri, finished in Pomigliano"
+ex-uec,VK-1600V printed first-support housing,https://www1.ru/en/news/2024/11/12/dlia-rossiiskogo-aviadvigatelia-vk-1600v-sozdali-s-pomoshhiu-3d-pecati-korpus-pervoi-opory.html,UEC via www1.ru,to check,online deck only
+ex-ariane,Vulcain 2.1 hardware (vulcain2_1_2018.jpg),user upload; see https://www.dlr.de/en/images/2018/1/vulcain-2-1-engine_29470,ArianeGroup / DLR,to check,"user caption: 3D-printed gas generator; the photo shows a multi-element injector plate"
+ex-safran,RenAM 500Q at Safran campus,https://manufactur3dmag.com/safran-additive-manufacturing-campus/,Safran,to check (press image),online deck only
+ex-frce,AH-1Z pylon fitting (VIRIN 260304-N-KN454-1001),https://www.navy.mil/Resources/Photo-Gallery/igphoto/2003920447/,"US Navy photo, Samantha Morse",US government work - to check,user upload
+polymers,EOS P3 NEXT (successor of P 396),https://www.eos.info/en-us/polymer-solutions/polymer-printers/eos-p-396,EOS,to check (product image),online deck only
+polymers,Prodways printer range,https://3dprint.com/172612/safran-prodways-partnership/,Prodways,to check,online deck only
+daps,Divergent factory printer,https://3dprint.com/335497/divergent-is-building-a-factory-around-3d-printing/,Divergent,to check,online deck only
+nozzle-1,Printed LEAP fuel nozzle,https://www.ge.com/news/reports/the-faa-cleared-the-first-3d-printed-part-to-fly-2,CFM International (GE Reports),to check,user upload
+catalyst-1,Catalyst on test stand,https://3dprint.com/266774/ge-aviation-plants-in-italy-and-the-us-3d-printing-parts-for-ge-catalyst-engine/,GE Aviation,to check,online deck only
+catalyst-2,Beechcraft Denali first flight,https://flyingmag.com/denali-takes-first-flight-behind-catalyst-engine,Textron Aviation,to check (press image),online deck only
+metal-processes,"LPBF, powder DED, wire DED, cold spray animations; rate vs resolution chart",02_technologies/figures,Andrei Constantinescu,own drawing,reused from chapter 02
+timeline (2017 Aviation),Liebherr A350 nose-landing-gear sensor bracket (conventional vs AM; -29% weight; +100% stiffness),user upload (liebherr-aerospace-sensor-bracket-nose-landing-gear.jpg),Liebherr-Aerospace,to check (press image),cropped to the two parts
+timeline (2014 Space),SpaceX SuperDraco engine pod (3D-printed Inconel chambers),https://www.voxelmatters.com/spacexs-dragon-spacecraft-with-3d-printed-superdraco-engines-will-take-astronauts-around-moon-in-2018/,SpaceX via VoxelMatters,to check,online deck only
+why-am (Lower weight),Topology-optimised aircraft brackets (conventional block to optimised designs),https://www.china-3dprinting.com/metal-3d-printing/topology-optimization-for-aircraft-brackets.html,Shenzhen JR Precision Technology Co.,to check,white margins trimmed
+applications (Cabin),Airbus Bionic partition (Scalmalloy; APWorks),01_introduction.pdf p30 (course; links https://apworks.de/scalmalloy/),Airbus / APWorks,to check,cropped to the partition
+applications (MRO),Nikon SLM Lasermeister DED repair of a turbine blade,https://www.qualitymag.com/articles/98814-how-additive-manufacturing-technology-is-transforming-repair-and-maintenance-strategies,Nikon SLM Solutions via Quality Magazine,to check (press image),replaces the FRCSW cold-spray photo
+ex-787,Boeing 787 forward fuselage in production at Spirit AeroSystems,https://3dprintingindustry.com/news/spirit-aerosystems-receives-first-norsk-titanium-3d-printed-part-146285/,"Bill Carey / AIN Online (via 3D Printing Industry)",to check,user upload
+ex-c919,C919 laser-printed titanium central wing flange,https://3dprintingindustry.com/news/going-large-on-3d-printed-aerospace-parts-4791/,via 3D Printing Industry,to check,user upload (300x210 px; low resolution); replaces the C919 first-flight photo
+ex-blt,BLT-printed Airbus A320 O-ring (BLT-S400; superalloy),https://www.metal-am.com/blt-secures-airbus-a320-serial-production-contract/,Courtesy BLT via Metal AM,to check,user upload; replaces the Zhuhai signing photo
+ex-cabin,Aircraft cabin seats (Stratasys Direct aerospace page),https://www.stratasys.com/en/stratasysdirect/industries/aerospace/,Stratasys Direct,to check (marketing image),user upload
+ex-etihad,Etihad Engineering technicians at the EOS P 396,https://www.eos.info/07-press/eos_pm_etihad_technicians-at-work.jpg,EOS / Etihad Aviation Group (press photo),to check (press image),user upload
+nozzle-1,Fuel nozzle cross-section scheme after GE patent US 8806871 B2,https://patents.google.com/patent/US8806871B2/en,own drawing (inline SVG in the deck),own drawing,simplified; braze/weld counts from the patent background and preferred embodiment
+nozzle-2,GE Aviation Additive Technology Center (Cincinnati): Concept Laser XL printers on the floor,user upload (ATC.jpg),Photo: GE Aviation,to check (press image),replaces the GE Reports floor photo
+ga-divergent,GA-ASI MQ-9B SkyGuardian in flight,01_introduction.pdf p41 (https://www.ga-asi.com/),GA-ASI,to check,replaces the 3DPrint.com collage
+ga-divergent,PBF-LB Ti-6Al-4V NACA intake for the SkyGuardian,01_introduction.pdf p41 (https://www.ge.com/additive/webinars),GA-ASI / GE Additive webinar,to check,
+ga-divergent,GA-ASI printed lattice frame,01_introduction.pdf p41 (https://www.ga-asi.com/),GA-ASI,to check,
+daps,Divergent aerospace integrated fuselage,01_introduction.pdf p43 (https://www.divergent3d.com/),Divergent,to check,fills the former robotic-assembly box
+daps,Divergent automotive frame and suspension structures,01_introduction.pdf p43 (https://www.divergent3d.com/),Divergent,to check,
+ex-uec,UEC VK-1600V helicopter engine (render),01_introduction.pdf p39 (course slides),UEC / UEC-Klimov,to check,printed first-support housing photo kept below

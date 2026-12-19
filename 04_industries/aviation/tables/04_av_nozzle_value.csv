@@ -1,0 +1,9 @@
+5x_durability_in_euros,per_engine
+Nozzles / engine,19
+Repairs: conventional -> printed (assumption),5 -> 1
+Cost / nozzle repair or replacement (assumption),$5–15k
+€ / engine / life (19 x 4 avoided),≈€330–990k
+€ / engine / year (25 yr),≈€13–40k
+€ / aircraft / year (2 engines),≈€26–80k
+€ / aircraft / 25 years,≈€0.66–2.0 M
+notes,"GE: printed tip 5x more durable, 25% lighter, 20 parts -> 1. Fuel left out: even 1 kg saved per engine is ≈105 kg fuel a year (≈0.003%). Repair count and cost are assumptions to check with an MRO. €1 = $1.15, undiscounted."
