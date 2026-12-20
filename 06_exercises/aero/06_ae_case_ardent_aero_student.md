@@ -64,7 +64,7 @@ Before the business decision, the board wants to know what can go wrong on the p
 - **Volumes per year:** cabin bracket family **2 000 parts**; structural bracket **400 parts**.
 - **Inspection budget per part:** **€600** for a class B part, **€160** for a class C part.
 - **The department** that would run the line: people **€600k per year**, equipment **€1.5 M**; whoever builds a part may not release it.
-- Ingrid has heard that some engine makers watch every layer with an infrared camera on the machine and cut their CT bill. Tomás is sceptical: "show me what it misses." Your group may propose this — or any other idea — on the open card; the authority desk will rule on it.
+- Ingrid has heard that an engine maker watches every layer with a camera on the machine and stopped CT-scanning one printed part. Tomás is sceptical: "show me what it misses." Your group may propose this — or any other idea — on the open card; the authority desk will rule on it.
 
 ## 8. What could happen
 

@@ -128,9 +128,9 @@ def main():
     st.card(s, X0 + cw + 0.3, TOP, cw, 2.3, "What it sees, what it misses", ["[defects it can show]", "[defects it cannot show]"])
     st.card(s, X0, TOP + 2.5, cw, 2.3, "Cost and proof", ["[€ capex, € per part]", "[how we prove it works: correlation campaign against CT, on how many parts]"])
     st.card(s, X0 + cw + 0.3, TOP + 2.5, cw, 2.3, "Ruling of the authority desk", ["[not credited · credited as screening · credited as acceptance with a CT campaign]"], "dark")
-    st.notes(s, "Optional. Out-of-the-box ideas are welcome and judged on their argument. Industry example: MTU Aero Engines uses "
-                "EOS optical tomography (near-infrared camera, layer by layer) in series production, compared with CT, to reject "
-                "suspect parts earlier and reduce CT. Criterion b.")
+    st.notes(s, "Optional. Out-of-the-box ideas are welcome and judged on their argument. Industry example: MTU Aero Engines "
+                "removed X-ray and CT from the series production of A320neo GTF borescope bosses after validating EOS optical "
+                "tomography (layer-by-layer heat images) against them (EOS case study, 02/2019). Criterion b.")
 
     # 8 annex
     s = st.content(prs, "ANNEX · FOR THE REPORT AND THE INSTRUCTOR · NOT PRESENTED", "Annex: our calculation")

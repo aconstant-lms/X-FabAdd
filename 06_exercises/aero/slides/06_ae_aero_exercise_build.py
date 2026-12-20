@@ -345,13 +345,14 @@ def build(out, instructor=False):
         "Not credited · Credited as screening (p on the defects it can show) · Credited as acceptance (Y) only with a correlation campaign against CT.",
         "Write the idea on the open card; one ruling per group."], size=12)
     notes(s, "Rules of the reveal, printed on the method cards. Open card: groups may propose anything with an argument; you rule as "
-             "the authority desk with the guide in the instructor guide. Real example: MTU Aero Engines uses EOS's optical "
-             "tomography (a near-infrared camera that measures the heat emission of the melting, layer by layer) in series "
-             "production; it was compared with radiography and CT run in parallel, and it lets MTU reject suspect parts earlier "
-             "and reduce downstream CT (EOS case study 'Optical Tomography Enables Considerable Savings in Quality Assurance'; EOS "
-             "press release, June 2017). NASA Langley tested a co-axial near-infrared camera on Ti-6Al-4V builds to detect "
-             "lack-of-fusion porosity layer by layer, validated against X-ray CT (Zalameda et al., Thermosense 2025, NTRS "
-             "20250003510). Other open ideas seen: design for inspection (no closed channels), a shared CT with a neighbour, "
+             "the authority desk with the guide in the instructor guide. Real examples: MTU Aero Engines uses EOS optical "
+             "tomography (an sCMOS camera recording the heat emitted by the melting, layer by layer) on A320neo geared-turbofan "
+             "borescope bosses; validated against radiography, CT and cross-sections, with a higher probability of detection, "
+             "especially for incomplete fusion, it let MTU remove X-ray and CT inspection from the series production of those "
+             "parts (EOS case study 'Optical Tomography Enables Considerable Savings in Quality Assurance', 02/2019). NASA "
+             "Langley uses a high-speed near-infrared camera coaxial with the laser to detect lack-of-fusion and near-surface "
+             "keyhole porosity in Ti-6Al-4V layer by layer, compared with X-ray CT (Zalameda et al., SPIE Thermosense, April 2025, NTRS "
+"20250003510). Other open ideas seen: design for inspection (no closed channels), a shared CT with a neighbour, "
              "certified powder only, a digital twin of the build.")
 
     s = divider(prs, "ROUND 2", "25:00", "Build your inspection plan within the budget per part; add your own idea if you have one.",
