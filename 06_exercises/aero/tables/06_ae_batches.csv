@@ -1,0 +1,11 @@
+subject,defect,where,what
+A,D1,part 3,"lack of fusion under a down-skin, 0.4 mm"
+A,D5,part 6,"crack at a support, 2 mm long"
+A,D6,part 8,powder left in the drain channel
+A,D9,build 2 (parts 6–10),recoater streak at layer 812
+A,D8,furnace run 1 (parts 1–5),heat treatment 40 °C too low
+B,D10,blade 4,deposit not bonded over 5 mm of the tip
+B,D1,blade 7,lack of fusion between two beads
+B,D7,powder lot 2 (blades 6–10),oxygen above the specification after reuse
+B,D5,blade 2,surface crack after machining
+B,D9,build 1 (blades 1–5),nozzle clog for 20 s

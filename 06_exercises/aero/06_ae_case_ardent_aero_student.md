@@ -1,6 +1,6 @@
 ---
 title: "06_ae — Case A: Ardent Aero prints its first part"
-subtitle: "Case text for groups 1–5 · read before the session"
+subtitle: "Case text for groups 1–5 · read before session 1"
 ---
 
 EXED Polytechnique — Additive Manufacturing — 06 Exercises, Andrei Constantinescu 2027
@@ -57,7 +57,16 @@ The aviation deck (slides 46–49) shows three ways to source printed parts. Ard
 
 **Records.** Ardent can record per build (no extra cost) or keep a **record per part** — machine, build and position, powder lot and reuse count, parameters and melt-pool data, inspection results — for **€0.4 M**. Norsk Titanium logs more than 600 melt-pool measurements per second on each machine (aviation deck, slide 17). Ingrid wants per-part records; Marco asks what they are for.
 
-## 7. What could happen
+## 7. Session 1: what can go wrong, and who checks it
+
+Before the business decision, the board wants to know what can go wrong on the part and who will catch it. Ingrid has listed ten defect types from the engineering literature (lack of fusion, pores, rough surfaces, distortion, cracks at supports, trapped powder, bad powder, wrong heat treatment, a machine event in one layer); Tomás has quotes for the checks (3D scan, X-ray CT, penetrant, ultrasound, test bars, monitoring on the machine, powder tests, proof tests, cutting up one part in ten). The figures are on your student handout ("Session 1").
+
+- **Volumes per year:** cabin bracket family **2 000 parts**; structural bracket **400 parts**.
+- **Inspection budget per part:** **€600** for a class B part, **€160** for a class C part.
+- **The department** that would run the line: people **€600k per year**, equipment **€1.5 M**; whoever builds a part may not release it.
+- Ingrid has heard that some engine makers watch every layer with an infrared camera on the machine and cut their CT bill. Tomás is sceptical: "show me what it misses." Your group may propose this — or any other idea — on the open card; the authority desk will rule on it.
+
+## 8. What could happen
 
 Nobody knows the future, but the board has agreed on three possibilities:
 
@@ -67,9 +76,9 @@ Nobody knows the future, but the board has agreed on three possibilities:
 
 You will be ranked on all three: the **average value** and the **regret** (how far you fall behind the best choice in your worst future). And two gates apply whatever the money: no class A or B part with an unresolved defect may stay in service; no part may move to another machine or powder without new approval, and production may not decide a defect alone.
 
-## 8. What the board wants from you
+## 9. What the board wants from you
 
-A recommendation on the decision card, defended in a 4-minute pitch:
+A recommendation on the decision card, presented on 3–5 pre-formatted slides in 4 minutes (decision; what can go wrong and how you check; your AM department; optionally the defect and your own idea), then a report one week later:
 
 1. Which part first: cabin bracket, structural bracket, or wait?
 2. Who makes it: in-house, partner or bureau?
@@ -78,4 +87,4 @@ A recommendation on the decision card, defended in a 4-minute pitch:
 5. Records per build or per part?
 6. And later in the session, a surprise you will have to handle.
 
-Plus a **forecast**: the month of the first approval and the value over 36 months if the plan holds. Use the figures in this text and on your participant sheet (they are the same); say which future each number belongs to. The best pitches will not have the biggest number — they will show the board what happens if things go wrong.
+Plus a **forecast**: the month of the first approval and the value over 36 months if the plan holds. Use the figures in this text and on your participant sheet (they are the same); say which future each number belongs to. The best presentations will not have the biggest number — they will show the board what happens if things go wrong.

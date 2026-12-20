@@ -1,0 +1,11 @@
+id,defect,where_it_starts,scope,cause,effect,subjects,source
+D1,Lack of fusion,"inside, flat voids between tracks or layers",local,"too little energy, hatch too wide",cuts fatigue life; starts cracks,AB,02_mt slide 23
+D2,Keyhole pores,"inside, round pores at melt-pool depth",local,"too much energy, slow scans, turn points",smaller harm than lack of fusion,AB,02_mt slide 23
+D3,"Rough surface, notches","surface, down-skins and inner channels",build,"layer steps, stuck powder",surface notches start fatigue cracks,AB,"02_mt slides 20, 23"
+D4,"Distortion, out of tolerance",whole part,build,residual stress; cut from the plate too early,part does not fit; cracks at supports,AB,02_mt slide 24
+D5,Crack at a support,surface-breaking crack,local,residual stress at supports,crack grows in service,AB,02_mt slide 24
+D6,Powder trapped in a channel,closed cavity or long thin channel,local,"no escape hole, poor cleaning",blocked flow; loose particles in service,A,02_mt slide 24
+D7,Oxidised or over-reused powder,the material itself,lot,"too many reuse cycles, moisture, oxygen pick-up","brittle metal, oxide inclusions",AB,02_mt slide 24
+D8,Wrong or missed heat treatment,the material itself,build,furnace run wrong or skipped,low strength or ductility,AB,02_mt slide 21
+D9,Machine event in one layer,"a band at one height, in every part of the build",build,"recoater streak, laser or nozzle drop-out",a weak plane through the parts,AB,04_av slide 17 (melt-pool monitoring)
+D10,Poor bond to the worn part,interface between deposit and part,local,"dirty or oxidised surface, wrong energy",deposit peels or cracks off,B,04_rp slide 15

@@ -1,6 +1,6 @@
 ---
 title: "06_ae — Case B: Atelier Orion repairs with additive"
-subtitle: "Case text for groups 6–10 · read before the session"
+subtitle: "Case text for groups 6–10 · read before session 1"
 ---
 
 EXED Polytechnique — Additive Manufacturing — 06 Exercises, Andrei Constantinescu 2027
@@ -57,7 +57,16 @@ The repair deck (slide 29) shows three business models. Orion must choose one.
 
 **Records.** Every worn part is different: the repair digital chain is inspect, scan, plan, deposit and monitor, finish, verify — and record for traceability (repair deck, slide 15). Orion can record per build (no extra cost) or keep a **record per part** — part serial number, damage, machine, powder lot, parameters, monitoring data, inspection — for **€0.3 M**.
 
-## 7. What could happen
+## 7. Session 1: what can go wrong, and who checks it
+
+Before the business decision, the owners want to know what can go wrong on a repaired part and who will catch it. Peter has listed the defect types (lack of fusion between beads, pores, rough surfaces, distortion, surface cracks, bad powder, wrong heat treatment, a nozzle event during deposition, and the one that matters most in repair: **a deposit that does not bond to the worn part**); Jonas has quotes for the checks (3D scan, X-ray CT, penetrant, ultrasound, test bars, monitoring, powder tests, proof tests, cutting up one part in ten). The figures are on your student handout ("Session 1").
+
+- **Volumes per year:** functional housing repairs **300**; blade tips **1 500**; structural cold-spray repairs **100**.
+- **Inspection budget per part:** **€600** for a class B repair, **€160** for a class D repair.
+- **The department** that would run the repair cell: people **€600k per year**, equipment **€1.5 M**; whoever performs a repair may not release it.
+- Jonas wants to fit a camera that watches the melt pool or the heat of each deposit and to skip CT on most blades. Peter answers that the authority will want proof. Your group may propose this — or any other idea — on the open card; the authority desk will rule on it.
+
+## 8. What could happen
 
 The owners have agreed on three possibilities:
 
@@ -67,9 +76,9 @@ The owners have agreed on three possibilities:
 
 You will be ranked on all three: the **average value** and the **regret** (how far you fall behind the best choice in your worst future). And two gates apply whatever the money: no class A or B repair with an unresolved defect may stay in service; no repair may be released without a design approval holder, nothing may change machine or powder without new approval, and production may not decide a defect alone.
 
-## 8. What the owners want from you
+## 9. What the owners want from you
 
-A recommendation on the decision card, defended in a 4-minute pitch:
+A recommendation on the decision card, presented on 3–5 pre-formatted slides in 4 minutes (decision; what can go wrong and how you check; your AM department; optionally the defect and your own idea), then a report one week later:
 
 1. Which repair first: functional, blade tip, or structural cold spray?
 2. Who holds the design approval: Orion, the OEM under licence, or the OEM network?
@@ -78,4 +87,4 @@ A recommendation on the decision card, defended in a 4-minute pitch:
 5. Records per build or per part?
 6. And later in the session, a surprise you will have to handle.
 
-Plus a **forecast**: the month of the first approval and the value over 36 months if the plan holds. Use the figures in this text and on your participant sheet (they are the same); say which future each number belongs to. The best pitches will not promise the biggest prize — they will show the owners what they keep if things go wrong.
+Plus a **forecast**: the month of the first approval and the value over 36 months if the plan holds. Use the figures in this text and on your participant sheet (they are the same); say which future each number belongs to. The best presentations will not promise the biggest prize — they will show the owners what they keep if things go wrong.

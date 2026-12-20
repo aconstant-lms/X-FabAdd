@@ -1,0 +1,10 @@
+id,method,cost_per_part_eur,coverage,D1,D2,D3,D4,D5,D6,D7,D8,D9,D10,note
+M1,"Visual, weighing and 3D scan",40,all/sample,N,N,Y,Y,P,P,N,N,N,N,Weight above the CAD mass hints at trapped powder (02_mt slide 24).
+M2,X-ray CT,300,all/sample,Y,Y,P,Y,P,Y,N,N,Y,P,"Sees internal defects above its resolution, which falls as the part grows; rough surfaces blur near-surface pores."
+M3,Fluorescent penetrant,60,all/sample,N,N,P,N,Y,N,N,N,N,N,Surface-breaking defects only; a rough as-built surface gives false indications.
+M4,Ultrasound,80,all/sample,P,P,N,N,N,N,N,N,N,Y,"Hard on rough, complex AM shapes; good on a flat bond line of a repair."
+M5,"Test bars built with each build (tensile, chemistry)",75,build,N,N,N,N,N,N,Y,Y,P,N,"Shows the build and the material, not the part (bars are printed next to the parts)."
+M6,Melt-pool or layer monitoring on the machine,20,all,P,P,N,N,N,N,N,N,Y,N,Flags process anomalies layer by layer; alone it does not prove a part is sound. Cost = machine option spread over parts.
+M7,"Powder test per lot (flow, oxygen, size)",10,lot,N,N,N,N,N,N,Y,N,N,N,Catches a bad lot before it is used; says nothing about the build.
+M8,Proof load test,100,all/sample,P,N,N,N,P,N,N,N,N,N,Catches gross defects only; a small fatigue defect survives a proof load.
+M9,Cut up one part in ten (metallography),150,sample,P,P,N,N,N,N,N,Y,N,N,Destroys one part in ten; sees the material and the porosity of that part only.

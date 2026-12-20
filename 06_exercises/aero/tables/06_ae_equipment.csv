@@ -1,0 +1,7 @@
+id,equipment,capex_k_eur,if_not_bought
+E1,CT scanner in-house,900,outsource CT at 1.3 × the method cost; 5 days per batch
+E2,Heat-treatment furnace,300,outsource at EUR 40 per part; 1 week per run
+E3,"Powder lab (flow, oxygen analyser, sieves)",150,outsource powder tests at 2 × the method cost
+E4,Melt-pool or infrared monitoring on the machine,120,no M6; no own-idea monitoring
+E5,3D scanner and balance,60,outsource M1 at 2 × the method cost
+E6,Machining centre for finishing,400,outsource machining at EUR 120 per part

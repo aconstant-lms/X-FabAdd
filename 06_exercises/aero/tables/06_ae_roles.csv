@@ -1,0 +1,9 @@
+id,role,cost_k_eur_per_year,typical_tasks
+R1,AM process engineer,95,process and machine qualification; build preparation
+R2,Design-for-AM engineer,90,design for AM and for inspection
+R3,Machine operator and build technician,60,machine operation; build preparation
+R4,Materials and powder technician,65,powder control; heat treatment
+R5,Post-processing technician,60,heat treatment; machining and finishing
+R6,"Inspection specialist (NDT, CT)",75,inspection and NDT
+R7,Quality and airworthiness lead,115,release; review board; authority and customer
+R8,Data and traceability engineer,85,records and traceability

@@ -1,0 +1,13 @@
+id,task
+T1,Process and machine qualification
+T2,"Powder receipt, reuse and oxygen control"
+T3,Build preparation and parameters
+T4,Machine operation
+T5,Heat treatment
+T6,Machining and finishing
+T7,Inspection and NDT
+T8,Release of parts (independent of production)
+T9,Review board when a defect is found (with the design approval holder)
+T10,Records and traceability
+T11,Design for AM and for inspection
+T12,Contact with the authority and the customer
