@@ -33,7 +33,7 @@ the same `slides/`, `figures/` (+ `index.csv`), `tables/`:
 04_industries/
   aviation/   slides/04_am_aviation.pptx (+ _web.pdf, _deck/ source)  figures/04_av_*   tables/04_av_*
   repair/     slides/04_am_repair_figures_test.pptx      figures/          tables/
-  risk/       slides/04_risk_human_activities.pptx (+ PDF)  figures/       tables/
+  risk/       slides/04_rk_risk_human_activities.pptx (+ PDF)  figures/       tables/
   space/      slides/04_am_space.pptx                    figures/04_sp_*   tables/
   rail/       04_rl_db_workshop.md (+ PDF)               figures/04_rl_*   tables/04_rl_*
   exercise/   slides/04_ex_instructor_deck.pptx, 04_ex_pitch_template.pptx (group exercise; plan in 00_organisation/)

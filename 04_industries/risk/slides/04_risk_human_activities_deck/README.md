@@ -6,5 +6,4 @@ Source of the 30-slide deck (Claude Slides format, 1920×1080, aviation-deck sty
 - `slides/<id>.html`: one `<section>` per slide.
 - `assets.json`: maps each `/_blob/<id>` image reference to its file in `04_industries/risk/figures/`.
 
-Rendered copy: `../04_risk_human_activities.pdf` (current layout).
-`../04_risk_human_activities.pptx` is the earlier PowerPoint layout (20 slides); export the current deck to PowerPoint from the online version when needed.
+**Older copy (9 Nov 2026).** The reference is the PowerPoint `../04_rk_risk_human_activities.pptx` (+ PDF, same stem), renamed to the section code `rk` on 20 Dec 2026; this HTML source is no longer updated.

@@ -876,7 +876,7 @@ def cmd_restyle(a):
 
 
 def cmd_template(a):
-    src = Path(a.source).resolve() if a.source else REPO / "04_industries/risk/slides/04_risk_human_activities.pptx"
+    src = Path(a.source).resolve() if a.source else REPO / "04_industries/risk/slides/04_rk_risk_human_activities.pptx"
     TEMPLATE.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(src, TEMPLATE)
     prs = Presentation(TEMPLATE)
