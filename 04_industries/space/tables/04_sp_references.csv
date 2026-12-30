@@ -1,38 +1,42 @@
-topic,reference,url,used_for
-The global map,"newspace.im: small launcher database and map (222 launchers, 31 Jul 2026)",https://www.newspace.im/launchers,geomap; cost per kg
-The global map,"Rocket Lab: Form 10-K FY2025",https://www.sec.gov/Archives/edgar/data/1819994/000181999426000013/rklb-20251231.htm,USA; failures; thrust
-The global map,"Rocket Lab: Neutron development update, 14 Oct 2026",https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-provides-update-neutron-development-and-adjusts,USA
-The global map,"Relativity Space: Terran R milestones, Mar 2025",https://www.relativityspace.com/press-release/2025/3/7/rycbar123,USA; processes
-The global map,"IEEE Spectrum: Canada's launch push",https://spectrum.ieee.org/canadian-rockets,Canada
-The global map,"SpaceNews: Isar Aerospace reaches orbit on second Spectrum launch, Sep 2026",https://spacenews.com/isar-aerospace-reaches-orbit-on-second-spectrum-launch/,Europe
-The global map,"Space Intel Report: ESA Launcher Challenge awards",https://www.kratosspace.com/?p=12486,Europe
-The global map,"NASASpaceflight: Orbex collapse, Feb 2026",https://www.nasaspaceflight.com/2026/02/orbex-collapse-progress-uk-domestic-capability/,Europe
-The global map,"TASS: NK-3 engine for the Voronezh rocket, Apr 2026",https://tass.com/science/2114377/amp,Russia
-The global map,"CislunarSpace: China 2026 commercial launch outlook",https://cislunarspace.cn/en/space-news/2026/04/2026-04-24-commercial-space-mass-production/,China
-The global map,"Wikipedia: Zhuque-3 flight history",https://en.wikipedia.org/wiki/Zhuque-3,China
-The global map,"3D Printing Industry: Vikram-1 reaches orbit on India's first fully 3D-printed engine",https://3dprintingindustry.com/news/skyroots-vikram-1-reaches-orbit-on-indias-first-fully-3d-printed-rocket-engine-253353/,India
-The global map,"Space Odyssey Hub: Skyroot vs Agnikul",https://spaceodysseyhub.com/articles/india-private-launch-race-skyroot-vs-agnikul,India
-The global map,"KeepTrack: Pakistan's satellites, Oct 2026",https://keeptrack.space/deep-dive/pakistans-satellites,Pakistan and challengers
-The global map,"National Defence: Launch the North, Mar 2026",,Canada (url to check)
-The global map,"Frontier India: RD-191MR and NK-3",,Russia (url to check)
-The global map,"Mercado: MaiaSpace debut moves to 2027",,Europe (url to check)
-What printing buys,"CSIS Aerospace Security: Space launch to low Earth orbit, how much does it cost?",https://aerospace.csis.org/data/space-launch-to-low-earth-orbit-how-much-does-it-cost/,cost per kg
-What printing buys,"NASA NTRS 20170009844: US orbital launch failures 1980-2015",https://ntrs.nasa.gov/citations/20170009844,anatomy; failures
-What printing buys,"Wikipedia: SpaceX Raptor",https://en.wikipedia.org/wiki/SpaceX_Raptor,Raptor; thrust; engine charts; Raptor scheme
-What printing buys,"Wikipedia: Comparison of orbital rocket engines",https://en.wikipedia.org/wiki/Comparison_of_orbital_rocket_engines,thrust; engine charts
-What printing buys,"Wikipedia: Prometheus (rocket engine)",https://en.wikipedia.org/wiki/Prometheus_(rocket_engine),engine bets; engine charts
-What printing buys,"Space.com: SpaceX taking 3D printing to the final frontier, Aug 2014",https://www.space.com/26899-spacex-3d-printing-rocket-engines.html,Raptor timeline; materials
-What printing buys,"3Dnatives: SpaceX optimizes Raptor 3 with DfAM and 3D printing, Aug 2024",https://www.3dnatives.com/en/spacex-optimizes-raptor-3-dfam-3d-printing-120820244/,Raptor timeline
-What printing buys,"Ursa Major: $32.9M contract for 16 Hadley engines, Jun 2025",https://ursamajor.com/media/press-release/ursa-major-awarded-usd32-9m-contract-to-deliver-16-upgraded-hadley-engines/,engine charts (Hadley unit cost)
-What printing buys,"NASA MSFC: Introduction to AM for propulsion, AIAA SciTech 2025",https://ntrs.nasa.gov/api/citations/20240016423/downloads/AIAA%20Scitech%20-%20Intro%20to%20AM_Jan_2025.pdf,printing buys; processes; limits
-What printing buys,"New Space Economy: SpaceX rideshare pricing, Feb 2026",,cost per kg (url to check)
-What printing buys,"New Space Economy: medium-lift development schedules, Feb 2026",,development time (url to check)
-What printing buys,"Payload Research: rocket development costs",,development money (url to check)
-What printing buys,"Spaceflight Now; Gunter's Space Page; Behind the Black: early-flight failures",,failures (url to check)
-Building and de-risking,"Velo3D: GRCop-42 material data sheet",https://velo3d.com/wp-content/uploads/2024/04/Velo3D-GRCop-42-Material-Datasheet.pdf,materials; AM geometry; equipment; loads
-Building and de-risking,"NASA NTRS 20170012456: MSFC-STD-3716 overview",https://ntrs.nasa.gov/citations/20170012456,test pyramid; defects
-Building and de-risking,"New Space Economy: Isar Aerospace, Aquila test campaign (124+ hot fires)",https://newspaceeconomy.ca/2025/07/11/isar-aerospace-engineering-europes-independent-path-to-orbit/,test pyramid; design chain
-Building and de-risking,"NASA NTRS 19850018554: cyclic creep and low-cycle fatigue of chamber liners",https://ntrs.nasa.gov/citations/19850018554,failure scenarios
-Building and de-risking,"arXiv 2311.07046: review of fatigue of additively manufactured Ti-6Al-4V",https://arxiv.org/abs/2311.07046,defects
-Building and de-risking,"Materials & Design (2021): IN718 internal channels, 0.5-1 mm, droplet shape",,AM geometry (url to check)
-Building and de-risking,"Everyday Astronaut: SX500 for hot oxygen-rich gas",,materials (url to check)
+topic,author,title,publisher,date,url,used_for,status
+The global map,Erik Kulu,Small launchers database and map (222 launchers),newspace.im,31 Jul 2026,https://www.newspace.im/launchers,map; cost per kg,ok
+The global map,Rocket Lab USA,"Annual report on Form 10-K, fiscal year 2025",US SEC (EDGAR),2026,https://www.sec.gov/Archives/edgar/data/1819994/000181999426000013/rklb-20251231.htm,USA; failures; thrust,ok
+The global map,Rocket Lab,Rocket Lab provides update on Neutron development,Rocket Lab investor news release,14 Oct 2026,https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-provides-update-neutron-development-and-adjusts,USA; development money,ok
+The global map,Relativity Space,Terran R milestones (press release),relativityspace.com,7 Mar 2025,https://www.relativityspace.com/press-release/2025/3/7/rycbar123,USA; processes,title to check
+The global map,IEEE Spectrum,"Canada's launch push: Canada Rocket Company, NordSpace, Reaction Dynamics",IEEE Spectrum,2026,https://spectrum.ieee.org/canadian-rockets,Canada,title to check
+The global map,National Defence Canada,Minister McGuinty announces strategic investments in sovereign space launch (Launch the North),Government of Canada news release,16 Mar 2026,https://www.canada.ca/en/department-national-defence/news/2026/03/minister-mcguinty-announces-strategic-investments-in-sovereign-space-launch.html,Canada,ok
+The global map,SpaceNews,Isar Aerospace reaches orbit on second Spectrum launch,SpaceNews,Sep 2026,https://spacenews.com/isar-aerospace-reaches-orbit-on-second-spectrum-launch/,Europe,ok
+The global map,Space Intel Report,ESA European Launcher Challenge awards,Space Intel Report (Kratos),2026,https://www.kratosspace.com/?p=12486,Europe,title to check
+The global map,NASASpaceflight,Orbex collapse and the UK domestic launch capability,NASASpaceflight.com,Feb 2026,https://www.nasaspaceflight.com/2026/02/orbex-collapse-progress-uk-domestic-capability/,Europe; development money,ok
+The global map,European Spaceflight,MaiaSpace ditches suborbital test flight plans (first orbital attempt 2H 2027),European Spaceflight,2026,https://europeanspaceflight.com/maiaspace-ditches-suborbital-test-flight-plans/,Europe,ok
+The global map,Mercado,MaiaSpace elimina el vuelo suborbital y debutará con un intento orbital en 2027,Mercado (Economía del espacio),2026,https://mercado.com.ar/economia-del-espacio/maiaspace-elimina-el-vuelo-suborbital-y-debutara-con-un-intento-orbital-en-2027,Europe,ok
+The global map,TASS,NK-3 engine for the Voronezh ultralight rocket,TASS,Apr 2026,https://tass.com/science/2114377/amp,Russia,ok
+The global map,Frontier India,Russia just showed its new NK-3 rocket engine: what comes next?,Frontier India,2026,https://frontierindia.com/russia-just-showed-its-new-nk-3-rocket-engine-what-comes-next/,Russia,ok
+The global map,Frontier India,Russia fires 3D-printed 200-ton rocket engine: RD-191MR could slash costs by 40%,Frontier India,2026,https://frontierindia.com/russia-fires-3d-printed-200-ton-rocket-engine-rd-191mr-could-slash-costs-by-40/,Russia (company claim),ok
+The global map,CislunarSpace,Commercial space mass production: China's 2026 launch outlook,CislunarSpace,24 Apr 2026,https://cislunarspace.cn/en/space-news/2026/04/2026-04-24-commercial-space-mass-production/,China,title to check
+The global map,Wikipedia,Zhuque-3 (flight history),Wikipedia,accessed Oct 2026,https://en.wikipedia.org/wiki/Zhuque-3,China,ok
+The global map,3D Printing Industry,Skyroot's Vikram-1 reaches orbit on India's first fully 3D-printed rocket engine,3D Printing Industry,Jul 2026,https://3dprintingindustry.com/news/skyroots-vikram-1-reaches-orbit-on-indias-first-fully-3d-printed-rocket-engine-253353/,India,ok
+The global map,Space Odyssey Hub,India's private launch race: Skyroot vs Agnikul,Space Odyssey Hub,2026,https://spaceodysseyhub.com/articles/india-private-launch-race-skyroot-vs-agnikul,India,ok
+The global map,KeepTrack,Pakistan's satellites (deep dive),KeepTrack,Oct 2026,https://keeptrack.space/deep-dive/pakistans-satellites,Pakistan and challengers,ok
+What printing buys,T. G. Roberts,Space launch to low Earth orbit: how much does it cost?,CSIS Aerospace Security Project,updated 1 Sep 2022,https://aerospace.csis.org/data/space-launch-to-low-earth-orbit-how-much-does-it-cost/,cost per kg,ok
+What printing buys,New Space Economy,"SpaceX rideshare pricing as of February 2026: what it costs, what's included and how buyers budget a mission",New Space Economy,27 Feb 2026,https://newspaceeconomy.ca/2026/02/27/spacex-rideshare-pricing-as-of-february-2026-what-it-costs-whats-included-and-how-buyers-budget-a-mission/,cost per kg (rideshare line),ok
+What printing buys,NASA,"Orbital launch vehicle failures, US launches 1980-2015 (NTRS 20170009844)",NASA Technical Reports Server,2017,https://ntrs.nasa.gov/citations/20170009844,anatomy; failures,title to check
+What printing buys,Spaceflight Now,Radar-imaging satellite lost as Rocket Lab Electron rocket suffers launch failure,Spaceflight Now,19 Sep 2023,https://spaceflightnow.com/2023/09/19/radar-imaging-satellite-lost-as-rocket-lab-electron-rocket-suffers-launch-failure/,failures,ok
+What printing buys,Gunter's Space Page; Behind the Black,"Launch records of Astra, Firefly and Spectrum flight 1",gunter-space-page.de; behindtheblack.com,2025-26,,failures,url to check
+What printing buys,Wikipedia,SpaceX Raptor,Wikipedia,accessed Oct 2026,https://en.wikipedia.org/wiki/SpaceX_Raptor,Raptor; timeline; thrust; engine charts; scheme,ok
+What printing buys,Wikipedia,Comparison of orbital rocket engines,Wikipedia,accessed Oct 2026,https://en.wikipedia.org/wiki/Comparison_of_orbital_rocket_engines,thrust; engine charts,ok
+What printing buys,Wikipedia,Prometheus (rocket engine),Wikipedia,accessed Oct 2026,https://en.wikipedia.org/wiki/Prometheus_(rocket_engine),engine bets; engine charts,ok
+What printing buys,E. Howell,SpaceX taking 3D printing to the final frontier,Space.com,Aug 2014,https://www.space.com/26899-spacex-3d-printing-rocket-engines.html,"timeline (SuperDraco, Merlin valve)",ok
+What printing buys,NextBigFuture,"SpaceX will use superalloys for Raptor engines (SX300, SX500; E. Musk posts)",NextBigFuture,Jun 2018,https://www.nextbigfuture.com/2018/06/spacex-will-use-superalloys-for-raptor-engines.html,timeline (in-house superalloys); materials,ok
+What printing buys,Madeleine P.,SpaceX optimizes Raptor 3 engine with the help of DfAM and 3D printing,3Dnatives,12 Aug 2024,https://www.3dnatives.com/en/spacex-optimizes-raptor-3-dfam-3d-printing-120820244/,timeline (Raptor 3),ok
+What printing buys,New Space Economy,The history of medium-lift launch vehicle development schedules,New Space Economy,27 Feb 2026,https://newspaceeconomy.ca/2026/02/27/the-history-of-medium-lift-launch-vehicle-development-schedules/,development time,ok
+What printing buys,Payload Research,Rocket development costs by vehicle,Payload,2024,https://payloadspace.com/rocket-development-costs-by-vehicle-payload-research/,development money,date to check
+What printing buys,Ursa Major,Ursa Major awarded $32.9M contract to deliver 16 upgraded Hadley engines,Ursa Major press release,16 Jun 2025,https://ursamajor.com/media/press-release/ursa-major-awarded-usd32-9m-contract-to-deliver-16-upgraded-hadley-engines/,engine charts (Hadley unit cost),ok
+What printing buys,P. R. Gradl (NASA MSFC),Introduction to additive manufacturing for propulsion systems,"AIAA SciTech short course, NASA NTRS 20240016423",Jan 2025,https://ntrs.nasa.gov/api/citations/20240016423/downloads/AIAA%20Scitech%20-%20Intro%20to%20AM_Jan_2025.pdf,printing buys; processes; limits,title to check
+Building and de-risking,Velo3D,GRCop-42 material data sheet,Velo3D,2024,https://velo3d.com/wp-content/uploads/2024/04/Velo3D-GRCop-42-Material-Datasheet.pdf,materials; AM geometry; equipment; loads,ok
+Building and de-risking,"G. Kasperovich, R. Becker, K. Artzt, P. Barriobero-Vila, G. Requena, J. Haubrich","The effect of build direction and geometric optimization in LPBF of Inconel 718 structures with internal channels. Materials & Design 207, 109858",Elsevier,2021,https://doi.org/10.1016/j.matdes.2021.109858,"AM geometry (0.5-1 mm channels, droplet shape)",ok
+Building and de-risking,NASA Marshall Space Flight Center,MSFC-STD-3716: standard for additively manufactured spaceflight hardware by laser powder bed fusion in metals,NASA Technical Standards,approved 18 Oct 2017,https://standards.nasa.gov/standard/msfc/msfc-std-3716,test pyramid; defects,ok
+Building and de-risking,NASA,Overview of MSFC-STD-3716 (NTRS 20170012456),NASA Technical Reports Server,2017,https://ntrs.nasa.gov/citations/20170012456,test pyramid; defects,title to check
+Building and de-risking,New Space Economy,"Isar Aerospace: engineering Europe's independent path to orbit (Aquila, 124+ hot fires)",New Space Economy,11 Jul 2025,https://newspaceeconomy.ca/2025/07/11/isar-aerospace-engineering-europes-independent-path-to-orbit/,test pyramid; design chain,ok
+Building and de-risking,NASA,Cyclic creep and low-cycle fatigue of rocket chamber liners (NTRS 19850018554),NASA Technical Reports Server,1985,https://ntrs.nasa.gov/citations/19850018554,failure scenarios; reliability,title to check
+Building and de-risking,arXiv,Review of the fatigue of additively manufactured Ti-6Al-4V (arXiv 2311.07046),arXiv,Nov 2023,https://arxiv.org/abs/2311.07046,defects,title to check
