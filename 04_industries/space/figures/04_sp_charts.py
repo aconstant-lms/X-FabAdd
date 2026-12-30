@@ -137,7 +137,7 @@ def thrust():
 def devtime():
     R = rows("04_sp_devtime.csv")
     fig = plt.figure(figsize=(11.9, 3.55))
-    ax = fig.add_axes([0.2, 0.03, 0.66, 0.85])
+    ax = fig.add_axes([0.23, 0.03, 0.63, 0.85])
     ax.set_xlim(2000, 2028); ax.set_xticks(range(2000, 2030, 5)); ax.xaxis.tick_top(); tidy(ax, "x")
     n = len(R); ax.set_ylim(n - 0.4, -0.6)
     ax.set_yticks(range(n)); ax.set_yticklabels([f"{r['engine']} · {r['company']}" for r in R], color=INK)

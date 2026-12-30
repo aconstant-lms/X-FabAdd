@@ -26,7 +26,7 @@ def draw(sc, flow, ang, burn, phase):
     ex, rex = E.chamber(sc, *P(0, 0)[:2], 9)
     HOT.draw(sc, flow, phase, spacing=2.4)
     E.rotor(sc, *P(0, 14.4), 2.0, 1.8, "z", ang, body=E.RIGHT, blades=8)   # turbine
-    E.solid(sc, [E.ring(P(0, 19.4), 1.4), E.ring(P(0, 22.0), 1.4)])          # preburner
+    E.burner(sc, P(0, 20.7), 1.4, 2.6)          # preburner
     E.plume(sc, ex, rex, burn, phase)
 
 if __name__ == "__main__":

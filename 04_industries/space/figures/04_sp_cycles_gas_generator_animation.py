@@ -25,7 +25,7 @@ def draw(sc, flow, ang, burn, phase):
     E.rotor(sc, *P(-13, 14), 2.4, 3.0, "z", ang)
     E.rotor(sc, *P(13, 14), 2.4, 3.0, "z", ang)
     E.rotor(sc, *P(0, 14), 2.0, 1.8, "z", ang, body=E.RIGHT, blades=8)     # turbine
-    E.solid(sc, [E.ring(P(0, 18.6), 1.2), E.ring(P(0, 21.0), 1.2)])          # gas generator
+    E.burner(sc, P(0, 19.8), 1.2, 2.4)          # gas generator
     ex, rex = E.chamber(sc, *P(0, 0)[:2], 9)
     E.plume(sc, ex, rex, burn, phase)
     E.plume(sc, P(5.5, 2), 0.7, burn, phase, length=5)

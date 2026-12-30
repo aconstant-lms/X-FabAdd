@@ -31,8 +31,8 @@ def draw(sc, flow, ang, burn, phase):
     E.rotor(sc, *P(20, 14), 2.3, 3.0, "z", -ang)
     E.rotor(sc, *P(-9, 14), 1.9, 1.8, "z", ang, body=E.RIGHT, blades=8)
     E.rotor(sc, *P(9, 14), 1.9, 1.8, "z", -ang, body=E.RIGHT, blades=8)
-    E.solid(sc, [E.ring(P(-9, 21.4), 1.3), E.ring(P(-9, 24.2), 1.3)])               # ox-rich preburner
-    E.solid(sc, [E.ring(P(9, 21.4), 1.3), E.ring(P(9, 24.2), 1.3)])                 # fuel-rich preburner
+    E.burner(sc, P(-9, 22.8), 1.3, 2.8)               # ox-rich preburner
+    E.burner(sc, P(9, 22.8), 1.3, 2.8)                 # fuel-rich preburner
     ex, rex = E.chamber(sc, *P(0, 0)[:2], 9)
     import math
     front = [A(ex, (rex * math.cos(t), rex * math.sin(t), 0.3)) for t in [math.pi * (-0.25 + i / 24) for i in range(25)]]

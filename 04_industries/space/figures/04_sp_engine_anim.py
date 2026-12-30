@@ -16,6 +16,22 @@ DARK = (0.30, 0.30, 0.30)
 GAS = (0.62, 0.62, 0.62)
 
 
+def hx(s):
+    return tuple(int(s[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+
+# colour code of the cycle slide (course convention): oxidiser pale cyan, fuel orange (feedstock), hot gas heat orange,
+# pump white, turbine light grey, battery / current blue, chamber and nozzle slate (part)
+OX, OX_D, OX_T = hx("BFE3EF"), hx("3F8FAE"), hx("DDF0F6")
+FU, FU_D, FU_T = hx("F2A65A"), hx("B5651D"), hx("F7C899")
+HOT, HOT_D, HOT_P = hx("E76F2E"), hx("B4501C"), hx("FBE0CF")
+WHITE = (0.995, 0.995, 0.995)              # pure white is transparent in the GIF
+TURB, TOOL_D = hx("D5D9DD"), hx("4A5259")
+ELEC, ELEC_P = hx("1E78D6"), hx("E8F1FB")
+SLATE, SLATE_L, SLATE_D = hx("A9B7C6"), hx("7F93A8"), hx("36475A")
+HE, HE_T = hx("D9DDE1"), hx("EEF0F2")
+
+
 # ------------------------------------------------------------------ geometry helpers
 def P(h, z, d=0.0):
     """scene point from screen-horizontal position h, height z and depth d (into the picture)"""
@@ -63,12 +79,18 @@ def fill2d(sc, pts, fill, stroke=INK, lw=1.1):
     c.stroke()
 
 
-def solid(sc, rings, body=LEFT, cap=TOP, cap_ring=-1):
+def solid(sc, rings, body=LEFT, cap=TOP, cap_ring=-1, edge=INK):
     """Convex solid through the given 3D rings; the cap ring (default: last) is drawn as a face."""
     pts = [sc.p(*q) for rg in rings for q in rg]
-    fill2d(sc, hull(pts), body)
+    fill2d(sc, hull(pts), body, edge)
     if cap is not None:
-        fill2d(sc, [sc.p(*q) for q in rings[cap_ring]], cap)
+        fill2d(sc, [sc.p(*q) for q in rings[cap_ring]], cap, edge)
+
+
+def burner(sc, c, r, h):
+    """gas generator or preburner: small vertical can in the hot-gas colour"""
+    x, y, z = c
+    solid(sc, [ring((x, y, z - h / 2), r), ring((x, y, z + h / 2), r)], body=HOT, cap=hx("F19A6A"), edge=HOT_D)
 
 
 def spokes(sc, c, r, axis, ang, k=4, lw=1.3):
@@ -82,8 +104,12 @@ def spokes(sc, c, r, axis, ang, k=4, lw=1.3):
 
 # ------------------------------------------------------------------ parts
 def tank(sc, x, y, z0, z1, r, label_mark=None):
-    """vertical propellant tank with domed look (cylinder + cap)"""
-    solid(sc, [ring((x, y, z0), r), ring((x, y, z1), r)])
+    """vertical propellant tank (cylinder + cap), coloured by its propellant"""
+    body, cap, edge = (OX, OX_T, OX_D) if label_mark == "ox" else (FU, FU_T, FU_D) if label_mark == "fuel" else (LEFT, TOP, INK)
+    pts = [sc.p(*q) for rg in (ring((x, y, z0), r), ring((x, y, z1), r)) for q in rg]
+    fill2d(sc, hull(pts), body, edge)
+    fill2d(sc, [sc.p(*q) for q in ring((x, y, z1), r)], cap, edge)
+    return
     if label_mark == "ox":       # small marker on the cap, as on the lines
         u, v = sc.p(x + 0.45 * r, y + 0.45 * r, z1)
         sc.c.arc(u, v, 4, 0, 2 * math.pi); sc.c.set_source_rgb(1, 1, 1); sc.c.fill_preserve()
@@ -97,12 +123,12 @@ def sphere(sc, x, y, z, r):
     u, v = sc.p(x, y, z)
     c = sc.c
     c.arc(u, v, r * sc.s, 0, 2 * math.pi)
-    c.set_source_rgb(*TOP); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(1.1); c.stroke()
+    c.set_source_rgb(*HE); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(1.1); c.stroke()
     c.arc(u - 0.35 * r * sc.s, v - 0.35 * r * sc.s, 0.18 * r * sc.s, 0, 2 * math.pi)
-    c.set_source_rgb(1, 1, 1); c.fill()
+    c.set_source_rgb(*WHITE); c.fill()
 
 
-def rotor(sc, x, y, z, r, length, axis, ang, body=LEFT, blades=4):
+def rotor(sc, x, y, z, r, length, axis, ang, body=None, blades=4):
     """pump or turbine: short cylinder on an axis, spokes turning on the visible face"""
     if axis == "x":
         a, b = (x - length / 2, y, z), (x + length / 2, y, z)
@@ -110,7 +136,9 @@ def rotor(sc, x, y, z, r, length, axis, ang, body=LEFT, blades=4):
         a, b = (x, y, z - length / 2), (x, y, z + length / 2)
     else:
         a, b = (x, y - length / 2, z), (x, y + length / 2, z)
-    solid(sc, [ring(a, r, axis), ring(b, r, axis)], body=body)
+    turbine = body is not None
+    solid(sc, [ring(a, r, axis), ring(b, r, axis)], body=TURB if turbine else WHITE, cap=hx("E6E9EC") if turbine else WHITE,
+          edge=TOOL_D)
     spokes(sc, b, 0.8 * r, axis, ang, blades)
 
 
@@ -118,11 +146,11 @@ def add(a, b):
     return tuple(p + q for p, q in zip(a, b))
 
 
-def box(sc, x, y, z, dx, dy, dz, cols=(TOP, LEFT, RIGHT)):
+def box(sc, x, y, z, dx, dy, dz, cols=(ELEC_P, hx("C9DDF5"), hx("A9C8EE"))):
     sc.box(x - dx, y - dy, z - dz, x + dx, y + dy, z + dz, cols)
 
 
-def revolved(sc, x, y, prof, body=PART_L, cap=PART_TOP):
+def revolved(sc, x, y, prof, body=SLATE_L, cap=SLATE):
     """vertical solid of revolution from a profile [(z, r), ...] listed top to bottom; outline from the silhouette"""
     k = 1.2247 * sc.s                       # screen half width per unit radius
     cu, _ = sc.p(x, y, 0)
@@ -135,9 +163,9 @@ def revolved(sc, x, y, prof, body=PART_L, cap=PART_TOP):
     front_b.sort(key=lambda q: q[0])
     top = [sc.p(*q) for q in ring((x, y, zt), rt, n=64)]
     front_t = sorted([q for q in top if q[1] >= sc.p(x, y, zt)[1]], key=lambda q: -q[0])
-    fill2d(sc, left + front_b + right + front_t, body)
+    fill2d(sc, left + front_b + right + front_t, body, SLATE_D)
     if cap is not None:
-        fill2d(sc, top, cap)
+        fill2d(sc, top, cap, SLATE_D)
 
 
 def chamber(sc, x, y, ztop, scale=1.0):
@@ -147,7 +175,7 @@ def chamber(sc, x, y, ztop, scale=1.0):
     prof = [(ztop, 2.6 * s), (ztop - 4.6 * s, 2.6 * s), (ztop - 6.2 * s, 1.6 * s), (ztop - 7.2 * s, 1.3 * s),
             (ztop - 8.4 * s, 1.8 * s), (ztop - 10.5 * s, 2.8 * s), (ztop - 13 * s, 3.8 * s), (ztop - 15 * s, 4.4 * s)]
     revolved(sc, x, y, prof)
-    solid(sc, [ring((x, y, ztop), 3.0 * s), ring((x, y, ztop + 0.9 * s), 3.0 * s)], body=LEFT, cap=TOP)  # injector head
+    solid(sc, [ring((x, y, ztop), 3.0 * s), ring((x, y, ztop + 0.9 * s), 3.0 * s)], body=SLATE, cap=hx("CBD4DE"), edge=SLATE_D)  # injector head
     return (x, y, ztop - 15 * s), 4.4 * s
 
 
@@ -164,8 +192,8 @@ def plume(sc, exit_c, r_exit, strength, phase, length=12.0):
     c.curve_to(u - 1.15 * w, v + 0.35 * L, u - 0.6 * w, v + 0.8 * L, u, v + L)
     c.curve_to(u + 0.6 * w, v + 0.8 * L, u + 1.15 * w, v + 0.35 * L, u + w, v)
     c.close_path()
-    c.set_source_rgb(1, 1, 1); c.fill_preserve()
-    c.set_source_rgb(*GAS); c.set_line_width(1.3); c.stroke()
+    c.set_source_rgb(*HOT_P); c.fill_preserve()
+    c.set_source_rgb(*HOT); c.set_line_width(1.3); c.stroke()
     # shock diamonds
     n = 3
     for i in range(n):
@@ -173,7 +201,7 @@ def plume(sc, exit_c, r_exit, strength, phase, length=12.0):
         h = 0.11 * L
         ww = w * (0.55 - 0.1 * i)
         c.move_to(u, y0); c.line_to(u - ww, y0 + h); c.line_to(u, y0 + 2 * h); c.line_to(u + ww, y0 + h); c.close_path()
-        c.set_source_rgb(*GAS); c.set_line_width(1.0); c.stroke()
+        c.set_source_rgb(*HOT); c.set_line_width(1.0); c.stroke()
     # a few flicker strokes at the edges
     for i in range(5):
         t = (phase * 0.35 + i / 5) % 1
@@ -181,7 +209,7 @@ def plume(sc, exit_c, r_exit, strength, phase, length=12.0):
         side = -1 if i % 2 else 1
         xx = u + side * w * (1.05 - 0.9 * t)
         c.move_to(xx, yy); c.line_to(xx + side * 6, yy + 7)
-        c.set_source_rgb(*GAS); c.set_line_width(1.0); c.stroke()
+        c.set_source_rgb(*HOT); c.set_line_width(1.0); c.stroke()
 
 
 # ------------------------------------------------------------------ lines with moving markers
@@ -192,7 +220,9 @@ class Line:
     def draw(self, sc, flow, phase, spacing=3.2):
         c = sc.c
         P = [sc.p(*q) for q in self.pts]
-        for col, w in ((INK, self.lw + 2.2), ((1, 1, 1) if self.kind != "gas" else (0.93, 0.93, 0.93), self.lw)) if self.pipe else ():
+        outer, inner = {"ox": (OX_D, OX), "fuel": (FU_D, FU), "gas": (HOT_D, hx("F5B48E")), "he": (hx("8C949C"), HE_T),
+                        "elec": (ELEC, ELEC_P)}[self.kind]
+        for col, w in ((outer, self.lw + 2.2), (inner, self.lw)) if self.pipe else ():
             c.move_to(*P[0])
             for q in P[1:]:
                 c.line_to(*q)
@@ -219,19 +249,43 @@ class Line:
     def marker(self, c, u, v, a, b):
         k = self.kind
         if k == "ox":
-            c.arc(u, v, 2.0, 0, 2 * math.pi); c.set_source_rgb(1, 1, 1); c.fill_preserve()
-            c.set_source_rgb(*INK); c.set_line_width(1.0); c.stroke()
+            c.arc(u, v, 2.0, 0, 2 * math.pi); c.set_source_rgb(*WHITE); c.fill_preserve()
+            c.set_source_rgb(*OX_D); c.set_line_width(1.2); c.stroke()
         elif k == "fuel":
-            c.arc(u, v, 2.1, 0, 2 * math.pi); c.set_source_rgb(*DARK); c.fill()
+            c.arc(u, v, 2.1, 0, 2 * math.pi); c.set_source_rgb(*FU_D); c.fill()
         elif k == "he":
             c.arc(u, v, 1.1, 0, 2 * math.pi); c.set_source_rgb(0.55, 0.55, 0.55); c.fill()
         elif k == "elec":
-            c.arc(u, v, 1.2, 0, 2 * math.pi); c.set_source_rgb(0.15, 0.15, 0.15); c.fill()
+            c.arc(u, v, 1.3, 0, 2 * math.pi); c.set_source_rgb(*ELEC); c.fill()
         else:  # gas: short dash along the line
             L = math.dist(a, b) or 1
             dx, dy = (b[0] - a[0]) / L * 2.6, (b[1] - a[1]) / L * 2.6
             c.move_to(u - dx, v - dy); c.line_to(u + dx, v + dy)
-            c.set_source_rgb(0.45, 0.45, 0.45); c.set_line_width(1.6); c.stroke()
+            c.set_source_rgb(*HOT_D); c.set_line_width(1.6); c.stroke()
+
+
+# ------------------------------------------------------------------ colour GIF
+def save_colour_gif(frames, path, ms=40):
+    """one adaptive palette for all frames; pure white becomes transparent"""
+    from PIL import Image
+    w, h = frames[0].size
+    pick = frames[:: max(1, len(frames) // 8)]
+    sheet = Image.new("RGB", (w, h * len(pick)), (255, 255, 255))
+    for i, im in enumerate(pick):
+        sheet.paste(im.convert("RGB"), (0, i * h))
+    pal_img = sheet.quantize(colors=255, method=Image.Quantize.MEDIANCUT)
+    pal = pal_img.getpalette()[: 255 * 3] + [255, 255, 255]
+    ref = Image.new("P", (1, 1)); ref.putpalette(pal)
+    out = []
+    for im in frames:
+        rgb = im.convert("RGB")
+        q = rgb.quantize(palette=ref, dither=Image.Dither.NONE)
+        mask = Image.eval(rgb.convert("L"), lambda v: 255 if v == 255 else 0)   # exact white only (approx.)
+        white = [(r, g, b) == (255, 255, 255) for r, g, b in rgb.getdata()]
+        data = [255 if wt else min(p, 254) for p, wt in zip(q.getdata(), white)]
+        q.putdata(data)
+        out.append(q)
+    out[0].save(path, save_all=True, append_images=out[1:], duration=ms, loop=0, transparency=255, disposal=2, optimize=False)
 
 
 # ------------------------------------------------------------------ timeline
@@ -258,7 +312,7 @@ def run(draw, out, n_idle=8, n_start=22, n_steady=60, ms=40, ox=350, oy=150, s=6
         frames.append(sc.image().crop((crop[0], 0, crop[1], 438)))
     start = n_idle + n_start
     frames = frames[start:] + frames[:start]      # open on the running engine (first frame = still in PDF exports)
-    save_gif(frames, str(out), ms=ms)
+    save_colour_gif(frames, str(out), ms=ms)
     if stills:
         frames[0].save(stills)
     return len(frames)
