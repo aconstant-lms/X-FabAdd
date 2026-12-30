@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-label="Thrust range per engine type on a log scale from 1 kilonewton to 20 meganewtons, with example engines; dashed lines mark 0.16 and 0.53 meganewtons, the liftoff thrust needed for 300 kilogram and 1 tonne payloads" height="512" viewbox="0 0 880 512" width="880" xmlns="http://www.w3.org/2000/svg">
+<line stroke="#ddd6c6" stroke-width="2" x1="10" x2="10" y1="0" y2="512"></line><line stroke="#ddd6c6" stroke-width="2" x1="210" x2="210" y1="0" y2="512"></line><line stroke="#ddd6c6" stroke-width="2" x1="410" x2="410" y1="0" y2="512"></line><line stroke="#ddd6c6" stroke-width="2" x1="610" x2="610" y1="0" y2="512"></line><line stroke="#ddd6c6" stroke-width="2" x1="810" x2="810" y1="0" y2="512"></line>
+<rect fill="#E8643A" height="28" opacity="0.85" rx="14" width="400" x="10" y="18"></rect>
+<rect fill="#E8643A" height="28" opacity="0.85" rx="14" width="200" x="150" y="82"></rect>
+<rect fill="#8A8F98" height="28" rx="14" width="495" x="10" y="146"></rect>
+<rect fill="#8A8F98" height="28" rx="14" width="841" x="10" y="210"></rect>
+<rect fill="#23668A" height="28" rx="14" width="509" x="270" y="274"></rect>
+<rect fill="#23668A" height="28" rx="14" width="435" x="210" y="338"></rect>
+<rect fill="#0f1b2d" height="28" rx="14" width="240" x="550" y="402"></rect>
+<rect fill="#0f1b2d" height="28" rx="14" width="35" x="670" y="466"></rect>
+<line stroke="#c4561a" stroke-dasharray="12 8" stroke-width="4" x1="451" x2="451" y1="0" y2="512"></line>
+<line stroke="#c4561a" stroke-dasharray="12 8" stroke-width="4" x1="555" x2="555" y1="0" y2="512"></line>
+<circle cx="308" cy="32" fill="#f3f1ec" r="10" stroke="#1b2433" stroke-width="4"></circle>
+<circle cx="290" cy="96" fill="#f3f1ec" r="10" stroke="#1b2433" stroke-width="4"></circle>
+<circle cx="829" cy="224" fill="#f3f1ec" r="10" stroke="#1b2433" stroke-width="4"></circle>
+<circle cx="596" cy="288" fill="#f3f1ec" r="10" stroke="#1b2433" stroke-width="4"></circle><circle cx="776" cy="288" fill="#f3f1ec" r="10" stroke="#1b2433" stroke-width="4"></circle>
+<circle cx="418" cy="352" fill="#f3f1ec" r="10" stroke="#1b2433" stroke-width="4"></circle><circle cx="643" cy="352" fill="#f3f1ec" r="10" stroke="#1b2433" stroke-width="4"></circle>
+<circle cx="686" cy="416" fill="#f3f1ec" r="10" stroke="#1b2433" stroke-width="4"></circle><circle cx="726" cy="416" fill="#f3f1ec" r="10" stroke="#1b2433" stroke-width="4"></circle>
+<circle cx="682" cy="480" fill="#f3f1ec" r="10" stroke="#E8643A" stroke-width="4"></circle><circle cx="698" cy="480" fill="#f3f1ec" r="10" stroke="#E8643A" stroke-width="4"></circle>
+</svg>

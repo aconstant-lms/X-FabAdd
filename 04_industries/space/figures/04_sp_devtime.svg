@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-label="Engine development timelines from start to first flight: Merlin 2002 to 2006, Rutherford 2013 to 2017, Agnilet 2017 to 2024, Archimedes 2021 to beyond 2026, Raptor 2012 to 2019 and full-scale flight 2023, LE-9 2014 to 2024, BE-4 2011 to 2024" height="462" viewbox="0 0 1110 462" width="1110" xmlns="http://www.w3.org/2000/svg">
+<line stroke="#ddd6c6" stroke-width="2" x1="5" x2="5" y1="0" y2="462"></line><line stroke="#ddd6c6" stroke-width="2" x1="201" x2="201" y1="0" y2="462"></line><line stroke="#ddd6c6" stroke-width="2" x1="398" x2="398" y1="0" y2="462"></line><line stroke="#ddd6c6" stroke-width="2" x1="594" x2="594" y1="0" y2="462"></line><line stroke="#ddd6c6" stroke-width="2" x1="791" x2="791" y1="0" y2="462"></line><line stroke="#ddd6c6" stroke-width="2" x1="987" x2="987" y1="0" y2="462"></line>
+<rect fill="#E8643A" height="30" rx="15" width="157" x="84" y="18"></rect>
+<rect fill="#E8643A" height="30" rx="15" width="157" x="516" y="84"></rect>
+<rect fill="#E8643A" height="30" rx="15" width="275" x="673" y="150"></rect>
+<rect fill="#E8643A" height="30" opacity="0.55" rx="15" width="229" x="830" y="216"></rect>
+<rect fill="none" height="30" rx="15" stroke="#E8643A" stroke-dasharray="8 6" stroke-width="4" width="40" x="1040" y="216"></rect>
+<rect fill="#23668A" height="30" rx="15" width="275" x="476" y="282"></rect>
+<rect fill="#23668A" height="30" opacity="0.45" rx="15" width="173" x="736" y="282"></rect>
+<rect fill="#23668A" height="30" rx="15" width="393" x="555" y="348"></rect>
+<rect fill="#23668A" height="30" rx="15" width="511" x="437" y="414"></rect>
+<circle cx="241" cy="33" fill="#0f1b2d" r="11"></circle><circle cx="673" cy="99" fill="#0f1b2d" r="11"></circle><circle cx="948" cy="165" fill="#0f1b2d" r="11"></circle><circle cx="751" cy="297" fill="#0f1b2d" r="11"></circle><circle cx="909" cy="297" fill="#0f1b2d" r="11"></circle><circle cx="948" cy="363" fill="#0f1b2d" r="11"></circle><circle cx="948" cy="429" fill="#0f1b2d" r="11"></circle>
+<line stroke="#c4561a" stroke-dasharray="6 6" stroke-width="3" x1="1059" x2="1059" y1="0" y2="462"></line>
+</svg>

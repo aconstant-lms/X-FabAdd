@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-label="Raptor full-flow staged combustion schematic: liquid oxygen enters top left and is pumped into an oxygen-rich preburner whose gas drives the oxygen turbine and then flows into the main injector; methane enters top right, is pumped through the cooling jacket of the nozzle and chamber, then into a fuel-rich preburner whose gas drives the methane turbine and flows into the main injector; both hot gases burn in the chamber, pass the throat and expand in the bell nozzle" height="620" viewbox="0 0 1000 620" width="1000" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#9CC3D9" height="56" rx="10" stroke="#23668A" stroke-width="4" width="160" x="40" y="0"></rect>
+<rect fill="#F3B9A0" height="56" rx="10" stroke="#c4561a" stroke-width="4" width="160" x="800" y="0"></rect>
+<path d="M 120 56 L 120 180" fill="none" stroke="#23668A" stroke-width="10"></path>
+<path d="M 880 56 L 880 180" fill="none" stroke="#E8643A" stroke-width="10"></path>
+<circle cx="120" cy="215" fill="#f3f1ec" r="36" stroke="#1b2433" stroke-width="5"></circle>
+<circle cx="880" cy="215" fill="#f3f1ec" r="36" stroke="#1b2433" stroke-width="5"></circle>
+<path d="M 120 251 L 120 290 L 230 290 L 230 140 L 290 140" fill="none" stroke="#23668A" stroke-width="10"></path>
+<path d="M 880 251 L 880 600 L 690 600" fill="none" stroke="#E8643A" stroke-width="10"></path>
+<path d="M 690 600 L 610 470 L 600 320 L 760 320 L 760 140 L 710 140" fill="none" stroke="#E8643A" stroke-dasharray="14 8" stroke-width="7"></path>
+<path d="M 880 400 L 360 400 L 360 165 L 330 165" fill="none" stroke="#E8643A" stroke-width="3"></path>
+<path d="M 120 290 L 120 330 L 640 330 L 640 165 L 670 165" fill="none" stroke="#23668A" stroke-width="3"></path>
+<rect fill="#C0392B" height="60" rx="8" width="80" x="290" y="110"></rect>
+<rect fill="#C0392B" height="60" rx="8" width="80" x="630" y="110"></rect>
+<path d="M 300 190 L 360 190 L 372 250 L 288 250 Z" fill="#8A8F98"></path>
+<path d="M 640 190 L 700 190 L 712 250 L 628 250 Z" fill="#8A8F98"></path>
+<path d="M 330 170 L 330 190" stroke="#C0392B" stroke-width="10"></path>
+<path d="M 670 170 L 670 190" stroke="#C0392B" stroke-width="10"></path>
+<line stroke="#566170" stroke-width="6" x1="156" x2="288" y1="215" y2="220"></line>
+<line stroke="#566170" stroke-width="6" x1="844" x2="712" y1="215" y2="220"></line>
+<path d="M 330 250 L 330 275 L 440 275 L 440 300" fill="none" stroke="#8E2B1F" stroke-width="16"></path>
+<path d="M 670 250 L 670 275 L 560 275 L 560 300" fill="none" stroke="#D9772E" stroke-width="16"></path>
+<rect fill="#1b2433" height="16" width="160" x="420" y="298"></rect>
+<path d="M 430 314 L 570 314 L 570 410 C 570 440 530 445 525 458 L 650 600 L 350 600 L 475 458 C 470 445 430 440 430 410 Z" fill="#1b2433"></path>
+<path d="M 448 330 L 552 330 L 552 405 C 552 428 520 436 515 452 L 600 585 L 400 585 L 485 452 C 480 436 448 428 448 405 Z" fill="#E8643A" opacity="0.55"></path>
+</svg>

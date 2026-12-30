@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-label="Electric pump-fed cycle: a battery powers electric motors that drive the oxidizer and fuel pumps feeding the chamber" height="290" viewbox="0 0 380 340" width="330" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#9CC3D9" height="90" rx="10" stroke="#23668A" stroke-width="4" width="110" x="40" y="10"></rect>
+<rect fill="#F3B9A0" height="90" rx="10" stroke="#c4561a" stroke-width="4" width="110" x="230" y="10"></rect>
+<path d="M 95 100 L 95 150" stroke="#23668A" stroke-width="8"></path><path d="M 285 100 L 285 150" stroke="#E8643A" stroke-width="8"></path>
+<path d="M 95 190 L 95 205 L 170 205 L 170 230" fill="none" stroke="#23668A" stroke-width="8"></path>
+<path d="M 285 190 L 285 205 L 210 205 L 210 230" fill="none" stroke="#E8643A" stroke-width="8"></path>
+<rect fill="#3E8E5E" height="44" rx="6" width="80" x="150" y="128"></rect>
+<line stroke="#3E8E5E" stroke-dasharray="8 5" stroke-width="5" x1="150" x2="117" y1="150" y2="170"></line>
+<line stroke="#3E8E5E" stroke-dasharray="8 5" stroke-width="5" x1="230" x2="263" y1="150" y2="170"></line>
+<circle cx="95" cy="170" fill="#f3f1ec" r="22" stroke="#1b2433" stroke-width="4"></circle>
+<circle cx="285" cy="170" fill="#f3f1ec" r="22" stroke="#1b2433" stroke-width="4"></circle>
+<rect fill="#1b2433" height="50" rx="6" width="80" x="150" y="230"></rect>
+<path d="M 160 280 L 220 280 L 255 332 L 125 332 Z" fill="#566170"></path>
+</svg>

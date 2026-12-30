@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-label="Pressure-fed cycle: a helium bottle pressurises thick-walled oxidizer and fuel tanks, which push propellant straight into the combustion chamber" height="290" viewbox="0 0 380 340" width="330" xmlns="http://www.w3.org/2000/svg">
+<circle cx="190" cy="44" fill="#ddd6c6" r="28" stroke="#566170" stroke-width="4"></circle>
+<line stroke="#566170" stroke-width="5" x1="162" x2="150" y1="44" y2="44"></line><line stroke="#566170" stroke-width="5" x1="218" x2="230" y1="44" y2="44"></line>
+<rect fill="#9CC3D9" height="100" rx="10" stroke="#23668A" stroke-width="10" width="110" x="40" y="10"></rect>
+<rect fill="#F3B9A0" height="100" rx="10" stroke="#c4561a" stroke-width="10" width="110" x="230" y="10"></rect>
+<path d="M 95 110 L 95 200 L 170 200 L 170 230" fill="none" stroke="#23668A" stroke-width="8"></path>
+<path d="M 285 110 L 285 200 L 210 200 L 210 230" fill="none" stroke="#E8643A" stroke-width="8"></path>
+<rect fill="#1b2433" height="50" rx="6" width="80" x="150" y="230"></rect>
+<path d="M 160 280 L 220 280 L 255 332 L 125 332 Z" fill="#566170"></path>
+</svg>

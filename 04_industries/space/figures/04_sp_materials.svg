@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-label="Simplified engine outline with eight numbered zones: injector, oxygen-rich preburner and hot-gas manifold, turbopump housings, turbine disks and impellers, copper chamber liner, structural jacket, regeneratively cooled nozzle, valves and lines" height="620" viewbox="0 0 520 620" width="520" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#8A8F98" height="120" rx="16" width="120" x="40" y="20"></rect>
+<rect fill="#8A8F98" height="120" rx="16" width="120" x="360" y="20"></rect>
+<circle cx="100" cy="80" fill="#566170" r="34"></circle>
+<circle cx="420" cy="80" fill="#566170" r="34"></circle>
+<rect fill="#C0392B" height="22" rx="4" width="60" x="70" y="0"></rect>
+<rect fill="#C0392B" height="22" rx="4" width="60" x="390" y="0"></rect>
+<path d="M 160 90 L 200 90 L 200 150" fill="none" stroke="#8E2B1F" stroke-width="18"></path>
+<path d="M 360 90 L 320 90 L 320 150" fill="none" stroke="#D9772E" stroke-width="18"></path>
+<rect fill="#1b2433" height="30" rx="6" width="160" x="180" y="140"></rect>
+<path d="M 195 170 L 325 170 L 325 290 C 325 320 290 325 285 340 L 490 610 L 30 610 L 235 340 C 230 325 195 320 195 290 Z" fill="#C87533"></path>
+<path d="M 205 172 L 315 172 L 315 288 C 315 314 282 320 278 336 L 470 600 L 50 600 L 242 336 C 238 320 205 314 205 288 Z" fill="#1b2433"></path>
+<path d="M 285 340 L 490 610 L 466 610 L 270 352 Z" fill="#8A8F98"></path>
+<path d="M 235 340 L 30 610 L 54 610 L 250 352 Z" fill="#8A8F98"></path>
+<path d="M 160 120 L 230 120" stroke="#23668A" stroke-width="8"></path>
+</svg>
