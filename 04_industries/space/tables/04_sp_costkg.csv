@@ -1,0 +1,18 @@
+vehicle,first_flight,usd_per_kg,class,kind,source
+Saturn V,1967,5400,medium_heavy,price,CSIS 2021 $
+Space Shuttle,1981,54500,medium_heavy,price,CSIS 2021 $
+Long March 2D,1992,9000,medium_heavy,estimate,list price / max LEO payload (estimate)
+PSLV,1993,7000,medium_heavy,estimate,list price / max LEO payload
+Ariane 5,1996,9000,medium_heavy,estimate,list price / max LEO payload
+Atlas V,2002,8000,medium_heavy,estimate,list price / max LEO payload (estimate)
+Soyuz-2,2006,8000,medium_heavy,estimate,list price / max LEO payload (estimate)
+Falcon 9 (2010),2010,2600,medium_heavy,price,CSIS 2021 $
+Vega,2012,25000,small,estimate,list price / max LEO payload (estimate)
+Electron,2017,25000,small,price,about $7.5M for 300 kg
+Firefly Alpha,2021,14600,small,price,about $15M for 1030 kg
+Falcon Heavy,2018,1500,medium_heavy,price,CSIS 2021 $
+Ariane 62,2024,7700,medium_heavy,estimate,list price / max LEO payload (estimate)
+Vulcan,2024,4000,medium_heavy,estimate,list price / max LEO payload
+Falcon 9 (2026),2026,3200,medium_heavy,price,about $74M for 22.8 t
+Neutron target,2027,4000,target,target,company target
+Starship goal,2028,300,target,target,company goal

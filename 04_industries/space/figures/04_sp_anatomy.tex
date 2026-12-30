@@ -1,0 +1,24 @@
+% 04_sp_anatomy — two-stage small launcher, parts 1-5 keyed to the table on the slide
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{04_sp_engine}
+\newcommand{\st}[2]{\node[circle, fill=cGas, text=white, font=\scriptsize\bfseries, inner sep=0, minimum size=0.42cm] at (#1) {#2};}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+% fairing with payload
+\draw[fill=white, draw=cToolD, line width=0.9pt] (-0.5,8.0) -- (-0.5,8.9) .. controls (-0.5,9.5) and (-0.15,9.85) .. (0,10.05) .. controls (0.15,9.85) and (0.5,9.5) .. (0.5,8.9) -- (0.5,8.0) -- cycle;
+\draw[fill=cIFeed, draw=cIFeedD, line width=0.6pt, rounded corners=1pt] (-0.2,8.55) rectangle (0.2,8.95);
+% upper stage tanks
+\draw[fill=cFluid, draw=cIPartD, line width=0.8pt] (-0.5,6.9) rectangle (0.5,8.0);
+\draw[draw=cIPartD, line width=0.6pt] (-0.5,7.45) -- (0.5,7.45);
+\fill[cIPartD] (-0.5,6.55) rectangle (0.5,6.9);   % interstage / avionics
+% first stage tanks
+\draw[fill=cFluid, draw=cIPartD, line width=0.8pt] (-0.5,1.35) rectangle (0.5,6.55);
+\draw[draw=cIPartD, line width=0.6pt] (-0.5,4.25) -- (0.5,4.25);
+\draw[draw=cIPartD, line width=0.6pt] (-0.5,5.95) -- (0.5,5.95);
+\fill[cOxD] (-0.5,1.0) rectangle (0.5,1.35);
+% engines
+\foreach \x in {-0.33,0,0.33} \draw[fill=cIFeed, draw=cIFeedD, line width=0.6pt] (\x-0.1,1.0) -- (\x+0.1,1.0) -- (\x+0.15,0.55) -- (\x-0.15,0.55) -- cycle;
+\st{0.95,9.1}{1} \st{0.95,5.1}{2} \st{0.95,6.72}{3} \st{0.95,0.8}{4} \st{-0.95,3.0}{5}
+\draw[lead] (-0.73,3.0) -- (-0.15,3.0);
+\end{tikzpicture}
+\end{document}

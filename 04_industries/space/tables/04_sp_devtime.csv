@@ -1,0 +1,8 @@
+engine,company,group,start,first_flight,second_milestone,years_label,flown
+Merlin,SpaceX,small,2002,2006,,≈ 4,yes
+Rutherford,Rocket Lab,small,2013,2017,,≈ 4,yes
+Agnilet,Agnikul,small,2017,2024,,≈ 7 (suborbital),yes
+Archimedes,Rocket Lab,small,2021,,,"6+, not flown",no
+Raptor,SpaceX,large,2012,2019,2023,7 hop · 11 full,yes
+LE-9,JAXA / MHI,large,2014,2024,,≈ 10,yes
+BE-4,Blue Origin,large,2011,2024,,≈ 13,yes

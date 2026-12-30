@@ -1,0 +1,10 @@
+% 04_sp_amgeom_roughness — icon for the slide 'What printing finds hard'
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{04_sp_engine}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\useasboundingbox (0,0) rectangle (2.4,1.8);
+\draw[ipart] (0.2,0.2) -- (0.2,0.95) \foreach \i in {0,...,9} { -- (0.3+\i*0.2,1.12) -- (0.4+\i*0.2,0.95) } -- (2.2,0.2) -- cycle;
+\draw[draw=cGas, line width=0.7pt, dash pattern=on 2pt off 1.5pt] (0.2,1.04) -- (2.2,1.04);
+\end{tikzpicture}
+\end{document}

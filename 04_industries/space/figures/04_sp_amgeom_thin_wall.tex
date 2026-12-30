@@ -1,0 +1,12 @@
+% 04_sp_amgeom_thin_wall — icon for the slide 'What printing finds hard'
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{04_sp_engine}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\useasboundingbox (0,0) rectangle (2.4,1.8);
+\fill[cTool] (0.2,0.15) rectangle (2.2,0.35);
+\draw[ipart] (0.55,0.35) rectangle (0.9,1.55); \draw[ipart] (1.5,0.35) rectangle (1.6,1.55);
+\draw[-{Stealth[length=3pt]}, draw=cGas, line width=0.7pt] (1.25,1.7) -- (1.5,1.7);
+\draw[-{Stealth[length=3pt]}, draw=cGas, line width=0.7pt] (1.85,1.7) -- (1.6,1.7);
+\end{tikzpicture}
+\end{document}

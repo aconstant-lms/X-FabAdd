@@ -1,0 +1,9 @@
+cycle,thrust_low_kn,thrust_high_kn,group,examples,example_thrust_kn,isp_vac_s
+Pressure-fed,1,100,small,Kestrel 0.03,31,280–320
+Electric pump,5,50,small,Rutherford 0.025,25,≈ 343
+Hybrid,1,300,other,several in test,,250–320
+Solid,1,16000,other,Shuttle SRB 12.5,12500,250–290
+Gas generator,20,7000,large,Merlin 0.85 · F-1 6.8,850;6800,300–430
+Expander,10,1500,large,RL10 0.11 · LE-9 1.5,110;1470,430–465
+Staged combustion,500,8000,staged,BE-4 2.4 · RD-180 3.8,2400;3800,330–450
+Full-flow staged,2000,3000,staged,Raptor 2.3 → 2.75,2300;2750,≈ 350–380

@@ -1,3 +1,210 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg aria-label="Bar chart of mission-loss probability per flight assuming each engine fails one time in a thousand and one failure in five is uncontained: 0.10 percent for one engine, 0.18 percent for nine engines, 0.69 percent for thirty-three engines, almost all from uncontained failures" height="420" viewbox="0 0 700 420" width="700" xmlns="http://www.w3.org/2000/svg">
-<line stroke="#ddd6c6" stroke-width="2" x1="0" x2="700" y1="420" y2="420"></line><line stroke="#ddd6c6" stroke-width="2" x1="0" x2="700" y1="315" y2="315"></line><line stroke="#ddd6c6" stroke-width="2" x1="0" x2="700" y1="210" y2="210"></line><line stroke="#ddd6c6" stroke-width="2" x1="0" x2="700" y1="105" y2="105"></line><line stroke="#ddd6c6" stroke-width="2" x1="0" x2="700" y1="0" y2="0"></line><rect fill="#8A8F98" height="52" width="140" x="80" y="368"></rect><rect fill="#E8643A" height="94" width="140" x="280" y="326"></rect><rect fill="#E8643A" height="345" width="140" x="480" y="75"></rect><rect fill="#23668A" height="17" width="140" x="480" y="57"></rect></svg>
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="424.8pt" height="259.2pt" viewBox="0 0 424.8 259.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-30T17:03:33.240653</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 259.2 
+L 424.8 259.2 
+L 424.8 0 
+L 0 0 
+L 0 259.2 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 55.224 228.096 
+L 412.056 228.096 
+L 412.056 20.736 
+L 55.224 20.736 
+L 55.224 228.096 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #1b2433" x="106.427166" y="245.75225" transform="rotate(-0 106.427166 245.75225)">1 engine</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #1b2433" x="233.64" y="245.75225" transform="rotate(-0 233.64 245.75225)">9 engines</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #1b2433" x="360.852834" y="245.75225" transform="rotate(-0 360.852834 245.75225)">33 engines</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <path d="M 55.224 228.096 
+L 412.056 228.096 
+" clip-path="url(#p07007d65d7)" style="fill: none; stroke: #e3e1db; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_5"/>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: end; fill: #566170" x="51.724" y="233.424125" transform="rotate(-0 51.724 233.424125)">0%</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <path d="M 55.224 176.256 
+L 412.056 176.256 
+" clip-path="url(#p07007d65d7)" style="fill: none; stroke: #e3e1db; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7"/>
+     <g id="text_5">
+      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: end; fill: #566170" x="51.724" y="181.584125" transform="rotate(-0 51.724 181.584125)">0.2%</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <path d="M 55.224 124.416 
+L 412.056 124.416 
+" clip-path="url(#p07007d65d7)" style="fill: none; stroke: #e3e1db; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9"/>
+     <g id="text_6">
+      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: end; fill: #566170" x="51.724" y="129.744125" transform="rotate(-0 51.724 129.744125)">0.4%</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <path d="M 55.224 72.576 
+L 412.056 72.576 
+" clip-path="url(#p07007d65d7)" style="fill: none; stroke: #e3e1db; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11"/>
+     <g id="text_7">
+      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: end; fill: #566170" x="51.724" y="77.904125" transform="rotate(-0 51.724 77.904125)">0.6%</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_12">
+      <path d="M 55.224 20.736 
+L 412.056 20.736 
+" clip-path="url(#p07007d65d7)" style="fill: none; stroke: #e3e1db; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13"/>
+     <g id="text_8">
+      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: end; fill: #566170" x="51.724" y="26.064125" transform="rotate(-0 51.724 26.064125)">0.8%</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 71.443636 228.096 
+L 141.410695 228.096 
+L 141.410695 202.176 
+L 71.443636 202.176 
+z
+" clip-path="url(#p07007d65d7)" style="fill: #a9b0b8"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 198.656471 228.096 
+L 268.623529 228.096 
+L 268.623529 181.477307 
+L 198.656471 181.477307 
+z
+" clip-path="url(#p07007d65d7)" style="fill: #e8643a"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 198.656471 181.477307 
+L 268.623529 181.477307 
+L 268.623529 180.883169 
+L 198.656471 180.883169 
+z
+" clip-path="url(#p07007d65d7)" style="fill: #36475a"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 325.869305 228.096 
+L 395.836364 228.096 
+L 395.836364 57.570301 
+L 325.869305 57.570301 
+z
+" clip-path="url(#p07007d65d7)" style="fill: #e8643a"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 325.869305 57.570301 
+L 395.836364 57.570301 
+L 395.836364 49.008216 
+L 325.869305 49.008216 
+z
+" clip-path="url(#p07007d65d7)" style="fill: #36475a"/>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #1b2433" x="106.427166" y="194.33868" transform="rotate(-0 106.427166 194.33868)">0.10%</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #1b2433" x="233.64" y="173.045849" transform="rotate(-0 233.64 173.045849)">0.18%</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #1b2433" x="360.852834" y="41.170896" transform="rotate(-0 360.852834 41.170896)">0.69%</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_8">
+     <path d="M 64.224 40.4735 
+L 74.224 40.4735 
+L 74.224 31.5235 
+L 64.224 31.5235 
+z
+" style="fill: #a9b0b8; stroke: #a9b0b8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_12">
+     <text style="font-size: 10px; font-family: 'Inter'; text-anchor: start; fill: #1b2433" x="82.224" y="39.4235" transform="rotate(-0 82.224 39.4235)">engine failure</text>
+    </g>
+    <g id="patch_9">
+     <path d="M 64.224 57.573109 
+L 74.224 57.573109 
+L 74.224 48.623109 
+L 64.224 48.623109 
+z
+" style="fill: #e8643a; stroke: #e8643a; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 10px; font-family: 'Inter'; text-anchor: start; fill: #1b2433" x="82.224" y="56.523109" transform="rotate(-0 82.224 56.523109)">uncontained</text>
+    </g>
+    <g id="patch_10">
+     <path d="M 64.224 74.672719 
+L 74.224 74.672719 
+L 74.224 65.722719 
+L 64.224 65.722719 
+z
+" style="fill: #36475a; stroke: #36475a; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 10px; font-family: 'Inter'; text-anchor: start; fill: #1b2433" x="82.224" y="73.622719" transform="rotate(-0 82.224 73.622719)">2+ engines out</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p07007d65d7">
+   <rect x="55.224" y="20.736" width="356.832" height="207.36"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,13 @@
+engine,country,thrust_kn,unit_cost_usd,mass_kg,group,note
+Hadley,US,22,2060000,,new_space,VoxelMatters: $32.9M for 16
+Prometheus,FR,980,1100000,,target,cost target
+Vulcain 2,EU,935,11000000,1800,reference,cost implied
+Raptor 1,US,1810,1000000,2080,new_space,
+Raptor 2,US,2250,500000,1630,new_space,
+Raptor 3,US,2760,,1525,new_space,
+Rutherford,NZ/US,25,,35,new_space,
+Merlin 1D,US,850,,470,new_space,
+LE-9,JP,1470,,2400,reference,
+RS-25,US,1860,,3530,reference,
+RD-180,RU,3840,,5480,reference,
+F-1,US,6700,,8400,reference,

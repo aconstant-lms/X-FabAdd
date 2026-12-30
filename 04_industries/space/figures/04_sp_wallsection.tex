@@ -1,0 +1,17 @@
+% 04_sp_wallsection — section of the regeneratively cooled wall near the throat
+% drawn at slide size (5.97 x 3.47 in); the bands line up with the text on the right of the slide
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{04_sp_engine}
+\begin{document}
+\begin{tikzpicture}[x=1in,y=1in]
+\useasboundingbox (0,0) rectangle (5.97,3.47);
+% from the top: hot gas, copper liner with channels, nickel jacket, outside
+\fill[cGas!80] (0,2.72) rectangle (5.97,3.47);
+\foreach \x in {0.45,0.95,1.45} \draw[-{Stealth[length=7pt,width=6pt]}, draw=white, line width=1.4pt] (\x,3.38) -- (\x,2.78);
+\node[font=\normalsize\bfseries, text=white, anchor=west] at (1.85,3.1) {heat flux q $\approx$ 100--160 MW/m\textsuperscript{2}};
+\draw[fill=cCopper, draw=cCopperD, line width=0.8pt] (0,1.72) rectangle (5.97,2.72);
+\foreach \i in {0,...,8} \draw[fill=cOx, draw=cOxD, line width=0.7pt, rounded corners=1.5pt] (0.2+\i*0.65,1.82) rectangle (0.6+\i*0.65,2.52);
+\draw[{Stealth[length=4pt]}-{Stealth[length=4pt]}, draw=ink, line width=0.6pt] (2.15,2.52) -- (2.15,2.72);
+\draw[fill=cTool, draw=cToolD, line width=0.8pt] (0,0.52) rectangle (5.97,1.72);
+\end{tikzpicture}
+\end{document}

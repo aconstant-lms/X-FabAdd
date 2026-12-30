@@ -1,0 +1,21 @@
+% 04_sp_testpyr — the qualification test pyramid, bottom (coupons) to top (flight)
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{04_sp_engine}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\def\h{0.72}
+\foreach \i/\c/\t/\s/\tc in {
+  0/cIFeed!25/{Powder + witness coupons}/{every build, thousands}/ink,
+  1/cIFeed!50/{Material allowables}/{hundreds of specimens}/ink,
+  2/cIFeed!85/{Features}/{channels, thin walls, overhangs}/ink,
+  3/cIPart!45/{Components}/{cold flow, proof, leak, CT}/ink,
+  4/cIPart/{Engine}/{hot fire, tens to hundreds}/white,
+  5/cIPartD!85/{Stage}/{static fire, units}/white,
+  6/cIPartD/{Flight}/{a few}/white} {
+  \pgfmathsetmacro{\yb}{\i*\h} \pgfmathsetmacro{\yt}{\yb+\h-0.06}
+  \pgfmathsetmacro{\wb}{5.6-\i*0.66} \pgfmathsetmacro{\wt}{5.6-(\i+1)*0.66+0.07}
+  \fill[\c] (-\wb,\yb) -- (\wb,\yb) -- (\wt,\yt) -- (-\wt,\yt) -- cycle;
+  \node[font=\footnotesize, text=\tc] at (0,\yb+0.33) {\textbf{\t}\ \ \s};
+}
+\end{tikzpicture}
+\end{document}
